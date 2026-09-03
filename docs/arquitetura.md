@@ -1,0 +1,254 @@
+# Arquitetura — Simplify
+
+> Documento de arquitetura do sistema. Registra o estilo arquitetural adotado, o fluxo de processamento e as decisões estruturais do projeto.
+
+## 1. Estilo arquitetural
+
+O backend adota **Clean Architecture** combinada com conceitos de **Domain-Driven Design (DDD)**, organizando o código em camadas com dependências apontando sempre para o domínio.
+
+| Camada | Responsabilidade |
+|---|---|
+| `domain` | Entidades, value objects e regras de negócio puras, sem dependência de framework |
+| `application` | Casos de uso que orquestram o domínio |
+| `infrastructure` | Implementações concretas: banco de dados, API de IA, OCR, extração de texto |
+| `interfaces` | Controllers, DTOs de entrada/saída e adaptadores HTTP |
+
+### Organização do repositório
+
+Adotado **monorepo**, justificado pelo desenvolvimento individual: elimina a fricção de versionar contratos entre repositórios separados e permite refatorações que atravessam frontend e backend em um único commit.
+
+```
+/simplify
+  /apps
+    /web              → frontend Angular
+    /api              → backend NestJS
+  /packages
+    /shared           → contratos e tipos compartilhados
+  /docs               → requisitos, diagramas e decisões de arquitetura
+```
+
+### Inversão de dependência
+
+Serviços externos são consumidos através de contratos definidos no domínio, nunca diretamente. Isso mantém as regras de negócio independentes de fornecedor e permite substituição sem impacto no núcleo da aplicação (RNF-06).
+
+| Contrato | Implementação atual | Motivação |
+|---|---|---|
+| `AIEngineStrategy` | Google Gemini | Permite trocar de provedor de LLM sem alterar casos de uso |
+| `IOcrService` | Tesseract.js | Permite migrar para OCR em nuvem caso a qualidade local se mostre insuficiente |
+| `ITranslationCacheRepository` | PostgreSQL | Permite migração futura para Redis sem impacto no domínio |
+
+## 2. Fluxo de processamento de uma simplificação
+
+O processamento é **síncrono**: o usuário aguarda a resposta na mesma requisição. A escolha privilegia simplicidade de implementação, adequada ao volume e ao escopo do projeto. Processamento assíncrono com fila fica registrado como trabalho futuro.
+
+### Ordem das etapas
+
+**1. Barreiras de entrada** — executadas antes de qualquer processamento custoso:
+
+- Rate limiting por IP para usuários anônimos (RNF-11) — requisição excedente é bloqueada na camada central, sem atingir os controllers
+- Verificação de aceite dos Termos de Uso (RF-12)
+- Validação de formato e tamanho do arquivo (RF-04)
+
+**2. Extração de texto** (RF-06):
+
+| Entrada | Mecanismo |
+|---|---|
+| Texto digitado/colado | Uso direto |
+| PDF | `pdf-parse` |
+| DOCX | `mammoth` |
+| Imagem (JPEG/JPG/PNG) | `Tesseract.js` (OCR) |
+
+Falha na extração encerra o fluxo com mensagem orientativa ao usuário.
+
+**3. Validação de legibilidade da entrada** (RF-05) — heurística local que rejeita apenas conteúdo vazio ou sequências sem palavras reconhecíveis. A extensão do texto **não** é critério de rejeição: trechos curtos com teor jurídico legítimo — uma cláusula isolada, a menção a um prazo processual — seguem normalmente. A avaliação sobre a natureza jurídica do conteúdo cabe exclusivamente à etapa 6, que analisa teor e não comprimento.
+
+**4. Anonimização de dados sensíveis** (RF-13, RN-10) — detecção por expressões regulares de CPF, CNPJ, RG, CEP, telefone e e-mail. Os valores são substituídos por marcadores neutros (`[DADO_PESSOAL_N]`) e o mapa de correspondência é mantido **apenas em memória**, nunca persistido.
+
+**5. Cálculo do hash e consulta ao cache** (RF-08, RN-04):
+
+O hash é calculado sobre o **texto já anonimizado**, e não sobre o original. Esta é uma decisão deliberada com dois efeitos:
+
+- **Aumenta drasticamente a taxa de reaproveitamento.** Documentos-modelo idênticos que diferem apenas nos dados pessoais (por exemplo, o mesmo contrato de aluguel com CPFs distintos) tornam-se textualmente iguais após a anonimização, resultando em correspondência no cache. Caso o hash fosse calculado sobre o texto original, praticamente nenhum documento real produziria reaproveitamento.
+- **Reforça a privacidade do cache.** O conteúdo armazenado contém apenas marcadores, jamais dados pessoais reais. Cada usuário reinsere seus próprios valores localmente ao final do fluxo, o que mantém o cache genuinamente desvinculado de identidade (RN-04).
+
+Em caso de correspondência (*cache hit*), o fluxo salta diretamente para a etapa 7.
+
+**6. Chamada ao motor de IA** — uma **única requisição** ao Gemini, contendo o texto anonimizado e a instrução de retorno estruturado.
+
+A resposta inclui o campo `is_juridico`, que atende à validação de escopo do RF-11:
+
+- `is_juridico: false` → o fluxo é encerrado com mensagem ao usuário e o resultado **não é gravado no cache**
+- `is_juridico: true` → a resposta traz as quatro seções previstas na RN-03: Tradução Cidadã Direta, Resumo Executivo, Ações e Prazos e Glossário Técnico
+
+A validação de natureza jurídica ocorre necessariamente **após** a anonimização, garantindo que nenhum dado sensível seja transmitido ao serviço externo em qualquer etapa. Consolidar validação e tradução em uma única chamada reduz custo e latência frente à alternativa de duas requisições distintas.
+
+O prompt deve instruir explicitamente o modelo a avaliar o **teor** do conteúdo, e não sua extensão: trechos curtos com conteúdo jurídico legítimo devem ser classificados como `is_juridico: true`.
+
+Nesta etapa são aplicados:
+- Medição do tempo de resposta em milissegundos (RNF-03), com meta definida no RNF-09
+- Tratamento gracioso de falhas, timeouts e esgotamento de cota (RNF-05)
+
+**7. Pós-processamento** — executado localmente:
+
+- Reinserção dos dados originais nos marcadores, a partir do mapa mantido em memória
+- Cálculo do índice de legibilidade do texto simplificado (RNF-07)
+- Contagem de caracteres do texto original e do texto gerado (RNF-04)
+
+**8. Persistência**:
+
+| Destino | Condição |
+|---|---|
+| Cache global (hash → tradução anonimizada) | Sempre, exceto quando `is_juridico: false` |
+| Histórico do usuário | Somente para usuários autenticados |
+
+Sessões anônimas não produzem nenhum registro de histórico, em conformidade com a RN-07.
+
+**9. Resposta** — payload estruturado com as quatro seções, acompanhado do aviso obrigatório de transparência sobre o uso de IA e suas limitações (RF-10).
+
+### Pipeline de privacidade
+
+A ordem das etapas é desenhada para que dados pessoais nunca deixem o servidor:
+
+```
+entrada → extração local → anonimização local → IA externa → reinserção local → resposta
+```
+
+Extração de texto e OCR executam localmente justamente para preservar essa garantia: em nenhum momento o documento bruto é transmitido a terceiros.
+
+## 3. Organização em conversas
+
+Documentos são agrupados em **conversas**, que funcionam como um recurso puramente **organizacional** — equivalente a uma pasta criada pelo usuário. O agrupamento é sempre manual (RN-14): o sistema não tenta inferir relação entre documentos.
+
+Cada documento é traduzido de forma **independente**, sem considerar os demais documentos da mesma conversa. Essa independência é condição para o funcionamento do cache: a mesma entrada deve produzir sempre a mesma saída, qualquer que seja o contexto em que foi submetida.
+
+A interface deve refletir essa limitação com honestidade, oferecendo a ação "adicionar outro documento a esta conversa" — que descreve organização — e evitando termos como "documento relacionado", que sugeririam processamento conjunto inexistente.
+
+## 4. Fluxo de perguntas de esclarecimento
+
+Perguntas de esclarecimento (RF-17) constituem um fluxo distinto do fluxo de simplificação, mais simples e sem cache:
+
+1. A pergunta é recebida no contexto de um documento já processado
+2. Anonimização aplicada ao trecho de contexto enviado, mantendo a garantia de que dados sensíveis não trafeguem para o serviço externo
+3. Chamada ao motor de IA com prompt de contenção, contendo o documento anonimizado como contexto e a instrução explícita das categorias permitidas
+4. A resposta é classificada quanto ao escopo:
+   - Pergunta dentro do escopo (definição de termo ou explicação de trecho) → resposta didática
+   - Pergunta fora do escopo (análise do caso concreto, avaliação de validade, projeção de consequências, recomendação de conduta) → recusa com encaminhamento a assistência jurídica qualificada
+5. Reinserção local dos dados originais, quando aplicável
+6. Resposta ao usuário acompanhada do aviso de transparência
+
+A contenção de escopo é implementada no prompt e deve ser exercitada por testes, dado que constitui a principal salvaguarda da RN-06 nesse fluxo.
+
+## 5. Modelo de dados
+
+### Entidades
+
+**`User`** — usuários autenticados.
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `name` | String | |
+| `email` | String | único |
+| `passwordHash` | String | bcrypt (RNF-01) |
+| `termsAcceptedAt` | DateTime? | registro do aceite (RF-12) |
+| `createdAt` | DateTime | |
+
+**`Conversation`** — agrupamento organizacional de documentos, criado manualmente pelo usuário (RN-14).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `userId` | UUID | FK → User |
+| `title` | String | derivado do primeiro documento, editável pelo usuário |
+| `createdAt` / `updatedAt` | DateTime | |
+
+**`Document`** — registro de um processamento, exibido no histórico (RF-09).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `conversationId` | UUID | FK → Conversation |
+| `title` | String | |
+| `inputType` | Enum | `TEXT` / `PDF` / `DOCX` / `IMAGE` |
+| `translationPayload` | Json | cópia própria da tradução (as quatro seções da RN-03) |
+| `anonymizationMap` | Text | mapa marcador → valor original, **criptografado** |
+| `wasCacheHit` | Boolean | métrica de eficiência do cache |
+| `processingTimeMs` | Int? | RNF-03 — nulo em caso de cache hit |
+| `originalChars` / `simplifiedChars` | Int | RNF-04 |
+| `readabilityScore` | Float? | RNF-07 |
+| `createdAt` | DateTime | |
+
+**`TranslationCache`** — cache global, sem qualquer vínculo com usuário (RN-04).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `contentHash` | String | único e indexado — hash do texto **anonimizado** |
+| `anonymizedSourceText` | Text | texto de entrada com marcadores |
+| `translationPayload` | Json | as quatro seções da RN-03 |
+| `createdAt` | DateTime | |
+| `expiresAt` | DateTime | `createdAt` + 90 dias |
+
+**`ClarificationQuery`** — perguntas de esclarecimento (RF-17).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `documentId` | UUID | FK → Document |
+| `question` / `answer` | Text | |
+| `wasRefused` | Boolean | indica recusa por pergunta fora de escopo |
+| `createdAt` | DateTime | |
+
+**`Feedback`** — avaliação de qualidade (RF-14), disponível apenas para usuários autenticados.
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `id` | UUID | |
+| `documentId` | UUID | FK → Document |
+| `isPositive` | Boolean | |
+| `createdAt` | DateTime | |
+
+**`AnonymousUsage`** — controle de cota diária por IP (RF-16, RN-08).
+
+| Campo | Tipo | Observação |
+|---|---|---|
+| `ipHash` | String | IP armazenado sob hash — endereço IP é dado pessoal pela LGPD |
+| `date` | Date | chave composta com `ipHash` |
+| `count` | Int | |
+
+### Relacionamentos
+
+```
+User (1) ──< (N) Conversation (1) ──< (N) Document
+                                          │
+                                          ├──< (N) ClarificationQuery
+                                          └──< (0..1) Feedback
+
+TranslationCache   ← independente, sem relação com Document
+AnonymousUsage     ← independente, controle de cota
+```
+
+### Decisões de modelagem
+
+**Duplicação da tradução no `Document`.** O histórico mantém cópia própria do resultado, em vez de referenciar o cache. Isso torna `TranslationCache` genuinamente descartável: entradas podem expirar ou ser removidas sem quebrar nenhum histórico. O custo adicional em armazenamento é irrelevante para conteúdo textual e a independência elimina uma dependência crítica disfarçada de otimização. Também reforça a RN-09: excluir a conta apaga efetivamente os documentos do usuário, sem depender do estado do cache.
+
+**Mapa de anonimização criptografado.** O `Document` armazena o mapa de correspondência entre marcadores e valores originais em formato criptografado, permitindo que o usuário reveja seu documento com os próprios dados ao consultar o histórico. A chave de criptografia reside em variável de ambiente, fora do banco. Consequência assumida: o `Document` passa a conter dado pessoal — o que é coerente com sua natureza de registro pessoal e reforça a importância da exclusão definitiva prevista na RN-09.
+
+**Expiração do cache (TTL de 90 dias).** Cada entrada do cache carrega prazo de validade, com rotina agendada removendo registros vencidos. A expiração não afeta o funcionamento: conteúdo expirado simplesmente não produz correspondência, resultando em nova chamada à IA e nova entrada com prazo renovado. A janela de 90 dias equilibra o reaproveitamento de documentos-modelo, que reaparecem em ciclos mensais e trimestrais, com o princípio da necessidade previsto na LGPD — evitando retenção indefinida de conteúdo de terceiros.
+
+**Persistência do rate limiting em banco.** Os contadores de cota anônima residem em tabela, e não em memória. Ambientes de hospedagem em tier gratuito suspendem o serviço por inatividade, o que zeraria contadores em memória e tornaria a cota contornável por simples espera. O `@nestjs/throttler` é configurado com storage customizado apontando para o banco, preservando a estrutura de guard global exigida pelo RNF-11 e o disposto na RN-08.
+
+**Feedback restrito a usuários autenticados.** `Feedback` referencia `Document`, que só existe para contas autenticadas. Sessões anônimas não produzem histórico (RN-07) e, por consequência, não avaliam traduções.
+
+**Registro de recusas.** O campo `wasRefused` em `ClarificationQuery` permite quantificar com que frequência usuários solicitam aconselhamento jurídico e são corretamente redirecionados, produzindo evidência empírica da eficácia da salvaguarda prevista na RN-06.
+
+## 6. Escopo declarado
+
+As seguintes capacidades foram avaliadas e deliberadamente mantidas fora do escopo desta versão:
+
+| Item | Justificativa |
+|---|---|
+| Aconselhamento jurídico e análise do caso concreto | Vedado pela RN-06. Perguntas de esclarecimento são permitidas e delimitadas pelo RF-17, restritas a definição de termos e explicação de trechos do próprio documento; solicitações de avaliação de validade, projeção de consequências ou recomendação de conduta são recusadas com encaminhamento a assistência jurídica qualificada |
+| Detecção de nomes e endereços por NER | Exigiria microserviço em Python com modelo de linguagem, complexidade desproporcional ao projeto. A anonimização cobre dados estruturados, que são os de formato determinístico e maior criticidade |
+| Testes E2E automatizados a partir dos cenários Gherkin | Descartado pelo esforço de implementação dos steps. Mantidos testes unitários nos pontos de maior valor |
+| Processamento assíncrono com fila | O modelo síncrono atende ao volume esperado com implementação significativamente mais simples |
