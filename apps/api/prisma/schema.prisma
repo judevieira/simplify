@@ -1,0 +1,91 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum InputType {
+  TEXT
+  PDF
+  DOCX
+  IMAGE
+}
+
+model User {
+  id              String         @id @default(uuid())
+  name            String
+  email           String         @unique
+  passwordHash    String
+  termsAcceptedAt DateTime?
+  createdAt       DateTime       @default(now())
+  conversations   Conversation[]
+}
+
+model Conversation {
+  id        String     @id @default(uuid())
+  userId    String
+  user      User       @relation(fields: [userId], references: [id])
+  title     String
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+  documents Document[]
+}
+
+model Document {
+  id                   String               @id @default(uuid())
+  conversationId       String
+  conversation         Conversation         @relation(fields: [conversationId], references: [id])
+  title                String
+  inputType            InputType
+  translationPayload   Json
+  anonymizationMap     String
+  wasCacheHit          Boolean
+  processingTimeMs     Int?
+  originalChars        Int
+  simplifiedChars      Int
+  readabilityScore     Float?
+  createdAt            DateTime             @default(now())
+  clarificationQueries ClarificationQuery[]
+  feedback             Feedback?
+}
+
+model TranslationCache {
+  id                   String   @id @default(uuid())
+  contentHash          String   @unique
+  anonymizedSourceText String
+  translationPayload   Json
+  createdAt            DateTime @default(now())
+  expiresAt            DateTime
+}
+
+model ClarificationQuery {
+  id         String   @id @default(uuid())
+  documentId String
+  document   Document @relation(fields: [documentId], references: [id])
+  question   String
+  answer     String
+  wasRefused Boolean
+  createdAt  DateTime @default(now())
+}
+
+model Feedback {
+  id         String   @id @default(uuid())
+  documentId String   @unique
+  document   Document @relation(fields: [documentId], references: [id])
+  isPositive Boolean
+  createdAt  DateTime @default(now())
+}
+
+model AnonymousUsage {
+  ipHash String
+  date   DateTime
+  count  Int
+
+  @@id([ipHash, date])
+}
