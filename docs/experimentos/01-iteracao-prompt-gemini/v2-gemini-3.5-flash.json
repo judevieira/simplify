@@ -1,0 +1,69 @@
+{
+  "isJuridico": true,
+  "citizenTranslation": "Logo após o documento inicial apresentado no processo por quem está cobrando a dívida (exequente), ficou decidido que acabou a oportunidade de reclamar contra a decisão temporária anterior do juiz. Isso aconteceu porque a pessoa que entrou com a ação (acionante) perdeu o prazo para apresentar o recurso que poderia ter salvado essa chance. Por esse motivo, o juiz aprovou o valor final que está sendo cobrado. Com isso, será enviada uma ordem oficial de cobrança para chamar o devedor (citação), pegar bens para garantir o pagamento (penhora) e avaliar o valor desses bens. Também foi determinado o pagamento de valores para os advogados (honorários) no limite máximo permitido. Por fim, fica garantido o direito de apresentar uma defesa contra essa cobrança (embargar a execução) de acordo com o que a lei permite.",
+  "executiveSummary": "Esta decisão judicial aprova o valor final de uma cobrança porque a parte interessada perdeu o prazo para recorrer de uma decisão anterior. Como consequência, haverá a cobrança oficial, com a possibilidade de penhora e avaliação de bens do devedor, além da cobrança de honorários de advogados no valor máximo, restando ao devedor o direito de apresentar sua defesa contra a execução.",
+  "actionsAndDeadlines": [
+    {
+      "description": "Receber a citação e submeter-se à penhora e avaliação de bens para o pagamento da dívida acumulada com os honorários advocatícios determinados no patamar máximo.",
+      "deadline": ""
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Incontinenti",
+      "definition": "Imediatamente, logo em seguida."
+    },
+    {
+      "term": "Prefacial",
+      "definition": "O documento ou petição inicial que dá início a uma fase do processo."
+    },
+    {
+      "term": "Exequente",
+      "definition": "A pessoa ou empresa que está cobrando uma dívida na Justiça."
+    },
+    {
+      "term": "Preclusão consumativa",
+      "definition": "A perda do direito de realizar um ato no processo porque ele já foi realizado anteriormente."
+    },
+    {
+      "term": "Decisum interlocutório",
+      "definition": "Uma decisão temporária do juiz que resolve uma questão no meio do processo, mas não finaliza o caso."
+    },
+    {
+      "term": "Preclusão temporal",
+      "definition": "A perda do direito de fazer algo no processo porque o prazo acabou."
+    },
+    {
+      "term": "Acionante",
+      "definition": "A pessoa que deu início à ação judicial."
+    },
+    {
+      "term": "Lapso comominatório",
+      "definition": "O prazo estabelecido sob pena de punição ou perda de direito caso não seja cumprido."
+    },
+    {
+      "term": "Quantum debeatur",
+      "definition": "A quantia ou valor exato que é devido."
+    },
+    {
+      "term": "Mandado de citação, penhora e avaliação",
+      "definition": "Uma ordem escrita do juiz para que o devedor seja avisado do processo, tenha bens apreendidos para pagar a dívida e esses bens sejam avaliados em dinheiro."
+    },
+    {
+      "term": "Verba honorária",
+      "definition": "O valor pago aos advogados pelo trabalho realizado no processo."
+    },
+    {
+      "term": "Direito potestativo",
+      "definition": "Um direito garantido por lei que a outra parte é obrigada a aceitar, não podendo se opor."
+    },
+    {
+      "term": "Embargar a execução",
+      "definition": "Apresentar uma defesa escrita para contestar a cobrança da dívida que está sendo exigida na Justiça."
+    },
+    {
+      "term": "Qüid juris",
+      "definition": "Expressão em latim que significa 'qual o direito aplicável' ou 'o que a lei diz sobre isso'."
+    }
+  ]
+}

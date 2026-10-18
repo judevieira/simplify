@@ -1,0 +1,1 @@
+O LOCATÁRIO, inscrito no CPF sob o nº [DADO_PESSOAL_2], residente em imóvel situado no CEP [DADO_PESSOAL_4], obriga-se a pagar o aluguel mensal até o dia 10 de cada mês. O atraso superior a 30 (trinta) dias autoriza o LOCADOR a promover a ação de despejo. Eventuais notificações deverão ser enviadas ao e-mail [DADO_PESSOAL_1] ou pelo telefone [DADO_PESSOAL_3].

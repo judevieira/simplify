@@ -1,0 +1,49 @@
+{
+  "isJuridico": true,
+  "citizenTranslation": "Logo depois que a pessoa que está cobrando a dívida entregou a petição inicial no processo, aconteceu o seguinte: quem devia perdeu a chance de reclamar contra a decisão provisória que o juiz tinha tomado antes. Isso aconteceu porque quem devia não apresentou o recurso no tempo correto e deixou o prazo acabar sem fazer nada. Por causa dessa demora, o juiz aprovou o valor final que está sendo cobrado na dívida. Agora, o juiz vai mandar um documento oficial para avisar o devedor sobre a cobrança. Esse documento serve para cobrar o pagamento e também serve para que a Justiça possa bloquear bens do devedor para garantir o pagamento da dívida (penhora) e calcular quanto esses bens valem (avaliação). Além do valor da dívida, quem deve terá que pagar o valor máximo permitido para os advogados da outra parte (honorários). Mesmo assim, quem está sendo cobrado ainda tem o direito garantido por lei de entrar com uma defesa contra essa cobrança dentro do prazo que a lei permite.",
+  "executiveSummary": "O juiz aprovou o valor total da dívida porque o devedor perdeu o prazo para contestar uma decisão anterior. Agora, a Justiça vai enviar uma ordem para cobrar o devedor, com a possibilidade de penhorar e avaliar seus bens para garantir o pagamento, além de cobrar honorários de advogado no valor máximo. O devedor ainda poderá apresentar defesa contra essa cobrança.",
+  "actionsAndDeadlines": [
+    {
+      "description": "Aguardar a chegada do oficial de justiça com o mandado de citação para tomar conhecimento oficial da cobrança.",
+      "deadline": "Imediato, conforme o andamento do processo."
+    },
+    {
+      "description": "Apresentar defesa (embargos à execução) ou realizar o pagamento da dívida com os honorários cobrados.",
+      "deadline": "Prazo legal de 15 dias úteis a partir da confirmação de recebimento da citação nos autos do processo."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Incontinenti",
+      "definition": "Imediatamente, logo em seguida."
+    },
+    {
+      "term": "Parte exequente",
+      "definition": "A pessoa ou empresa que está cobrando uma dívida na Justiça."
+    },
+    {
+      "term": "Preclusão consumativa e temporal",
+      "definition": "A perda do direito de reclamar ou de fazer algo no processo, porque o prazo acabou ou porque a oportunidade certa já passou."
+    },
+    {
+      "term": "Decisum interlocutório",
+      "definition": "Uma decisão do juiz feita no meio do processo, que resolve uma questão urgente ou temporária sem finalizar o caso."
+    },
+    {
+      "term": "Quantum debeatur",
+      "definition": "O valor exato que está sendo cobrado no processo."
+    },
+    {
+      "term": "Mandado de citação, penhora e avaliação",
+      "definition": "Uma ordem escrita do juiz para que o devedor seja avisado da cobrança, tenha seus bens guardados para pagar a dívida e esses bens sejam avaliados financeiramente."
+    },
+    {
+      "term": "Verba honorária",
+      "definition": "O pagamento devido aos advogados da outra parte pelos serviços prestados no processo."
+    },
+    {
+      "term": "Embargar a execução",
+      "definition": "Apresentar uma defesa formal na Justiça para tentar anular ou diminuir o valor da cobrança da dívida."
+    }
+  ]
+}

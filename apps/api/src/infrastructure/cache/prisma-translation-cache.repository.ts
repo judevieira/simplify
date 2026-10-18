@@ -15,7 +15,9 @@ export class PrismaTranslationCacheRepository extends TranslationCacheRepository
     super();
   }
 
-  async findValidByHash(contentHash: string): Promise<SimplificationResult | null> {
+  async findValidByHash(
+    contentHash: string,
+  ): Promise<SimplificationResult | null> {
     const entry = await this.prisma.translationCache.findUnique({
       where: { contentHash },
     });
@@ -38,8 +40,19 @@ export class PrismaTranslationCacheRepository extends TranslationCacheRepository
 
     await this.prisma.translationCache.upsert({
       where: { contentHash },
-      create: { contentHash, anonymizedSourceText, translationPayload, createdAt: now, expiresAt },
-      update: { anonymizedSourceText, translationPayload, createdAt: now, expiresAt },
+      create: {
+        contentHash,
+        anonymizedSourceText,
+        translationPayload,
+        createdAt: now,
+        expiresAt,
+      },
+      update: {
+        anonymizedSourceText,
+        translationPayload,
+        createdAt: now,
+        expiresAt,
+      },
     });
   }
 }

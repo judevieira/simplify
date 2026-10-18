@@ -1,0 +1,40 @@
+{
+  "isJuridico": true,
+  "citizenTranslation": "Logo após o pedido inicial apresentado no processo pela pessoa que está cobrando a dívida (exequente), foi considerado que se perdeu a chance de reclamar contra a decisão anterior do juiz (decisão interlocutória). Essa perda do direito ocorreu tanto porque a oportunidade já tinha sido usada antes, quanto porque quem entrou com a ação deixou passar o tempo legal sem apresentar o recurso adequado. Por esse motivo, o valor total da dívida a ser paga foi oficialmente aprovado e confirmado. Em seguida, determinou-se o envio de uma ordem judicial (mandado) para chamar formalmente a pessoa ao processo (citação), bloquear bens para garantir o pagamento (penhora) e calcular o valor desses bens (avaliação). Também foi definida a cobrança dos pagamentos devidos aos advogados (honorários) no limite mais alto possível. Fica garantido à pessoa o direito de apresentar defesa para contestar essa cobrança (embargos à execução), de acordo com a lei.",
+  "executiveSummary": "A decisão confirmou o valor oficial da dívida porque foi perdido o prazo para recorrer de uma decisão anterior. Por conta disso, a Justiça determinou a busca de bens para bloqueio e avaliação, cobrando também a taxa máxima para advogados, mas garantindo à parte o direito de apresentar defesa contra essa cobrança.",
+  "actionsAndDeadlines": [],
+  "glossary": [
+    {
+      "term": "Exequente",
+      "definition": "A pessoa ou empresa que entra na Justiça cobrando o pagamento de uma dívida ou o cumprimento de uma obrigação."
+    },
+    {
+      "term": "Preclusão consumativa",
+      "definition": "Perda do direito de praticar um ato no processo porque a pessoa já realizou esse ato anteriormente."
+    },
+    {
+      "term": "Preclusão temporal",
+      "definition": "Perda do direito de fazer um pedido ou recorrer no processo porque o prazo legal terminou."
+    },
+    {
+      "term": "Decisum interlocutório",
+      "definition": "Decisão tomada pelo juiz durante o andamento do processo que resolve uma questão urgente ou pontual sem finalizar o caso por completo."
+    },
+    {
+      "term": "Quantum debeatur",
+      "definition": "Expressão em latim que significa a quantia exata que deve ser paga."
+    },
+    {
+      "term": "Mandado de citação, penhora e avaliação",
+      "definition": "Ordem judicial para avisar a pessoa sobre a cobrança, separar bens dela para garantir a dívida e definir o valor desses bens."
+    },
+    {
+      "term": "Verba honorária",
+      "definition": "Valor em dinheiro destinado a pagar o trabalho dos advogados que atuaram no caso."
+    },
+    {
+      "term": "Embargar a execução",
+      "definition": "Entrar com uma defesa própria para contestar ou questionar a cobrança que está sendo feita na Justiça."
+    }
+  ]
+}

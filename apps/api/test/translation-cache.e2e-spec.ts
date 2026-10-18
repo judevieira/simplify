@@ -8,7 +8,9 @@ const result: SimplificationResult = {
   isJuridico: true,
   citizenTranslation: 'Você deve pagar o aluguel até o dia 5.',
   executiveSummary: 'Contrato de aluguel.',
-  actionsAndDeadlines: [{ description: 'Pagar o aluguel', deadline: 'todo dia 5' }],
+  actionsAndDeadlines: [
+    { description: 'Pagar o aluguel', deadline: 'todo dia 5' },
+  ],
   glossary: [{ term: 'Locador', definition: 'Dono do imóvel' }],
 };
 
@@ -30,7 +32,9 @@ describe('PrismaTranslationCacheRepository (integração com o banco)', () => {
   });
 
   it('retorna null quando o hash não existe', async () => {
-    expect(await repository.findValidByHash(TEST_HASH_PREFIX + 'inexistente')).toBeNull();
+    expect(
+      await repository.findValidByHash(TEST_HASH_PREFIX + 'inexistente'),
+    ).toBeNull();
   });
 
   it('salva e depois encontra pelo hash', async () => {

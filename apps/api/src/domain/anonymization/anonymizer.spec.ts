@@ -7,13 +7,17 @@ describe('Anonymizer', () => {
     const result = anonymizer.anonymize('CPF nº 123.456.789-00');
 
     expect(result).toBe('CPF nº [DADO_PESSOAL_1]');
-    expect(anonymizer.getReplacements().get('[DADO_PESSOAL_1]')).toBe('123.456.789-00');
+    expect(anonymizer.getReplacements().get('[DADO_PESSOAL_1]')).toBe(
+      '123.456.789-00',
+    );
   });
 
   it('usa o mesmo marcador para o mesmo CPF repetido', () => {
     const anonymizer = new Anonymizer();
 
-    const result = anonymizer.anonymize('123.456.789-00 e de novo 123.456.789-00');
+    const result = anonymizer.anonymize(
+      '123.456.789-00 e de novo 123.456.789-00',
+    );
 
     expect(result).toBe('[DADO_PESSOAL_1] e de novo [DADO_PESSOAL_1]');
   });
@@ -28,7 +32,9 @@ describe('Anonymizer', () => {
   it('troca CPF e e-mail por marcadores diferentes', () => {
     const anonymizer = new Anonymizer();
 
-    const result = anonymizer.anonymize('CPF 123.456.789-00, e-mail joao@gmail.com');
+    const result = anonymizer.anonymize(
+      'CPF 123.456.789-00, e-mail joao@gmail.com',
+    );
 
     expect(result).toBe('CPF [DADO_PESSOAL_2], e-mail [DADO_PESSOAL_1]');
   });

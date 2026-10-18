@@ -18,8 +18,8 @@ export class Anonymizer {
   private markerByValue = new Map<string, string>(); // dado original -> marcador
   private replacements = new Map<string, string>(); //marcador -> dado original
 
-  //ida 
-  anonymize(text: string): string { 
+  //ida
+  anonymize(text: string): string {
     let result = text;
     for (const pattern of PATTERNS) {
       result = result.replace(pattern, (value) => this.toMarker(value));

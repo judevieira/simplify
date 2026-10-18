@@ -1,0 +1,25 @@
+{
+  "isJuridico": true,
+  "citizenTranslation": "Você, que é o inquilino (chamado de LOCATÁRIO), portador do CPF [DADO_PESSOAL_2] e morador do imóvel no CEP [DADO_PESSOAL_4], tem a obrigação de pagar o aluguel todo mês até o dia 10. Se você atrasar o pagamento por mais de 30 dias, o dono do imóvel (chamado de LOCADOR) tem o direito de entrar com uma ação na Justiça para tirar você do imóvel (ação de despejo). Se o dono do imóvel precisar mandar algum aviso ou mensagem para você, ele deve enviar para o e-mail [DADO_PESSOAL_1] ou ligar/mandar mensagem para o telefone [DADO_PESSOAL_3].",
+  "executiveSummary": "Este trecho do contrato diz que o inquilino deve pagar o aluguel até o dia 10 de cada mês. Se o atraso no pagamento passar de 30 dias, o dono do imóvel poderá iniciar um processo na Justiça para retirar o inquilino do local.",
+  "actionsAndDeadlines": [
+    {
+      "description": "Pagar o aluguel mensal",
+      "deadline": "Até o dia 10 de cada mês"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Locatário",
+      "definition": "A pessoa que aluga o imóvel para morar ou usar; o inquilino."
+    },
+    {
+      "term": "Locador",
+      "definition": "O dono do imóvel, que está alugando o espaço para outra pessoa."
+    },
+    {
+      "term": "Ação de despejo",
+      "definition": "Um processo que corre na Justiça para obrigar o inquilino a desocupar e sair do imóvel alugado."
+    }
+  ]
+}
