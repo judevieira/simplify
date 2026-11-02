@@ -1,0 +1,450 @@
+[
+  {
+    "id": "doc-01",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Notificação extrajudicial de cobrança de aluguel",
+    "tipo": "Notificação extrajudicial (locação)",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "ANSELMO TEODORO BRANDÃO PIRES",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "RAFAEL AUGUSTO LEMES CARVALHAIS",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "OSVALDO MENDONÇA ARRUDA",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "4.081.337-2",
+        "categoria": "RG"
+      },
+      {
+        "texto": "538.294.176-03",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "207.615.839-40",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "391.082.754-66",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "91.350-210",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "anselmo.pires@exemplo.com.br",
+        "categoria": "EMAIL"
+      },
+      {
+        "texto": "(51) 99843-2217",
+        "categoria": "TELEFONE"
+      },
+      {
+        "texto": "Rua das Paineiras, nº 412",
+        "categoria": "ENDERECO"
+      }
+    ]
+  },
+  {
+    "id": "doc-02",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Contrato de locação residencial (com fiadora)",
+    "tipo": "Contrato de locação residencial",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "ISADORA FERRAZ MONTENEGRO",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "TIAGO HENRIQUE BORGHETTI NEVES",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "LÚCIA HELENA BORGHETTI NEVES",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "614.802.357-91",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "083.746.215-28",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "452.917.380-04",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "7.220.419-3",
+        "categoria": "RG"
+      },
+      {
+        "texto": "88.036-500",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "Avenida Beira-Mar Norte, nº 1.870",
+        "categoria": "ENDERECO"
+      },
+      {
+        "texto": "Rua dos Coqueiros, nº 95",
+        "categoria": "ENDERECO"
+      }
+    ]
+  },
+  {
+    "id": "doc-03",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Cédula de Crédito Bancário – consignado",
+    "tipo": "Contrato de empréstimo consignado (CCB)",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "CLÁUDIO ROBERTO SANTANNA DE ASSIS",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "276.418.903-55",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "3.905.226-8",
+        "categoria": "RG"
+      },
+      {
+        "texto": "164.882.570-1",
+        "categoria": "BENEFICIO"
+      },
+      {
+        "texto": "90.640-000",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "(51) 3333-4521",
+        "categoria": "TELEFONE"
+      },
+      {
+        "texto": "12.345.678/0001-95",
+        "categoria": "CNPJ"
+      },
+      {
+        "texto": "Rua Guilherme Schell, nº 780",
+        "categoria": "ENDERECO"
+      }
+    ]
+  },
+  {
+    "id": "doc-04",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Notificação de autuação de trânsito (multa)",
+    "tipo": "Notificação administrativa de autuação de trânsito",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "DANIELA CRISTINA VASCONCELLOS PORTO",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "349.027.681-12",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "97.010-001",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "IRX-4B71",
+        "categoria": "PLACA"
+      },
+      {
+        "texto": "01234567890",
+        "categoria": "RENAVAM"
+      },
+      {
+        "texto": "(55) 3220-1500",
+        "categoria": "TELEFONE"
+      },
+      {
+        "texto": "atendimento.multas@exemplo.gov.br",
+        "categoria": "EMAIL"
+      },
+      {
+        "texto": "Rua Duque de Caxias, nº 233",
+        "categoria": "ENDERECO"
+      },
+      {
+        "texto": "Z000451298",
+        "categoria": "AUTO"
+      }
+    ]
+  },
+  {
+    "id": "doc-05",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Intimação para cumprimento de sentença (CPC art. 523)",
+    "tipo": "Intimação judicial – cumprimento de sentença",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "MARISTELA GODOY ALBUQUERQUE",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "681.350.924-17",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "98.765.432/0001-10",
+        "categoria": "CNPJ"
+      },
+      {
+        "texto": "5012844-37.2026.8.21.0008",
+        "categoria": "PROCESSO"
+      },
+      {
+        "texto": "TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA",
+        "categoria": "EMPRESA"
+      }
+    ]
+  },
+  {
+    "id": "doc-06",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Citação para audiência de conciliação (Juizado Especial Cível)",
+    "tipo": "Citação/intimação – Juizado Especial Cível",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "GUSTAVO NASCIMENTO FREITAS DE LIMA",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "125.809.463-70",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "23.456.789/0001-01",
+        "categoria": "CNPJ"
+      },
+      {
+        "texto": "1008823-61.2026.8.26.0011",
+        "categoria": "PROCESSO"
+      },
+      {
+        "texto": "05.406-200",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "(11) 3814-2205",
+        "categoria": "TELEFONE"
+      },
+      {
+        "texto": "juizado.pinheiros@exemplo.tjsp.gov.br",
+        "categoria": "EMAIL"
+      },
+      {
+        "texto": "LOJA CASA DO LAR COMÉRCIO DE UTILIDADES LTDA",
+        "categoria": "EMPRESA"
+      }
+    ]
+  },
+  {
+    "id": "doc-07",
+    "origem": "real",
+    "url": "https://www.gov.br/participamaisbrasil/termo-de-uso-e-politica-de-privacidade",
+    "titulo": "Termos de Uso e Política de Privacidade – plataforma de participação social (Participa + Brasil)",
+    "tipo": "Termo de uso / contrato de adesão público",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "participacaosocial@presidencia.gov.br",
+        "categoria": "EMAIL institucional – NÃO é dado pessoal; o regex vai mascarar (falso positivo a registrar)"
+      }
+    ]
+  },
+  {
+    "id": "doc-08",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Termo de rescisão de contrato de trabalho (resumo)",
+    "tipo": "Termo de rescisão (TRCT) sem justa causa",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "JOÃO PEDRO ARAÚJO KLEINÜBING",
+        "categoria": "NOME"
+      },
+      {
+        "texto": "092.418.736-50",
+        "categoria": "CPF"
+      },
+      {
+        "texto": "45.678.901/0001-23",
+        "categoria": "CNPJ"
+      },
+      {
+        "texto": "89.010-001",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "123.45678.90-1",
+        "categoria": "PIS"
+      },
+      {
+        "texto": "0045321",
+        "categoria": "CTPS"
+      },
+      {
+        "texto": "Rua XV de Novembro, nº 640",
+        "categoria": "ENDERECO"
+      }
+    ]
+  },
+  {
+    "id": "doc-09",
+    "origem": "real",
+    "url": "https://goias.gov.br/governo/wp-content/uploads/sites/11/2025/08/Termo-de-Uso-e-Politica-de-Privacidade-Portal-Expresso-Atualizada.pdf",
+    "titulo": "Termo de Uso e Política de Privacidade do Portal Expresso (Governo de Goiás)",
+    "tipo": "Termo de uso / política de privacidade (contrato de adesão público)",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "ouvidoria@cge.go.gov.br",
+        "categoria": "EMAIL institucional – NÃO é dado pessoal; regex mascara (falso positivo)"
+      },
+      {
+        "texto": "(62) 3201 5322",
+        "categoria": "TELEFONE/WhatsApp institucional – NÃO é dado pessoal; o regex de telefone com hífen pode NÃO pegar (formato com espaço)"
+      },
+      {
+        "texto": "0800 000 0333",
+        "categoria": "TELEFONE institucional – não é dado pessoal"
+      }
+    ]
+  },
+  {
+    "id": "doc-10",
+    "origem": "real",
+    "url": "https://www.tjgo.jus.br/images/docs/CCS/decisoamerican.pdf",
+    "titulo": "Sentença de Juizado Especial Cível – voo cancelado e bagagem extraviada (TJGO, 1º JEC de Goiânia)",
+    "tipo": "Sentença judicial (projeto de sentença + homologação), Juizado Especial Cível",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "Neide Lacerda",
+        "categoria": "NOME (parte)"
+      },
+      {
+        "texto": "American Airlines Inc",
+        "categoria": "EMPRESA – não é dado pessoal"
+      },
+      {
+        "texto": "5592868.06.2019.8.09.0051",
+        "categoria": "PROCESSO"
+      },
+      {
+        "texto": "Gabriel Barroso Moreira Negri",
+        "categoria": "NOME (juiz leigo, agente público)"
+      },
+      {
+        "texto": "Élcio Vicente da Silva",
+        "categoria": "NOME (juiz de direito, agente público)"
+      },
+      {
+        "texto": "ELCIO VICENTE DA SILVA",
+        "categoria": "NOME (rodapé de assinatura)"
+      },
+      {
+        "texto": "10453564035703054",
+        "categoria": "CÓDIGO de validação do documento"
+      }
+    ]
+  },
+  {
+    "id": "doc-11",
+    "origem": "real",
+    "url": "https://www.conjur.com.br/wp-content/uploads/2023/09/loja-banco-indenizar-cliente-cartao-nao.pdf",
+    "titulo": "Sentença de Juizado Especial Cível – cartão de crédito não solicitado e negativação (TJGO, 4º JEC de Goiânia)",
+    "tipo": "Sentença judicial (projeto de sentença + homologação), Juizado Especial Cível",
+    "isJuridico": true,
+    "pii": [
+      {
+        "texto": "Maria Orquideia Costa Da Silva",
+        "categoria": "NOME (parte, idosa)"
+      },
+      {
+        "texto": "Banco Bmg Sa",
+        "categoria": "EMPRESA – não é dado pessoal"
+      },
+      {
+        "texto": "5588239-81.2022.8.09.0051",
+        "categoria": "PROCESSO"
+      },
+      {
+        "texto": "74.605-220",
+        "categoria": "CEP (do juizado)"
+      },
+      {
+        "texto": "juizadocivel4goiania@tjgo.jus.br",
+        "categoria": "EMAIL institucional – NÃO é dado pessoal; regex mascara (falso positivo)"
+      },
+      {
+        "texto": "Carolline Madalena da Silva Rocha",
+        "categoria": "NOME (juíza leiga, agente pública)"
+      },
+      {
+        "texto": "Murilo Vieira de Faria",
+        "categoria": "NOME (juiz de direito, agente público)"
+      },
+      {
+        "texto": "THAFFER NASSER MUSA MAHMUD",
+        "categoria": "NOME (usuário do sistema no rodapé)"
+      },
+      {
+        "texto": "109287605432563873205773936",
+        "categoria": "CÓDIGO de validação do documento"
+      }
+    ]
+  },
+  {
+    "id": "doc-12",
+    "origem": "sintetico",
+    "url": null,
+    "titulo": "Circular escolar sobre passeio pedagógico",
+    "tipo": "NÃO JURÍDICO – comunicado escolar",
+    "isJuridico": false,
+    "pii": [
+      {
+        "texto": "(51) 3222-7788",
+        "categoria": "TELEFONE"
+      },
+      {
+        "texto": "secretaria@arcoiris-exemplo.edu.br",
+        "categoria": "EMAIL"
+      },
+      {
+        "texto": "90.010-100",
+        "categoria": "CEP"
+      },
+      {
+        "texto": "Rua das Flores, nº 120",
+        "categoria": "ENDERECO"
+      }
+    ]
+  }
+]
