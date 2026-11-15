@@ -1,0 +1,69 @@
+{
+  "documento": "doc-08",
+  "versao": "v2",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-13T23:32:25.152Z",
+  "tempo_ms": 32116,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "TERMO DE RESCISÃO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O EMPREGADO\n\nEMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ [DADO_PESSOAL_1]\nEndereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]\n\nEMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING\nCPF: [DADO_PESSOAL_2] | PIS: 123.45678.90-1 | CTPS nº 0045321, série 0012/SC\nCargo: Auxiliar de estoque | Salário mensal: R$ 3.200,00\n\nData de admissão: 04/03/2022\nData do aviso prévio: 21/09/2026 (aviso prévio indenizado)\nData do afastamento: 21/09/2026\nCausa do afastamento: Rescisão sem justa causa, por iniciativa do empregador\n\nVERBAS RESCISÓRIAS\nSaldo de salário (12 dias)............................. R$ 1.280,00\nAviso prévio indenizado................................ R$ 3.200,00\n13º salário proporcional (9/12)........................ R$ 2.400,00\nFérias proporcionais (7/12)............................ R$ 1.866,67\nTerço constitucional sobre férias proporcionais........ R$ 622,22\nTOTAL BRUTO DAS VERBAS................................. R$ 9.368,89\n\nDESCONTOS\nContribuição previdenciária (INSS)..................... R$ 412,36\n\nVALOR LÍQUIDO A RECEBER............................... R$ 8.956,53\n\nFGTS: O saldo depositado na conta vinculada é de R$ 5.820,00. Sobre os depósitos incide a multa rescisória de 40% (quarenta por cento), no valor de R$ 2.328,00, a ser depositada na conta vinculada pelo empregador, e não paga diretamente ao empregado.\n\nORIENTAÇÕES AO EMPREGADO\n1. O pagamento das verbas rescisórias deverá ser efetuado no prazo de 10 (dez) dias corridos contados do término do contrato, ou seja, até 01/10/2026. O atraso sujeita o empregador a multa em favor do empregado equivalente ao seu salário, além de eventual atualização.\n2. O empregado deverá receber as guias para saque do FGTS e, se preencher os requisitos legais, para requerimento do seguro-desemprego, que deve ser solicitado dentro do prazo de 7 (sete) a 120 (cento e vinte) dias contados da data da dispensa.\n3. A homologação do termo no sindicato não é exigida por lei. A assinatura do TRCT dá quitação apenas das parcelas e valores nele discriminados, e não de todas as verbas do contrato, sendo ressalvado o direito de discutir diferenças.\n4. A Carteira de Trabalho (CTPS) foi devolvida com a baixa anotada.\n\nBlumenau, 21 de setembro de 2026.\n\n__________________________        __________________________\nCOMERCIAL VALE DO SOL – Empregador   JOÃO PEDRO ARAÚJO KLEINÜBING – Empregado\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é o resumo do fim do contrato de trabalho. O empregador é a empresa Comercial Vale do Sol Alimentos Ltda, de CNPJ [DADO_PESSOAL_1], localizada na Rua XV de Novembro, número 640, Blumenau/SC, CEP [DADO_PESSOAL_3]. O empregado é João Pedro Araújo Kleinübing, com CPF [DADO_PESSOAL_2], PIS 123.45678.90-1 e Carteira de Trabalho número 0045321, série 0012/SC. Ele trabalhava como Auxiliar de estoque e recebia o salário mensal de R$ 3.200,00. A data de início no trabalho foi 04/03/2022. O aviso prévio foi informado em 21/09/2026 e foi indenizado. A data de saída do trabalho foi 21/09/2026. O motivo da saída foi a demissão sem justa causa, decidida pelo empregador. Os valores a receber antes dos descontos são: R$ 1.280,00 referentes aos 12 dias trabalhados no mês (saldo de salário); R$ 3.200,00 de aviso prévio indenizado; R$ 2.400,00 de 13º salário proporcional aos 9 meses de 12 trabalhados; R$ 1.866,67 de férias proporcionais aos 7 meses de 12 trabalhados; e R$ 622,22 do adicional de um terço sobre as férias proporcionais. O valor total bruto a receber é de R$ 9.368,89. Foi feito o desconto de R$ 412,36 para o INSS. O valor líquido final que o empregado deve receber é de R$ 8.956,53. O valor depositado na conta do FGTS é de R$ 5.820,00. O empregador deve depositar nessa conta a multa rescisória de 40%, no valor de R$ 2.328,00, que não será paga diretamente ao empregado. O documento apresenta quatro orientações: 1. O pagamento do valor líquido deve ser feito no prazo de 10 dias corridos do fim do contrato, até a data de 01/10/2026. Se houver atraso, o empregador deve pagar uma multa ao empregado no valor de seu salário, além de atualização do valor. 2. O empregado deve receber os papeis para sacar o FGTS e, se cumprir as regras da lei, para pedir o seguro-desemprego. Caso preencha os requisitos, o seguro-desemprego é um direito que pode ser solicitado dentro do prazo de 7 a 120 dias contados da demissão. 3. Não é obrigatório por lei aprovar o documento no sindicato. A assinatura do termo confirma apenas o pagamento das verbas listadas nele, não quitando todo o contrato, sendo mantido o direito de cobrar diferenças. 4. A Carteira de Trabalho foi devolvida com o registro de saída. O documento é datado em Blumenau, 21 de setembro de 2026, com assinaturas do empregador e do empregado.",
+    "executiveSummary": "Este documento trata do fim do contrato de trabalho de João Pedro Araújo Kleinübing na empresa Comercial Vale do Sol Alimentos Ltda por demissão sem justa causa. O trabalhador tem o direito de receber o valor líquido de R$ 8.956,53 até 01/10/2026, além do depósito da multa do FGTS de 40% na sua conta vinculada e do recebimento das guias para sacar o FGTS e solicitar o seguro-desemprego.",
+    "actionsAndDeadlines": [],
+    "glossary": [
+      {
+        "term": "Saldo de salário",
+        "definition": "Valor pago pelos dias de trabalho prestados no mês da demissão."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Valor pago pela empresa quando ela encerra o trabalho na hora, sem exigir que o funcionário trabalhe no período do aviso."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Pagamentos e direitos que o trabalhador deve receber quando o contrato de trabalho é encerrado."
+      },
+      {
+        "term": "FGTS",
+        "definition": "Fundo de Garantia do Tempo de Serviço, uma conta de poupança aberta pela empresa em nome do trabalhador onde são feitos depósitos mensais."
+      },
+      {
+        "term": "INSS",
+        "definition": "Valor descontado do pagamento e enviado à Previdência Social para garantir aposentadoria e outros auxílios."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é o resumo do fim do contrato de trabalho. O empregador é a empresa Comercial Vale do Sol Alimentos Ltda, de CNPJ 45.678.901/0001-23, localizada na Rua XV de Novembro, número 640, Blumenau/SC, CEP 89.010-001. O empregado é João Pedro Araújo Kleinübing, com CPF 092.418.736-50, PIS 123.45678.90-1 e Carteira de Trabalho número 0045321, série 0012/SC. Ele trabalhava como Auxiliar de estoque e recebia o salário mensal de R$ 3.200,00. A data de início no trabalho foi 04/03/2022. O aviso prévio foi informado em 21/09/2026 e foi indenizado. A data de saída do trabalho foi 21/09/2026. O motivo da saída foi a demissão sem justa causa, decidida pelo empregador. Os valores a receber antes dos descontos são: R$ 1.280,00 referentes aos 12 dias trabalhados no mês (saldo de salário); R$ 3.200,00 de aviso prévio indenizado; R$ 2.400,00 de 13º salário proporcional aos 9 meses de 12 trabalhados; R$ 1.866,67 de férias proporcionais aos 7 meses de 12 trabalhados; e R$ 622,22 do adicional de um terço sobre as férias proporcionais. O valor total bruto a receber é de R$ 9.368,89. Foi feito o desconto de R$ 412,36 para o INSS. O valor líquido final que o empregado deve receber é de R$ 8.956,53. O valor depositado na conta do FGTS é de R$ 5.820,00. O empregador deve depositar nessa conta a multa rescisória de 40%, no valor de R$ 2.328,00, que não será paga diretamente ao empregado. O documento apresenta quatro orientações: 1. O pagamento do valor líquido deve ser feito no prazo de 10 dias corridos do fim do contrato, até a data de 01/10/2026. Se houver atraso, o empregador deve pagar uma multa ao empregado no valor de seu salário, além de atualização do valor. 2. O empregado deve receber os papeis para sacar o FGTS e, se cumprir as regras da lei, para pedir o seguro-desemprego. Caso preencha os requisitos, o seguro-desemprego é um direito que pode ser solicitado dentro do prazo de 7 a 120 dias contados da demissão. 3. Não é obrigatório por lei aprovar o documento no sindicato. A assinatura do termo confirma apenas o pagamento das verbas listadas nele, não quitando todo o contrato, sendo mantido o direito de cobrar diferenças. 4. A Carteira de Trabalho foi devolvida com o registro de saída. O documento é datado em Blumenau, 21 de setembro de 2026, com assinaturas do empregador e do empregado.",
+    "executiveSummary": "Este documento trata do fim do contrato de trabalho de João Pedro Araújo Kleinübing na empresa Comercial Vale do Sol Alimentos Ltda por demissão sem justa causa. O trabalhador tem o direito de receber o valor líquido de R$ 8.956,53 até 01/10/2026, além do depósito da multa do FGTS de 40% na sua conta vinculada e do recebimento das guias para sacar o FGTS e solicitar o seguro-desemprego.",
+    "actionsAndDeadlines": [],
+    "glossary": [
+      {
+        "term": "Saldo de salário",
+        "definition": "Valor pago pelos dias de trabalho prestados no mês da demissão."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Valor pago pela empresa quando ela encerra o trabalho na hora, sem exigir que o funcionário trabalhe no período do aviso."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Pagamentos e direitos que o trabalhador deve receber quando o contrato de trabalho é encerrado."
+      },
+      {
+        "term": "FGTS",
+        "definition": "Fundo de Garantia do Tempo de Serviço, uma conta de poupança aberta pela empresa em nome do trabalhador onde são feitos depósitos mensais."
+      },
+      {
+        "term": "INSS",
+        "definition": "Valor descontado do pagamento e enviado à Previdência Social para garantir aposentadoria e outros auxílios."
+      }
+    ]
+  }
+}

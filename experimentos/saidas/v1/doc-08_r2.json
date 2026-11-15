@@ -1,0 +1,79 @@
+{
+  "documento": "doc-08",
+  "versao": "v1",
+  "repeticao": 2,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-12T23:17:09.697Z",
+  "tempo_ms": 18515,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "TERMO DE RESCISÃO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O EMPREGADO\n\nEMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ [DADO_PESSOAL_1]\nEndereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]\n\nEMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING\nCPF: [DADO_PESSOAL_2] | PIS: 123.45678.90-1 | CTPS nº 0045321, série 0012/SC\nCargo: Auxiliar de estoque | Salário mensal: R$ 3.200,00\n\nData de admissão: 04/03/2022\nData do aviso prévio: 21/09/2026 (aviso prévio indenizado)\nData do afastamento: 21/09/2026\nCausa do afastamento: Rescisão sem justa causa, por iniciativa do empregador\n\nVERBAS RESCISÓRIAS\nSaldo de salário (12 dias)............................. R$ 1.280,00\nAviso prévio indenizado................................ R$ 3.200,00\n13º salário proporcional (9/12)........................ R$ 2.400,00\nFérias proporcionais (7/12)............................ R$ 1.866,67\nTerço constitucional sobre férias proporcionais........ R$ 622,22\nTOTAL BRUTO DAS VERBAS................................. R$ 9.368,89\n\nDESCONTOS\nContribuição previdenciária (INSS)..................... R$ 412,36\n\nVALOR LÍQUIDO A RECEBER............................... R$ 8.956,53\n\nFGTS: O saldo depositado na conta vinculada é de R$ 5.820,00. Sobre os depósitos incide a multa rescisória de 40% (quarenta por cento), no valor de R$ 2.328,00, a ser depositada na conta vinculada pelo empregador, e não paga diretamente ao empregado.\n\nORIENTAÇÕES AO EMPREGADO\n1. O pagamento das verbas rescisórias deverá ser efetuado no prazo de 10 (dez) dias corridos contados do término do contrato, ou seja, até 01/10/2026. O atraso sujeita o empregador a multa em favor do empregado equivalente ao seu salário, além de eventual atualização.\n2. O empregado deverá receber as guias para saque do FGTS e, se preencher os requisitos legais, para requerimento do seguro-desemprego, que deve ser solicitado dentro do prazo de 7 (sete) a 120 (cento e vinte) dias contados da data da dispensa.\n3. A homologação do termo no sindicato não é exigida por lei. A assinatura do TRCT dá quitação apenas das parcelas e valores nele discriminados, e não de todas as verbas do contrato, sendo ressalvado o direito de discutir diferenças.\n4. A Carteira de Trabalho (CTPS) foi devolvida com a baixa anotada.\n\nBlumenau, 21 de setembro de 2026.\n\n__________________________        __________________________\nCOMERCIAL VALE DO SOL – Empregador   JOÃO PEDRO ARAÚJO KLEINÜBING – Empregado\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este é o documento de encerramento do contrato de trabalho entre a empresa Comercial Vale do Sol Alimentos Ltda (CNPJ [DADO_PESSOAL_1], situada na Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]) e o trabalhador João Pedro Araújo Kleinübing (CPF [DADO_PESSOAL_2], PIS 123.45678.90-1, Carteira de Trabalho nº 0045321, série 0012/SC), que trabalhava como auxiliar de estoque com salário mensal de R$ 3.200,00. O trabalhador começou na empresa em 04/03/2022 e foi demitido sem justa causa no dia 21/09/2026, com aviso prévio pago pela empresa. Os valores a receber são: R$ 1.280,00 pelos 12 dias trabalhados no mês; R$ 3.200,00 de aviso prévio pago; R$ 2.400,00 referente a 9 meses do 13º salário; R$ 1.866,67 referente a 7 meses de férias; e R$ 622,22 referente ao adicional de um terço das férias. O valor total bruto somava R$ 9.368,89. O único desconto feito foi de R$ 412,36 para o INSS, resultando no valor final líquido de R$ 8.956,53 a ser recebido pelo trabalhador. Além disso, o dinheiro acumulado no FGTS é de R$ 5.820,00, e a empresa deve depositar uma multa de 40% sobre esse FGTS (no valor de R$ 2.328,00) direto na conta do FGTS do trabalhador, e não na mão dele. Orientações importantes: A empresa precisa pagar o valor de R$ 8.956,53 em até 10 dias corridos depois do fim do contrato, ou seja, até o dia 01/10/2026. Se a empresa atrasar, terá que pagar uma multa no valor de um salário do trabalhador, além de correção do dinheiro. O trabalhador deve receber os papéis para sacar o FGTS e para pedir o seguro-desemprego. O pedido do seguro-desemprego precisa ser feito entre 7 dias e 120 dias depois da demissão, se o trabalhador cumprir as regras do benefício. Não é obrigatório ir ao sindicato para aprovar este documento. Assinar este papel significa apenas que o trabalhador concorda que recebeu os valores mostrados nele, mas não impede que ele busque outros direitos ou valores que faltarem na Justiça. A Carteira de Trabalho já foi devolvida com a anotação da saída do emprego. Documento assinado em Blumenau, no dia 21 de setembro de 2026.",
+    "executiveSummary": "Este documento registra o fim do contrato de trabalho de João Pedro Araújo Kleinübing com a empresa Comercial Vale do Sol Alimentos Ltda por demissão sem justa causa. O trabalhador tem o direito de receber R$ 8.956,53 em dinheiro até 01/10/2026, além de ter o depósito da multa do FGTS em sua conta bancária do fundo e receber as guias para saque do FGTS e seguro-desemprego.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Receber o pagamento das verbas rescisórias no valor líquido de R$ 8.956,53 pago pela empresa.",
+        "deadline": "01/10/2026"
+      },
+      {
+        "description": "Solicitar o benefício do seguro-desemprego utilizando as guias recebidas da empresa, se preencher os requisitos legais.",
+        "deadline": "Entre 28/09/2026 e 19/01/2027 (de 7 a 120 dias após a data da dispensa)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Rescisão sem justa causa",
+        "definition": "Quando o patrão demite o funcionário sem que o trabalhador tenha cometido uma falta grave."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Quando a empresa demite o funcionário e prefere pagar o valor do salário do período de aviso sem exigir que o funcionário trabalhe esses dias."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Os valores em dinheiro que o trabalhador tem o direito de receber ao ser demitido, como dias trabalhados, férias e 13º salário."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Confirmação ou declaração de que determinado pagamento ou conta foi pago."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este é o documento de encerramento do contrato de trabalho entre a empresa Comercial Vale do Sol Alimentos Ltda (CNPJ 45.678.901/0001-23, situada na Rua XV de Novembro, nº 640, Blumenau/SC, CEP 89.010-001) e o trabalhador João Pedro Araújo Kleinübing (CPF 092.418.736-50, PIS 123.45678.90-1, Carteira de Trabalho nº 0045321, série 0012/SC), que trabalhava como auxiliar de estoque com salário mensal de R$ 3.200,00. O trabalhador começou na empresa em 04/03/2022 e foi demitido sem justa causa no dia 21/09/2026, com aviso prévio pago pela empresa. Os valores a receber são: R$ 1.280,00 pelos 12 dias trabalhados no mês; R$ 3.200,00 de aviso prévio pago; R$ 2.400,00 referente a 9 meses do 13º salário; R$ 1.866,67 referente a 7 meses de férias; e R$ 622,22 referente ao adicional de um terço das férias. O valor total bruto somava R$ 9.368,89. O único desconto feito foi de R$ 412,36 para o INSS, resultando no valor final líquido de R$ 8.956,53 a ser recebido pelo trabalhador. Além disso, o dinheiro acumulado no FGTS é de R$ 5.820,00, e a empresa deve depositar uma multa de 40% sobre esse FGTS (no valor de R$ 2.328,00) direto na conta do FGTS do trabalhador, e não na mão dele. Orientações importantes: A empresa precisa pagar o valor de R$ 8.956,53 em até 10 dias corridos depois do fim do contrato, ou seja, até o dia 01/10/2026. Se a empresa atrasar, terá que pagar uma multa no valor de um salário do trabalhador, além de correção do dinheiro. O trabalhador deve receber os papéis para sacar o FGTS e para pedir o seguro-desemprego. O pedido do seguro-desemprego precisa ser feito entre 7 dias e 120 dias depois da demissão, se o trabalhador cumprir as regras do benefício. Não é obrigatório ir ao sindicato para aprovar este documento. Assinar este papel significa apenas que o trabalhador concorda que recebeu os valores mostrados nele, mas não impede que ele busque outros direitos ou valores que faltarem na Justiça. A Carteira de Trabalho já foi devolvida com a anotação da saída do emprego. Documento assinado em Blumenau, no dia 21 de setembro de 2026.",
+    "executiveSummary": "Este documento registra o fim do contrato de trabalho de João Pedro Araújo Kleinübing com a empresa Comercial Vale do Sol Alimentos Ltda por demissão sem justa causa. O trabalhador tem o direito de receber R$ 8.956,53 em dinheiro até 01/10/2026, além de ter o depósito da multa do FGTS em sua conta bancária do fundo e receber as guias para saque do FGTS e seguro-desemprego.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Receber o pagamento das verbas rescisórias no valor líquido de R$ 8.956,53 pago pela empresa.",
+        "deadline": "01/10/2026"
+      },
+      {
+        "description": "Solicitar o benefício do seguro-desemprego utilizando as guias recebidas da empresa, se preencher os requisitos legais.",
+        "deadline": "Entre 28/09/2026 e 19/01/2027 (de 7 a 120 dias após a data da dispensa)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Rescisão sem justa causa",
+        "definition": "Quando o patrão demite o funcionário sem que o trabalhador tenha cometido uma falta grave."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Quando a empresa demite o funcionário e prefere pagar o valor do salário do período de aviso sem exigir que o funcionário trabalhe esses dias."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Os valores em dinheiro que o trabalhador tem o direito de receber ao ser demitido, como dias trabalhados, férias e 13º salário."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Confirmação ou declaração de que determinado pagamento ou conta foi pago."
+      }
+    ]
+  }
+}

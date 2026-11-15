@@ -1,0 +1,111 @@
+{
+  "documento": "doc-05",
+  "versao": "v1",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-05T02:19:22.441Z",
+  "tempo_ms": 18405,
+  "tentativas": 2,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DO RIO GRANDE DO SUL\nCOMARCA DE CANOAS – 3ª VARA CÍVEL\n\nPROCESSO Nº 5012844-37.2026.8.21.0008\nCLASSE: CUMPRIMENTO DE SENTENÇA\nEXEQUENTE: MARISTELA GODOY ALBUQUERQUE – CPF [DADO_PESSOAL_2]\nEXECUTADO: TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA – CNPJ [DADO_PESSOAL_1]\n\nATO ORDINATÓRIO / INTIMAÇÃO\n\nFica o EXECUTADO, por seu procurador, INTIMADO para, no prazo de 15 (quinze) dias úteis, contados da publicação desta intimação, efetuar o pagamento voluntário do débito apontado na memória de cálculo apresentada pela EXEQUENTE, no valor de R$ 7.352,18 (sete mil, trezentos e cinquenta e dois reais e dezoito centavos), atualizado até 30/09/2026, nos termos do art. 523 do Código de Processo Civil.\n\nFica advertido o EXECUTADO de que, não ocorrendo o pagamento voluntário no prazo acima assinalado, incidirá sobre o débito multa de 10% (dez por cento) e honorários advocatícios, também de 10% (dez por cento), sobre o valor da condenação, e terá início a fase de expropriação, com a expedição de mandado de penhora e avaliação de bens, inclusive por meio de bloqueio eletrônico de ativos financeiros.\n\nTranscorrido o prazo de pagamento sem que o valor seja satisfeito, inicia-se, independentemente de nova intimação ou de penhora, o prazo de 15 (quinze) dias para que o EXECUTADO, querendo, apresente IMPUGNAÇÃO ao cumprimento de sentença, nos termos do art. 525 do CPC, nos próprios autos. A impugnação, em regra, não impede a prática dos atos executivos.\n\nO débito decorre da sentença transitada em julgado em 12/08/2026, que condenou o EXECUTADO ao pagamento de indenização por danos materiais em razão de acidente de trânsito ocorrido em 03/03/2024, com juros de mora e correção monetária desde o evento danoso.\n\nCumpra-se. Intimem-se.\n\nCanoas, 07 de outubro de 2026.\n\nFulana de Tal Exemplo\nServidora de Secretaria\nDocumento assinado eletronicamente.\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "A Justiça do Estado do Rio Grande do Sul, da 3ª Vara Cível da comarca de Canoas, envia este aviso referente ao processo número 5012844-37.2026.8.21.0008, no qual se cobra uma dívida fixada judicialmente. A pessoa que cobra é Maristela Godoy Albuquerque, portadora do CPF [DADO_PESSOAL_2]. A empresa cobrada é a Transportes Rodoviários Pampeiro Ltda, de CNPJ [DADO_PESSOAL_1]. Por este aviso, a empresa cobrada, representada por seu advogado, fica notificada para realizar o pagamento voluntário do valor de R$ 7.352,18 no prazo de 15 dias úteis, contados a partir da publicação desta intimação. Esse valor foi calculado com atualização até 30/09/2026, com base no artigo 523 do Código de Processo Civil. A empresa fica alertada de que, se não fizer o pagamento voluntário dentro do prazo, haverá a cobrança adicional de uma multa de 10% e também de 10% para pagamento dos advogados sobre o valor total da condenação. Além disso, terá início a fase de retirada de bens, com emissão de ordem para tomar e avaliar bens, o que inclui o bloqueio direto de dinheiro em conta bancária por sistema eletrônico. Caso o prazo para pagamento passe sem que o dinheiro seja pago, começará automaticamente, sem necessidade de novo aviso ou de apreensão de bens, o prazo de 15 dias para que a empresa apresente sua defesa no processo, chamada de impugnação, segundo o artigo 525 do Código de Processo Civil. A apresentação dessa defesa, em regra, não paralisa os atos da Justiça para tomar os bens. O valor cobrado é resultado de uma decisão final da qual não cabe mais recurso, definida em 12/08/2026, que condenou a empresa a pagar indenização por prejuízos materiais causados em um acidente de trânsito ocorrido em 03/03/2024, acrescido de juros pelo atraso e correção do dinheiro desde o dia do acidente. Cumpra-se e intimem-se. Canoas, 07 de outubro de 2026. Documento assinado eletronicamente por Fulana de Tal Exemplo, servidora de secretaria.",
+    "executiveSummary": "A Justiça determinou que a empresa Transportes Rodoviários Pampeiro Ltda pague a quantia de R$ 7.352,18 a Maristela Godoy Albuquerque devido a prejuízos causados por um acidente de trânsito. Se a empresa não pagar o valor no prazo determinado, haverá aplicação de multa, cobrança de honorários e a Justiça poderá bloquear suas contas bancárias ou tomar seus bens.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento espontâneo da quantia de R$ 7.352,18 informada na conta do processo.",
+        "deadline": "15 dias úteis a contar da publicação da intimação"
+      },
+      {
+        "description": "Apresentar defesa (impugnação ao cumprimento de sentença) no próprio processo, caso não pague voluntariamente.",
+        "deadline": "15 dias úteis após o fim do prazo de pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Fase do processo em que a Justiça faz cumprir a decisão final que determinou o pagamento de uma dívida."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o valor e está cobrando a dívida na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que tem o dever de pagar a dívida cobrada no processo."
+      },
+      {
+        "term": "Ato ordinatório / Intimação",
+        "definition": "Aviso oficial emitido pelo cartório do processo para comunicar as partes sobre uma ordem da Justiça."
+      },
+      {
+        "term": "Expropriação",
+        "definition": "Procedimento em que a Justiça toma bens ou dinheiro do devedor para pagar quem tem direito de receber."
+      },
+      {
+        "term": "Penhora",
+        "definition": "Apreensão formal de bens ou bloqueio de dinheiro de quem deve para garantir o pagamento da dívida."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Defesa que a parte cobrada apresenta no processo para questionar a cobrança ou o valor cobrado."
+      },
+      {
+        "term": "Transitada em julgado",
+        "definition": "Decisão definitiva da Justiça da qual não se pode mais recorrer."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "A Justiça do Estado do Rio Grande do Sul, da 3ª Vara Cível da comarca de Canoas, envia este aviso referente ao processo número 5012844-37.2026.8.21.0008, no qual se cobra uma dívida fixada judicialmente. A pessoa que cobra é Maristela Godoy Albuquerque, portadora do CPF 681.350.924-17. A empresa cobrada é a Transportes Rodoviários Pampeiro Ltda, de CNPJ 98.765.432/0001-10. Por este aviso, a empresa cobrada, representada por seu advogado, fica notificada para realizar o pagamento voluntário do valor de R$ 7.352,18 no prazo de 15 dias úteis, contados a partir da publicação desta intimação. Esse valor foi calculado com atualização até 30/09/2026, com base no artigo 523 do Código de Processo Civil. A empresa fica alertada de que, se não fizer o pagamento voluntário dentro do prazo, haverá a cobrança adicional de uma multa de 10% e também de 10% para pagamento dos advogados sobre o valor total da condenação. Além disso, terá início a fase de retirada de bens, com emissão de ordem para tomar e avaliar bens, o que inclui o bloqueio direto de dinheiro em conta bancária por sistema eletrônico. Caso o prazo para pagamento passe sem que o dinheiro seja pago, começará automaticamente, sem necessidade de novo aviso ou de apreensão de bens, o prazo de 15 dias para que a empresa apresente sua defesa no processo, chamada de impugnação, segundo o artigo 525 do Código de Processo Civil. A apresentação dessa defesa, em regra, não paralisa os atos da Justiça para tomar os bens. O valor cobrado é resultado de uma decisão final da qual não cabe mais recurso, definida em 12/08/2026, que condenou a empresa a pagar indenização por prejuízos materiais causados em um acidente de trânsito ocorrido em 03/03/2024, acrescido de juros pelo atraso e correção do dinheiro desde o dia do acidente. Cumpra-se e intimem-se. Canoas, 07 de outubro de 2026. Documento assinado eletronicamente por Fulana de Tal Exemplo, servidora de secretaria.",
+    "executiveSummary": "A Justiça determinou que a empresa Transportes Rodoviários Pampeiro Ltda pague a quantia de R$ 7.352,18 a Maristela Godoy Albuquerque devido a prejuízos causados por um acidente de trânsito. Se a empresa não pagar o valor no prazo determinado, haverá aplicação de multa, cobrança de honorários e a Justiça poderá bloquear suas contas bancárias ou tomar seus bens.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento espontâneo da quantia de R$ 7.352,18 informada na conta do processo.",
+        "deadline": "15 dias úteis a contar da publicação da intimação"
+      },
+      {
+        "description": "Apresentar defesa (impugnação ao cumprimento de sentença) no próprio processo, caso não pague voluntariamente.",
+        "deadline": "15 dias úteis após o fim do prazo de pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Fase do processo em que a Justiça faz cumprir a decisão final que determinou o pagamento de uma dívida."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o valor e está cobrando a dívida na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que tem o dever de pagar a dívida cobrada no processo."
+      },
+      {
+        "term": "Ato ordinatório / Intimação",
+        "definition": "Aviso oficial emitido pelo cartório do processo para comunicar as partes sobre uma ordem da Justiça."
+      },
+      {
+        "term": "Expropriação",
+        "definition": "Procedimento em que a Justiça toma bens ou dinheiro do devedor para pagar quem tem direito de receber."
+      },
+      {
+        "term": "Penhora",
+        "definition": "Apreensão formal de bens ou bloqueio de dinheiro de quem deve para garantir o pagamento da dívida."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Defesa que a parte cobrada apresenta no processo para questionar a cobrança ou o valor cobrado."
+      },
+      {
+        "term": "Transitada em julgado",
+        "definition": "Decisão definitiva da Justiça da qual não se pode mais recorrer."
+      }
+    ]
+  }
+}

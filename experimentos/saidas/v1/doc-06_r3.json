@@ -1,0 +1,119 @@
+{
+  "documento": "doc-06",
+  "versao": "v1",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-05T02:22:27.314Z",
+  "tempo_ms": 18077,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO\nJUIZADO ESPECIAL CÍVEL – FORO REGIONAL DE PINHEIROS\n\nCARTA DE CITAÇÃO E INTIMAÇÃO PARA AUDIÊNCIA DE CONCILIAÇÃO\n\nProcesso nº 1008823-61.2026.8.26.0011\nProcedimento do Juizado Especial Cível\nAUTOR: GUSTAVO NASCIMENTO FREITAS DE LIMA – CPF [DADO_PESSOAL_3]\nRÉ: LOJA CASA DO LAR COMÉRCIO DE UTILIDADES LTDA – CNPJ [DADO_PESSOAL_2]\n\nFica a RÉ CITADA para comparecer à audiência de conciliação designada para o dia 18 de novembro de 2026, às 14h30, na sala de audiências do Juizado, situado na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP [DADO_PESSOAL_5], para responder à ação movida pelo AUTOR, cuja cópia da petição inicial segue anexa.\n\nNa ação, o AUTOR alega ter adquirido, em 15/07/2026, um refrigerador no valor de R$ 3.490,00, que apresentou defeito em 2 (dois) meses de uso, não tendo a ré promovido o reparo no prazo de 30 (trinta) dias. Pede a restituição do valor pago ou a substituição do produto, além de indenização por danos morais no valor de R$ 5.000,00.\n\nADVERTÊNCIAS:\na) A ausência da RÉ à audiência, ou a ausência de seu representante, implicará REVELIA, presumindo-se verdadeiras as alegações de fato feitas pelo AUTOR, e será proferido julgamento de plano.\nb) A pessoa jurídica deve comparecer por meio de PREPOSTO, munido de carta de preposição com poderes para transigir, juntamente com cópia do contrato social.\nc) A CONTESTAÇÃO, escrita ou oral, e os documentos que a instruam deverão ser apresentados na própria audiência, caso não haja acordo, ou até o seu início.\nd) A ausência do AUTOR à audiência acarretará a extinção do processo sem resolução do mérito.\ne) Nas causas de valor até 20 (vinte) salários mínimos, as partes podem comparecer sem advogado; acima de 20 salários mínimos, a assistência de advogado é obrigatória.\nf) Havendo acordo, será homologado pelo Juiz e terá eficácia de título executivo.\n\nAs partes poderão acompanhar o processo e obter informações pelo e-mail [DADO_PESSOAL_1] ou pelo telefone [DADO_PESSOAL_4].\n\nSão Paulo, 05 de outubro de 2026.\n\nEscrevente Técnico Judiciário\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO. JUIZADO ESPECIAL CÍVEL – FORO REGIONAL DE PINHEIROS. CARTA DE CITAÇÃO E INTIMAÇÃO PARA AUDIÊNCIA DE CONCILIAÇÃO. Processo número 1008823-61.2026.8.26.0011. Procedimento do Juizado Especial Cível. AUTOR: GUSTAVO NASCIMENTO FREITAS DE LIMA – CPF [DADO_PESSOAL_3]. RÉ: LOJA CASA DO LAR COMÉRCIO DE UTILIDADES LTDA – CNPJ [DADO_PESSOAL_2]. A empresa RÉ fica avisada e chamada para ir à reunião de conciliação marcada para o dia 18 de novembro de 2026, às 14h30, na sala de audiências do Juizado, localizado na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP [DADO_PESSOAL_5], para responder ao processo iniciado pelo AUTOR. A cópia do pedido inicial do autor vai junta com este documento. No processo, o AUTOR diz que comprou, em 15/07/2026, uma geladeira no valor de R$ 3.490,00, que quebrou com 2 (dois) meses de uso, e que a empresa ré não fez o conserto no prazo de 30 (trinta) dias. Ele pede o dinheiro de volta ou a troca do produto, além de uma indenização por danos morais no valor de R$ 5.000,00. AVISOS IMPORTANTES: a) Se a RÉ ou seu representante não comparecer à reunião, acontecerá a REVELIA. Isso significa que a Justiça vai considerar como verdade tudo o que o AUTOR disse e julgará o caso imediatamente. b) A empresa deve mandar um representante (PREPOSTO) munido de carta de preposição com poderes para fazer acordo, além da cópia do contrato social da empresa. c) A defesa (CONTESTAÇÃO), por escrito ou falada, e os documentos devem ser entregues na própria reunião, se não houver acordo, ou até o início dela. d) Se o AUTOR faltar à reunião, o processo será encerrado sem julgamento. e) Em causas de valor até 20 salários mínimos, as pessoas podem ir sem advogado; acima de 20 salários mínimos, é obrigatório ter advogado. f) Se houver acordo, ele será aprovado pelo Juiz e valerá como uma cobrança judicial oficial. As partes podem acompanhar o processo e pedir informações pelo e-mail [DADO_PESSOAL_1] ou pelo telefone [DADO_PESSOAL_4]. São Paulo, 05 de outubro de 2026. Escrevente Técnico Judiciário.",
+    "executiveSummary": "Este documento é um aviso da Justiça para a empresa Loja Casa do Lar. Um cliente abriu um processo cobrando a devolução do dinheiro ou a troca de uma geladeira com defeito, além de R$ 5.000,00 por danos morais. A empresa deve ir à audiência no dia 18 de novembro de 2026 com sua defesa e documentos, pois se faltar perderá a ação automaticamente.",
+    "actionsAndDeadlines": [
+      {
+        "description": "A empresa ré deve comparecer à audiência de conciliação no Juizado Especial Cível (Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP) acompanhada de preposto, carta de preposição e contrato social.",
+        "deadline": "18/11/2026 às 14h30"
+      },
+      {
+        "description": "A empresa ré deve apresentar sua contestação (defesa) e os documentos que comprovam sua versão, caso não haja acordo.",
+        "deadline": "Até o início da audiência em 18/11/2026"
+      },
+      {
+        "description": "O autor deve comparecer à audiência de conciliação sob pena de o processo ser cancelado.",
+        "deadline": "18/11/2026 às 14h30"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Citação",
+        "definition": "Aviso oficial da Justiça que informa a uma pessoa ou empresa que existe um processo contra ela."
+      },
+      {
+        "term": "Intimação",
+        "definition": "Ordem da Justiça para que alguém faça algo ou compareça a um compromisso do processo."
+      },
+      {
+        "term": "Audiência de conciliação",
+        "definition": "Reunião organizada pelo tribunal para tentar fazer com que as partes cheguem a um acordo amigável."
+      },
+      {
+        "term": "Revelia",
+        "definition": "Situação em que o réu não comparece à Justiça ou não se defende, fazendo com que o juiz considere verdadeiras as alegações do autor."
+      },
+      {
+        "term": "Preposto",
+        "definition": "Pessoa indicada por uma empresa para representá-la na Justiça e tomar decisões na audiência."
+      },
+      {
+        "term": "Contestação",
+        "definition": "Documento de defesa em que o réu responde às acusações e explica a sua versão dos fatos."
+      },
+      {
+        "term": "Petição inicial",
+        "definition": "O primeiro documento do processo, onde a pessoa que está processando explica o problema e faz os seus pedidos ao juiz."
+      },
+      {
+        "term": "Título executivo",
+        "definition": "Documento oficial que dá direito de cobrar na Justiça o cumprimento de uma obrigação ou valor não pago."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO. JUIZADO ESPECIAL CÍVEL – FORO REGIONAL DE PINHEIROS. CARTA DE CITAÇÃO E INTIMAÇÃO PARA AUDIÊNCIA DE CONCILIAÇÃO. Processo número 1008823-61.2026.8.26.0011. Procedimento do Juizado Especial Cível. AUTOR: GUSTAVO NASCIMENTO FREITAS DE LIMA – CPF 125.809.463-70. RÉ: LOJA CASA DO LAR COMÉRCIO DE UTILIDADES LTDA – CNPJ 23.456.789/0001-01. A empresa RÉ fica avisada e chamada para ir à reunião de conciliação marcada para o dia 18 de novembro de 2026, às 14h30, na sala de audiências do Juizado, localizado na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP 05.406-200, para responder ao processo iniciado pelo AUTOR. A cópia do pedido inicial do autor vai junta com este documento. No processo, o AUTOR diz que comprou, em 15/07/2026, uma geladeira no valor de R$ 3.490,00, que quebrou com 2 (dois) meses de uso, e que a empresa ré não fez o conserto no prazo de 30 (trinta) dias. Ele pede o dinheiro de volta ou a troca do produto, além de uma indenização por danos morais no valor de R$ 5.000,00. AVISOS IMPORTANTES: a) Se a RÉ ou seu representante não comparecer à reunião, acontecerá a REVELIA. Isso significa que a Justiça vai considerar como verdade tudo o que o AUTOR disse e julgará o caso imediatamente. b) A empresa deve mandar um representante (PREPOSTO) munido de carta de preposição com poderes para fazer acordo, além da cópia do contrato social da empresa. c) A defesa (CONTESTAÇÃO), por escrito ou falada, e os documentos devem ser entregues na própria reunião, se não houver acordo, ou até o início dela. d) Se o AUTOR faltar à reunião, o processo será encerrado sem julgamento. e) Em causas de valor até 20 salários mínimos, as pessoas podem ir sem advogado; acima de 20 salários mínimos, é obrigatório ter advogado. f) Se houver acordo, ele será aprovado pelo Juiz e valerá como uma cobrança judicial oficial. As partes podem acompanhar o processo e pedir informações pelo e-mail juizado.pinheiros@exemplo.tjsp.gov.br ou pelo telefone (11) 3814-2205. São Paulo, 05 de outubro de 2026. Escrevente Técnico Judiciário.",
+    "executiveSummary": "Este documento é um aviso da Justiça para a empresa Loja Casa do Lar. Um cliente abriu um processo cobrando a devolução do dinheiro ou a troca de uma geladeira com defeito, além de R$ 5.000,00 por danos morais. A empresa deve ir à audiência no dia 18 de novembro de 2026 com sua defesa e documentos, pois se faltar perderá a ação automaticamente.",
+    "actionsAndDeadlines": [
+      {
+        "description": "A empresa ré deve comparecer à audiência de conciliação no Juizado Especial Cível (Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP) acompanhada de preposto, carta de preposição e contrato social.",
+        "deadline": "18/11/2026 às 14h30"
+      },
+      {
+        "description": "A empresa ré deve apresentar sua contestação (defesa) e os documentos que comprovam sua versão, caso não haja acordo.",
+        "deadline": "Até o início da audiência em 18/11/2026"
+      },
+      {
+        "description": "O autor deve comparecer à audiência de conciliação sob pena de o processo ser cancelado.",
+        "deadline": "18/11/2026 às 14h30"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Citação",
+        "definition": "Aviso oficial da Justiça que informa a uma pessoa ou empresa que existe um processo contra ela."
+      },
+      {
+        "term": "Intimação",
+        "definition": "Ordem da Justiça para que alguém faça algo ou compareça a um compromisso do processo."
+      },
+      {
+        "term": "Audiência de conciliação",
+        "definition": "Reunião organizada pelo tribunal para tentar fazer com que as partes cheguem a um acordo amigável."
+      },
+      {
+        "term": "Revelia",
+        "definition": "Situação em que o réu não comparece à Justiça ou não se defende, fazendo com que o juiz considere verdadeiras as alegações do autor."
+      },
+      {
+        "term": "Preposto",
+        "definition": "Pessoa indicada por uma empresa para representá-la na Justiça e tomar decisões na audiência."
+      },
+      {
+        "term": "Contestação",
+        "definition": "Documento de defesa em que o réu responde às acusações e explica a sua versão dos fatos."
+      },
+      {
+        "term": "Petição inicial",
+        "definition": "O primeiro documento do processo, onde a pessoa que está processando explica o problema e faz os seus pedidos ao juiz."
+      },
+      {
+        "term": "Título executivo",
+        "definition": "Documento oficial que dá direito de cobrar na Justiça o cumprimento de uma obrigação ou valor não pago."
+      }
+    ]
+  }
+}

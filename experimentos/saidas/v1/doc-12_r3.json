@@ -1,0 +1,27 @@
+{
+  "documento": "doc-12",
+  "versao": "v1",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-12T23:34:00.036Z",
+  "tempo_ms": 4954,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "COLÉGIO ARCO-ÍRIS – EDUCAÇÃO INFANTIL E FUNDAMENTAL\nCIRCULAR Nº 42/2026\n\nAos pais e responsáveis dos alunos do 3º ano do Ensino Fundamental,\n\nInformamos que, no dia 6 de novembro de 2026 (sexta-feira), realizaremos o passeio pedagógico ao Museu de Ciências e Tecnologia, em Porto Alegre, como parte do projeto \"Explorando a Natureza\".\n\nSaída do colégio: 8h, em frente à portaria principal.\nRetorno previsto: 16h30.\nValor do passeio: R$ 65,00, incluindo transporte e ingresso, que pode ser pago na secretaria até o dia 28 de outubro.\n\nO que levar: lanche, garrafa de água, boné e protetor solar. Os alunos devem vir com o uniforme completo e tênis.\n\nCaso o seu filho tenha alguma alergia ou necessidade especial de cuidado, pedimos que informe a professora Marta, pelo telefone [DADO_PESSOAL_2] ou pelo e-mail [DADO_PESSOAL_1]\n\nContamos com a colaboração de todos para que o passeio seja uma experiência incrível!\n\nAtenciosamente,\nCoordenação Pedagógica\nColégio Arco-Íris\nRua das Flores, nº 120, Porto Alegre/RS, CEP [DADO_PESSOAL_3]\n",
+  "resposta": {
+    "isJuridico": false,
+    "citizenTranslation": "",
+    "executiveSummary": "",
+    "actionsAndDeadlines": [],
+    "glossary": []
+  },
+  "resposta_final": {
+    "isJuridico": false,
+    "citizenTranslation": "",
+    "executiveSummary": "",
+    "actionsAndDeadlines": [],
+    "glossary": []
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "documento": "doc-06",
+  "versao": "v1",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-05T02:19:55.267Z",
+  "tempo_ms": 28754,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DE SÃO PAULO\nJUIZADO ESPECIAL CÍVEL – FORO REGIONAL DE PINHEIROS\n\nCARTA DE CITAÇÃO E INTIMAÇÃO PARA AUDIÊNCIA DE CONCILIAÇÃO\n\nProcesso nº 1008823-61.2026.8.26.0011\nProcedimento do Juizado Especial Cível\nAUTOR: GUSTAVO NASCIMENTO FREITAS DE LIMA – CPF [DADO_PESSOAL_3]\nRÉ: LOJA CASA DO LAR COMÉRCIO DE UTILIDADES LTDA – CNPJ [DADO_PESSOAL_2]\n\nFica a RÉ CITADA para comparecer à audiência de conciliação designada para o dia 18 de novembro de 2026, às 14h30, na sala de audiências do Juizado, situado na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP [DADO_PESSOAL_5], para responder à ação movida pelo AUTOR, cuja cópia da petição inicial segue anexa.\n\nNa ação, o AUTOR alega ter adquirido, em 15/07/2026, um refrigerador no valor de R$ 3.490,00, que apresentou defeito em 2 (dois) meses de uso, não tendo a ré promovido o reparo no prazo de 30 (trinta) dias. Pede a restituição do valor pago ou a substituição do produto, além de indenização por danos morais no valor de R$ 5.000,00.\n\nADVERTÊNCIAS:\na) A ausência da RÉ à audiência, ou a ausência de seu representante, implicará REVELIA, presumindo-se verdadeiras as alegações de fato feitas pelo AUTOR, e será proferido julgamento de plano.\nb) A pessoa jurídica deve comparecer por meio de PREPOSTO, munido de carta de preposição com poderes para transigir, juntamente com cópia do contrato social.\nc) A CONTESTAÇÃO, escrita ou oral, e os documentos que a instruam deverão ser apresentados na própria audiência, caso não haja acordo, ou até o seu início.\nd) A ausência do AUTOR à audiência acarretará a extinção do processo sem resolução do mérito.\ne) Nas causas de valor até 20 (vinte) salários mínimos, as partes podem comparecer sem advogado; acima de 20 salários mínimos, a assistência de advogado é obrigatória.\nf) Havendo acordo, será homologado pelo Juiz e terá eficácia de título executivo.\n\nAs partes poderão acompanhar o processo e obter informações pelo e-mail [DADO_PESSOAL_1] ou pelo telefone [DADO_PESSOAL_4].\n\nSão Paulo, 05 de outubro de 2026.\n\nEscrevente Técnico Judiciário\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma carta oficial da Justiça do Estado de São Paulo, do Juizado Especial Cível de Pinheiros, referente ao processo número 1008823-61.2026.8.26.0011. O senhor Gustavo Nascimento Freitas de Lima (CPF [DADO_PESSOAL_3]) está processando a empresa Loja Casa do Lar Comércio de Utilidades LTDA (CNPJ [DADO_PESSOAL_2]). A empresa ré está sendo avisada para comparecer a uma reunião de acordo (audiência de conciliação) no dia 18 de novembro de 2026, às 14h30, na sala de audiências localizada na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP [DADO_PESSOAL_5]. No processo, o autor conta que comprou um refrigerador por R$ 3.490,00 no dia 15/07/2026, mas o aparelho quebrou com apenas 2 meses de uso e a loja não fez o conserto no prazo de 30 dias. Ele pede o dinheiro de volta ou a troca da geladeira por outra nova, além de R$ 5.000,00 por prejuízos morais. Avisos importantes da Justiça: a) Se a empresa ré ou seu representante não comparecer à reunião, o juiz vai entender que o autor está contando a verdade (situação chamada de revelia) e dará o julgamento logo em seguida. b) A empresa deve enviar um representante (preposto) munido de um documento autorizando a fazer acordo (carta de preposição) e da cópia do contrato da empresa. c) Se as partes não fizerem acordo, a defesa escrita ou falada e os documentos devem ser entregues durante a audiência ou até o seu início. d) Se o autor faltar à reunião, o processo será cancelado. e) Em causas de valor até 20 salários mínimos, não é obrigatório ter advogado. Acima desse valor, é obrigatório ter advogado. f) Se houver acordo entre as partes, o juiz vai aprovar e a decisão terá valor de ordem oficial da Justiça. É possível pedir informações pelo e-mail [DADO_PESSOAL_1] ou pelo telefone [DADO_PESSOAL_4]. Documento de 05 de outubro de 2026.",
+    "executiveSummary": "A empresa Loja Casa do Lar foi notificada a comparecer a uma audiência de conciliação no dia 18/11/2026 devido a uma ação sobre uma geladeira com defeito vendida a Gustavo. Se a empresa faltar, perderá o processo de forma automática.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Comparecer à audiência de conciliação presencialmente no endereço indicado.",
+        "deadline": "18/11/2026 às 14h30"
+      },
+      {
+        "description": "Apresentar a defesa (contestação), os documentos de prova, a carta de preposição e o contrato social da empresa.",
+        "deadline": "Até o início ou durante a audiência do dia 18/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Citação",
+        "definition": "Aviso da Justiça informando à pessoa ou empresa que existe um processo contra ela."
+      },
+      {
+        "term": "Intimação",
+        "definition": "Ordem da Justiça para que alguém faça alguma coisa, como comparecer a um dia e horário marcados."
+      },
+      {
+        "term": "Audiência de conciliação",
+        "definition": "Reunião acompanhada pela Justiça para tentar um acordo amigável entre quem processa e quem é processado."
+      },
+      {
+        "term": "Revelia",
+        "definition": "O que acontece quando quem foi processado não aparece ou não se defende: o juiz aceita os fatos contados pelo autor como verdadeiros."
+      },
+      {
+        "term": "Preposto",
+        "definition": "Pessoa escolhida para representar uma empresa em uma reunião ou julgamento na Justiça."
+      },
+      {
+        "term": "Carta de preposição",
+        "definition": "Documento onde a empresa autoriza uma pessoa a representá-la e a fazer acordos em seu nome."
+      },
+      {
+        "term": "Contestação",
+        "definition": "Documento em que a pessoa ou empresa processada apresenta sua defesa e explica seu lado da história."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma carta oficial da Justiça do Estado de São Paulo, do Juizado Especial Cível de Pinheiros, referente ao processo número 1008823-61.2026.8.26.0011. O senhor Gustavo Nascimento Freitas de Lima (CPF 125.809.463-70) está processando a empresa Loja Casa do Lar Comércio de Utilidades LTDA (CNPJ 23.456.789/0001-01). A empresa ré está sendo avisada para comparecer a uma reunião de acordo (audiência de conciliação) no dia 18 de novembro de 2026, às 14h30, na sala de audiências localizada na Rua Teodoro Sampaio, nº 2.150, Pinheiros, São Paulo/SP, CEP 05.406-200. No processo, o autor conta que comprou um refrigerador por R$ 3.490,00 no dia 15/07/2026, mas o aparelho quebrou com apenas 2 meses de uso e a loja não fez o conserto no prazo de 30 dias. Ele pede o dinheiro de volta ou a troca da geladeira por outra nova, além de R$ 5.000,00 por prejuízos morais. Avisos importantes da Justiça: a) Se a empresa ré ou seu representante não comparecer à reunião, o juiz vai entender que o autor está contando a verdade (situação chamada de revelia) e dará o julgamento logo em seguida. b) A empresa deve enviar um representante (preposto) munido de um documento autorizando a fazer acordo (carta de preposição) e da cópia do contrato da empresa. c) Se as partes não fizerem acordo, a defesa escrita ou falada e os documentos devem ser entregues durante a audiência ou até o seu início. d) Se o autor faltar à reunião, o processo será cancelado. e) Em causas de valor até 20 salários mínimos, não é obrigatório ter advogado. Acima desse valor, é obrigatório ter advogado. f) Se houver acordo entre as partes, o juiz vai aprovar e a decisão terá valor de ordem oficial da Justiça. É possível pedir informações pelo e-mail juizado.pinheiros@exemplo.tjsp.gov.br ou pelo telefone (11) 3814-2205. Documento de 05 de outubro de 2026.",
+    "executiveSummary": "A empresa Loja Casa do Lar foi notificada a comparecer a uma audiência de conciliação no dia 18/11/2026 devido a uma ação sobre uma geladeira com defeito vendida a Gustavo. Se a empresa faltar, perderá o processo de forma automática.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Comparecer à audiência de conciliação presencialmente no endereço indicado.",
+        "deadline": "18/11/2026 às 14h30"
+      },
+      {
+        "description": "Apresentar a defesa (contestação), os documentos de prova, a carta de preposição e o contrato social da empresa.",
+        "deadline": "Até o início ou durante a audiência do dia 18/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Citação",
+        "definition": "Aviso da Justiça informando à pessoa ou empresa que existe um processo contra ela."
+      },
+      {
+        "term": "Intimação",
+        "definition": "Ordem da Justiça para que alguém faça alguma coisa, como comparecer a um dia e horário marcados."
+      },
+      {
+        "term": "Audiência de conciliação",
+        "definition": "Reunião acompanhada pela Justiça para tentar um acordo amigável entre quem processa e quem é processado."
+      },
+      {
+        "term": "Revelia",
+        "definition": "O que acontece quando quem foi processado não aparece ou não se defende: o juiz aceita os fatos contados pelo autor como verdadeiros."
+      },
+      {
+        "term": "Preposto",
+        "definition": "Pessoa escolhida para representar uma empresa em uma reunião ou julgamento na Justiça."
+      },
+      {
+        "term": "Carta de preposição",
+        "definition": "Documento onde a empresa autoriza uma pessoa a representá-la e a fazer acordos em seu nome."
+      },
+      {
+        "term": "Contestação",
+        "definition": "Documento em que a pessoa ou empresa processada apresenta sua defesa e explica seu lado da história."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "documento": "doc-04",
+  "versao": "v2",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-13T23:27:07.526Z",
+  "tempo_ms": 37154,
+  "tentativas": 2,
+  "pii_vazou": [],
+  "texto_enviado": "DEPARTAMENTO ESTADUAL DE TRÂNSITO – ÓRGÃO AUTUADOR\nNOTIFICAÇÃO DE AUTUAÇÃO POR INFRAÇÃO DE TRÂNSITO\n\nNº do Auto de Infração: Z000451298\nData da expedição: 29/09/2026\n\nPROPRIETÁRIO DO VEÍCULO: DANIELA CRISTINA VASCONCELLOS PORTO\nCPF: [DADO_PESSOAL_2]\nEndereço: Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5]\n\nVEÍCULO: Placa IRX-4B71 | RENAVAM [DADO_PESSOAL_3] | Marca/Modelo: Fiat/Argo Drive 1.0 | Cor: Prata\n\nDADOS DA INFRAÇÃO\nData e hora: 12/09/2026, às 15h42\nLocal: BR-287, km 172, sentido Santa Maria – Porto Alegre\nDescrição: Transitar em velocidade superior à máxima permitida em até 20%\nEnquadramento: art. 218, inciso I, do Código de Trânsito Brasileiro (CTB)\nMedição realizada: 74 km/h | Velocidade considerada: 67 km/h | Velocidade regulamentada: 60 km/h\nGravidade: Média | Pontuação: 4 (quatro) pontos na CNH do condutor infrator\nValor da multa: R$ 130,16\n\nATENÇÃO – PRAZOS\n1. Esta notificação dá início ao processo administrativo. O proprietário poderá apresentar DEFESA DA AUTUAÇÃO, por escrito, no órgão autuador ou pelo aplicativo oficial, até 20/11/2026.\n2. Caso o proprietário não seja o condutor no momento da infração, deverá INDICAR O CONDUTOR INFRATOR, preenchendo o formulário próprio, anexando cópia da CNH do condutor e assinando em conjunto com ele, também até 20/11/2026. A não indicação sujeitará o proprietário, quando houver pontuação, à penalidade de multa e à pontuação na sua própria habilitação, conforme a norma.\n3. Não havendo apresentação de defesa nem indicação do condutor no prazo, a autuação seguirá para a fase de imposição da penalidade, e o proprietário receberá nova notificação, com abertura de prazo para pagamento ou para recurso à Junta Administrativa de Recursos de Infrações (JARI).\n4. A defesa da autuação não suspende a obrigação de licenciamento do veículo, e a existência de multa em aberto poderá impedir o licenciamento anual enquanto não houver decisão ou pagamento, nos termos da legislação.\n\nEsta notificação foi expedida por via postal e disponibilizada em meio eletrônico, com aviso de recebimento nº AR 774 120 991 BR.\n\nEm caso de dúvidas, atendimento pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1]\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Notificação de Infração de Trânsito emitida pelo Departamento Estadual de Trânsito. Número do Auto de Infração: Z000451298. Data em que foi emitida: 29/09/2026. Nome da proprietária do veículo: DANIELA CRISTINA VASCONCELLOS PORTO. CPF: [DADO_PESSOAL_2]. Endereço: Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5]. Dados do veículo: Placa IRX-4B71, RENAVAM [DADO_PESSOAL_3], Marca/Modelo Fiat/Argo Drive 1.0, Cor Prata. Informações sobre a infração: Ocorreu no dia 12/09/2026, às 15h42, na rodovia BR-287, km 172, no sentido de Santa Maria para Porto Alegre. Descrição da infração: Dirigir em velocidade acima da máxima permitida em até 20%. Enquadramento na lei: artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A velocidade medida pelo aparelho foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade permitida no local era de 60 km/h. Gravidade: Média. Punição: 4 (quatro) pontos na CNH (carteira de motorista) de quem estava dirigindo. Valor da multa: R$ 130,16. Avisos e prazos importantes: 1. Esta notificação dá início ao processo administrativo. O proprietário tem o direito de apresentar Defesa da Autuação por escrito no órgão de trânsito ou pelo aplicativo oficial até o dia 20/11/2026. 2. Se o proprietário não era quem estava dirigindo no momento da infração, ele tem o dever de indicar o condutor infrator até o dia 20/11/2026. Para isso, deve preencher o formulário próprio, juntar cópia da CNH do condutor e assinar junto com ele. Se não indicar o condutor no prazo, a multa e os pontos irão para a carteira do próprio proprietário. 3. Se não for apresentada defesa nem indicado o condutor dentro do prazo, a autuação vai para a fase de punição. O proprietário receberá uma nova notificação com prazo para pagar ou para entrar com recurso na JARI (Junta Administrativa de Recursos de Infrações). 4. Apresentar a defesa não tira a obrigação de fazer o licenciamento do veículo. Se houver multa em aberto, o licenciamento do ano pode ser impedido enquanto não houver decisão ou pagamento. Esta notificação foi enviada pelo correio e disponibilizada pela internet, com o aviso de recebimento código AR 774 120 991 BR. Em caso de dúvidas, o atendimento é feito pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1].",
+    "executiveSummary": "Esta é uma notificação do DETRAN informando uma multa de trânsito no valor de R$ 130,16 e 4 pontos na carteira por excesso de velocidade no veículo de Daniela Cristina Vasconcellos Porto. O documento abre prazo até 20/11/2026 para apresentar defesa ou indicar quem estava dirigindo, alertando que multas em aberto podem bloquear o licenciamento do veículo.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Indicar o condutor infrator (caso o proprietário do veículo não seja quem estava dirigindo no momento da infração), preenchendo o formulário próprio, anexando cópia da CNH do condutor e colhendo a assinatura de ambos",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Auto de Infração",
+        "definition": "Documento emitido pelo agente ou órgão de trânsito que registra a ocorrência de uma infração."
+      },
+      {
+        "term": "RENAVAM",
+        "definition": "Registro Nacional de Veículos Automotores, número único que identifica o veículo no sistema de trânsito."
+      },
+      {
+        "term": "Código de Trânsito Brasileiro (CTB)",
+        "definition": "Conjunto de leis que define as regras de trânsito, direitos, deveres e punições para motoristas e pedestres no Brasil."
+      },
+      {
+        "term": "CNH",
+        "definition": "Carteira Nacional de Habilitação, popularmente conhecida como carteira de motorista."
+      },
+      {
+        "term": "JARI",
+        "definition": "Junta Administrativa de Recursos de Infrações, órgão encarregado de julgar os recursos apresentados contra as multas de trânsito."
+      },
+      {
+        "term": "Licenciamento",
+        "definition": "Procedimento anual obrigatório que concede autorização para que o veículo continue circulando nas vias públicas."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Notificação de Infração de Trânsito emitida pelo Departamento Estadual de Trânsito. Número do Auto de Infração: Z000451298. Data em que foi emitida: 29/09/2026. Nome da proprietária do veículo: DANIELA CRISTINA VASCONCELLOS PORTO. CPF: 349.027.681-12. Endereço: Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP 97.010-001. Dados do veículo: Placa IRX-4B71, RENAVAM 01234567890, Marca/Modelo Fiat/Argo Drive 1.0, Cor Prata. Informações sobre a infração: Ocorreu no dia 12/09/2026, às 15h42, na rodovia BR-287, km 172, no sentido de Santa Maria para Porto Alegre. Descrição da infração: Dirigir em velocidade acima da máxima permitida em até 20%. Enquadramento na lei: artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A velocidade medida pelo aparelho foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade permitida no local era de 60 km/h. Gravidade: Média. Punição: 4 (quatro) pontos na CNH (carteira de motorista) de quem estava dirigindo. Valor da multa: R$ 130,16. Avisos e prazos importantes: 1. Esta notificação dá início ao processo administrativo. O proprietário tem o direito de apresentar Defesa da Autuação por escrito no órgão de trânsito ou pelo aplicativo oficial até o dia 20/11/2026. 2. Se o proprietário não era quem estava dirigindo no momento da infração, ele tem o dever de indicar o condutor infrator até o dia 20/11/2026. Para isso, deve preencher o formulário próprio, juntar cópia da CNH do condutor e assinar junto com ele. Se não indicar o condutor no prazo, a multa e os pontos irão para a carteira do próprio proprietário. 3. Se não for apresentada defesa nem indicado o condutor dentro do prazo, a autuação vai para a fase de punição. O proprietário receberá uma nova notificação com prazo para pagar ou para entrar com recurso na JARI (Junta Administrativa de Recursos de Infrações). 4. Apresentar a defesa não tira a obrigação de fazer o licenciamento do veículo. Se houver multa em aberto, o licenciamento do ano pode ser impedido enquanto não houver decisão ou pagamento. Esta notificação foi enviada pelo correio e disponibilizada pela internet, com o aviso de recebimento código AR 774 120 991 BR. Em caso de dúvidas, o atendimento é feito pelo telefone (55) 3220-1500 ou pelo e-mail atendimento.multas@exemplo.gov.br..",
+    "executiveSummary": "Esta é uma notificação do DETRAN informando uma multa de trânsito no valor de R$ 130,16 e 4 pontos na carteira por excesso de velocidade no veículo de Daniela Cristina Vasconcellos Porto. O documento abre prazo até 20/11/2026 para apresentar defesa ou indicar quem estava dirigindo, alertando que multas em aberto podem bloquear o licenciamento do veículo.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Indicar o condutor infrator (caso o proprietário do veículo não seja quem estava dirigindo no momento da infração), preenchendo o formulário próprio, anexando cópia da CNH do condutor e colhendo a assinatura de ambos",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Auto de Infração",
+        "definition": "Documento emitido pelo agente ou órgão de trânsito que registra a ocorrência de uma infração."
+      },
+      {
+        "term": "RENAVAM",
+        "definition": "Registro Nacional de Veículos Automotores, número único que identifica o veículo no sistema de trânsito."
+      },
+      {
+        "term": "Código de Trânsito Brasileiro (CTB)",
+        "definition": "Conjunto de leis que define as regras de trânsito, direitos, deveres e punições para motoristas e pedestres no Brasil."
+      },
+      {
+        "term": "CNH",
+        "definition": "Carteira Nacional de Habilitação, popularmente conhecida como carteira de motorista."
+      },
+      {
+        "term": "JARI",
+        "definition": "Junta Administrativa de Recursos de Infrações, órgão encarregado de julgar os recursos apresentados contra as multas de trânsito."
+      },
+      {
+        "term": "Licenciamento",
+        "definition": "Procedimento anual obrigatório que concede autorização para que o veículo continue circulando nas vias públicas."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "documento": "doc-03",
+  "versao": "v1",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-02T15:12:22.980Z",
+  "tempo_ms": 24841,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "CÉDULA DE CRÉDITO BANCÁRIO – EMPRÉSTIMO CONSIGNADO\n\nNº da Operação: 2026-0087341-5\n\nI – CREDOR: BANCO HORIZONTE FINANCEIRO S.A., instituição financeira inscrita no CNPJ sob o nº [DADO_PESSOAL_1], com sede na Avenida Paulista, nº 1.000, São Paulo/SP.\n\nII – EMITENTE (DEVEDOR): CLÁUDIO ROBERTO SANTANNA DE ASSIS, aposentado, \nCPF nº [DADO_PESSOAL_2], RG nº [DADO_PESSOAL_5] SSP/RS, benefício previdenciário \nnº 164.882.570-1, residente na Rua Guilherme Schell, nº 780, Porto Alegre/RS, \nCEP [DADO_PESSOAL_4], telefone [DADO_PESSOAL_3].\n\nIII – CONDIÇÕES FINANCEIRAS\nValor líquido liberado ao Emitente: R$ 12.000,00\nIOF financiado: R$ 187,40\nValor total financiado: R$ 12.187,40\nQuantidade de parcelas mensais e consecutivas: 72 (setenta e duas)\nValor de cada parcela: R$ 306,38\nValor total a pagar: R$ 22.059,36\nTaxa de juros: 1,89% ao mês (25,19% ao ano)\nCusto Efetivo Total (CET): 2,12% ao mês (28,63% ao ano)\nVencimento da primeira parcela: 10/12/2026\nVencimento da última parcela: 10/11/2032\n\nIV – FORMA DE PAGAMENTO. As parcelas serão descontadas diretamente da folha \nde pagamento do benefício do EMITENTE (consignação), mediante averbação da \noperação junto ao órgão pagador, observada a margem consignável de 35% \n(trinta e cinco por cento) do valor líquido do benefício, nos termos da \nlegislação aplicável.\n\nV – CLÁUSULAS GERAIS\n1. O EMITENTE declara ter recebido, previamente, informações claras sobre o \ncusto total da operação, o número de parcelas e o valor total a pagar.\n2. Em caso de impossibilidade de desconto em folha, por qualquer motivo, o \nEMITENTE obriga-se a pagar a parcela diretamente ao CREDOR, por boleto, na \ndata de vencimento, sob pena de incidência de multa de 2% (dois por cento), \njuros de mora de 1% (um por cento) ao mês e atualização monetária.\n3. O EMITENTE poderá liquidar antecipadamente, total ou parcialmente, o saldo \ndevedor, com redução proporcional dos juros e demais acréscimos, mediante \nsolicitação ao CREDOR.\n4. O EMITENTE outorga ao CREDOR mandato para, em seu nome, promover a \naverbação do desconto e requerer a sua manutenção, sendo esta cláusula \nmandato irrevogável enquanto existir saldo devedor.\n5. Ocorrerá o vencimento antecipado da dívida, tornando-se exigível a \ntotalidade do saldo devedor, na hipótese de falecimento do EMITENTE sem \nquitação, ou de cessação do benefício que impeça a consignação, sem que \nhaja pagamento direto das parcelas.\n6. A presente cédula constitui título executivo extrajudicial, nos termos da lei, representando dívida líquida, certa e exigível.\n7. O EMITENTE poderá desistir da contratação no prazo de 7 (sete) dias contados da assinatura ou do recebimento do valor, o que ocorrer por último, devolvendo integralmente a quantia liberada.\n\nPorto Alegre, 28 de outubro de 2026.\n\n_________________________\nCLÁUDIO ROBERTO SANTANNA DE ASSIS – Emitente\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é um contrato de empréstimo consignado (operação número 2026-0087341-5). O credor (quem empresta o dinheiro) é o BANCO HORIZONTE FINANCEIRO S.A., inscrito no CNPJ sob o nº [DADO_PESSOAL_1], localizado na Avenida Paulista, nº 1.000, São Paulo/SP. O emitente e devedor (quem pega o dinheiro) é CLÁUDIO ROBERTO SANTANNA DE ASSIS, aposentado, portador do CPF nº [DADO_PESSOAL_2], RG nº [DADO_PESSOAL_5] SSP/RS, benefício previdenciário nº 164.882.570-1, morador da Rua Guilherme Schell, nº 780, Porto Alegre/RS, CEP [DADO_PESSOAL_4], telefone [DADO_PESSOAL_3]. As condições financeiras do empréstimo são: o valor líquido liberado para o devedor é de R$ 12.000,00. O imposto cobrado (IOF financiado) é de R$ 187,40. O valor total financiado é de R$ 12.187,40. O pagamento será feito em 72 parcelas mensais e seguidas, cada uma no valor de R$ 306,38. O valor total que será pago ao final é de R$ 22.059,36. A taxa de juros é de 1,89% ao mês (25,19% ao ano). O Custo Efetivo Total (CET) da operação é de 2,12% ao mês (28,63% ao ano). O vencimento da primeira parcela será no dia 10/12/2026 e o vencimento da última parcela será em 10/11/2032. Sobre a forma de pagamento: as parcelas serão descontadas diretamente da folha de pagamento da aposentadoria do devedor (consignação), após autorização no órgão pagador, respeitando o limite máximo de desconto (margem consignável) de 35% do valor líquido do benefício, conforme a lei. Cláusulas gerais do contrato: 1. O devedor confirma que recebeu antes todas as informações claras sobre o custo total da operação, a quantidade de parcelas e o valor total a pagar. 2. Caso o desconto na folha de pagamento não ocorra por qualquer motivo, o devedor é obrigado a pagar a parcela diretamente ao banco por meio de boleto bancário no dia do vencimento. Se não pagar na data, haverá cobrança de multa de 2%, juros de mora de 1% ao mês e atualização da moeda. 3. O devedor pode adiantar o pagamento de parcelas ou quitar todo o empréstimo a qualquer momento, com desconto proporcional dos juros e das taxas, bastando pedir ao banco. 4. O devedor autoriza o banco a pedir e manter o desconto direto no seu benefício da aposentadoria até que toda a dívida seja paga. Essa autorização não pode ser cancelada enquanto houver saldo devedor. 5. Toda a dívida poderá ser cobrada de uma vez só (vencimento antecipado) caso o devedor faleça sem quitar o empréstimo, ou se o benefício for cancelado/suspenso e as parcelas não forem pagas diretamente. 6. Este documento é considerado um título executivo extrajudicial pela lei, representando uma dívida certa, clara e exigível na Justiça. 7. O devedor pode desistir do empréstimo no prazo de 7 dias contados a partir da assinatura ou da entrega do dinheiro (o que acontecer por último), desde que devolva todo o dinheiro liberado. Documento datado em Porto Alegre, 28 de outubro de 2026 e assinado por Cláudio Roberto Santanna de Assis.",
+    "executiveSummary": "Cláudio Roberto Santanna de Assis contratou um empréstimo consignado no valor de R$ 12.000,00 com o Banco Horizonte Financeiro S.A. A dívida será paga em 72 parcelas mensais de R$ 306,38, descontadas diretamente da aposentadoria entre 10/12/2026 e 10/11/2032, totalizando R$ 22.059,36 ao final do contrato.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Desistir do empréstimo e devolver integralmente o valor liberado (R$ 12.000,00), caso mude de ideia",
+        "deadline": "Até 7 dias contados da assinatura do contrato ou do recebimento do dinheiro"
+      },
+      {
+        "description": "Pagar a parcela por boleto bancário, caso o desconto não aconteça automaticamente no benefício",
+        "deadline": "No dia 10 de cada mês (de 10/12/2026 a 10/11/2032)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "IOF",
+        "definition": "Imposto sobre Operações Financeiras. É um imposto cobrado pelo governo em empréstimos e financiamentos."
+      },
+      {
+        "term": "Custo Efetivo Total (CET)",
+        "definition": "Porcentagem que mostra o custo real do empréstimo, incluindo juros, impostos, tarifas e demais despesas."
+      },
+      {
+        "term": "Consignação",
+        "definition": "Modalidade em que o valor da prestação é descontado diretamente do benefício de aposentadoria ou salário do pagador."
+      },
+      {
+        "term": "Margem consignável",
+        "definition": "Limite máximo da renda mensal líquida que pode ser comprometido com as parcelas do empréstimo consignado (neste caso, 35%)."
+      },
+      {
+        "term": "Título executivo extrajudicial",
+        "definition": "Documento que a lei reconhece como prova de dívida, permitindo que o credor faça a cobrança na Justiça de forma direta e rápida caso haja inadimplência."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é um contrato de empréstimo consignado (operação número 2026-0087341-5). O credor (quem empresta o dinheiro) é o BANCO HORIZONTE FINANCEIRO S.A., inscrito no CNPJ sob o nº 12.345.678/0001-95, localizado na Avenida Paulista, nº 1.000, São Paulo/SP. O emitente e devedor (quem pega o dinheiro) é CLÁUDIO ROBERTO SANTANNA DE ASSIS, aposentado, portador do CPF nº 276.418.903-55, RG nº 3.905.226-8 SSP/RS, benefício previdenciário nº 164.882.570-1, morador da Rua Guilherme Schell, nº 780, Porto Alegre/RS, CEP 90.640-000, telefone (51) 3333-4521. As condições financeiras do empréstimo são: o valor líquido liberado para o devedor é de R$ 12.000,00. O imposto cobrado (IOF financiado) é de R$ 187,40. O valor total financiado é de R$ 12.187,40. O pagamento será feito em 72 parcelas mensais e seguidas, cada uma no valor de R$ 306,38. O valor total que será pago ao final é de R$ 22.059,36. A taxa de juros é de 1,89% ao mês (25,19% ao ano). O Custo Efetivo Total (CET) da operação é de 2,12% ao mês (28,63% ao ano). O vencimento da primeira parcela será no dia 10/12/2026 e o vencimento da última parcela será em 10/11/2032. Sobre a forma de pagamento: as parcelas serão descontadas diretamente da folha de pagamento da aposentadoria do devedor (consignação), após autorização no órgão pagador, respeitando o limite máximo de desconto (margem consignável) de 35% do valor líquido do benefício, conforme a lei. Cláusulas gerais do contrato: 1. O devedor confirma que recebeu antes todas as informações claras sobre o custo total da operação, a quantidade de parcelas e o valor total a pagar. 2. Caso o desconto na folha de pagamento não ocorra por qualquer motivo, o devedor é obrigado a pagar a parcela diretamente ao banco por meio de boleto bancário no dia do vencimento. Se não pagar na data, haverá cobrança de multa de 2%, juros de mora de 1% ao mês e atualização da moeda. 3. O devedor pode adiantar o pagamento de parcelas ou quitar todo o empréstimo a qualquer momento, com desconto proporcional dos juros e das taxas, bastando pedir ao banco. 4. O devedor autoriza o banco a pedir e manter o desconto direto no seu benefício da aposentadoria até que toda a dívida seja paga. Essa autorização não pode ser cancelada enquanto houver saldo devedor. 5. Toda a dívida poderá ser cobrada de uma vez só (vencimento antecipado) caso o devedor faleça sem quitar o empréstimo, ou se o benefício for cancelado/suspenso e as parcelas não forem pagas diretamente. 6. Este documento é considerado um título executivo extrajudicial pela lei, representando uma dívida certa, clara e exigível na Justiça. 7. O devedor pode desistir do empréstimo no prazo de 7 dias contados a partir da assinatura ou da entrega do dinheiro (o que acontecer por último), desde que devolva todo o dinheiro liberado. Documento datado em Porto Alegre, 28 de outubro de 2026 e assinado por Cláudio Roberto Santanna de Assis.",
+    "executiveSummary": "Cláudio Roberto Santanna de Assis contratou um empréstimo consignado no valor de R$ 12.000,00 com o Banco Horizonte Financeiro S.A. A dívida será paga em 72 parcelas mensais de R$ 306,38, descontadas diretamente da aposentadoria entre 10/12/2026 e 10/11/2032, totalizando R$ 22.059,36 ao final do contrato.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Desistir do empréstimo e devolver integralmente o valor liberado (R$ 12.000,00), caso mude de ideia",
+        "deadline": "Até 7 dias contados da assinatura do contrato ou do recebimento do dinheiro"
+      },
+      {
+        "description": "Pagar a parcela por boleto bancário, caso o desconto não aconteça automaticamente no benefício",
+        "deadline": "No dia 10 de cada mês (de 10/12/2026 a 10/11/2032)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "IOF",
+        "definition": "Imposto sobre Operações Financeiras. É um imposto cobrado pelo governo em empréstimos e financiamentos."
+      },
+      {
+        "term": "Custo Efetivo Total (CET)",
+        "definition": "Porcentagem que mostra o custo real do empréstimo, incluindo juros, impostos, tarifas e demais despesas."
+      },
+      {
+        "term": "Consignação",
+        "definition": "Modalidade em que o valor da prestação é descontado diretamente do benefício de aposentadoria ou salário do pagador."
+      },
+      {
+        "term": "Margem consignável",
+        "definition": "Limite máximo da renda mensal líquida que pode ser comprometido com as parcelas do empréstimo consignado (neste caso, 35%)."
+      },
+      {
+        "term": "Título executivo extrajudicial",
+        "definition": "Documento que a lei reconhece como prova de dívida, permitindo que o credor faça a cobrança na Justiça de forma direta e rápida caso haja inadimplência."
+      }
+    ]
+  }
+}

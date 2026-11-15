@@ -1,0 +1,103 @@
+{
+  "documento": "doc-05",
+  "versao": "v1",
+  "repeticao": 2,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-05T02:18:42.932Z",
+  "tempo_ms": 13678,
+  "tentativas": 2,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DO RIO GRANDE DO SUL\nCOMARCA DE CANOAS – 3ª VARA CÍVEL\n\nPROCESSO Nº 5012844-37.2026.8.21.0008\nCLASSE: CUMPRIMENTO DE SENTENÇA\nEXEQUENTE: MARISTELA GODOY ALBUQUERQUE – CPF [DADO_PESSOAL_2]\nEXECUTADO: TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA – CNPJ [DADO_PESSOAL_1]\n\nATO ORDINATÓRIO / INTIMAÇÃO\n\nFica o EXECUTADO, por seu procurador, INTIMADO para, no prazo de 15 (quinze) dias úteis, contados da publicação desta intimação, efetuar o pagamento voluntário do débito apontado na memória de cálculo apresentada pela EXEQUENTE, no valor de R$ 7.352,18 (sete mil, trezentos e cinquenta e dois reais e dezoito centavos), atualizado até 30/09/2026, nos termos do art. 523 do Código de Processo Civil.\n\nFica advertido o EXECUTADO de que, não ocorrendo o pagamento voluntário no prazo acima assinalado, incidirá sobre o débito multa de 10% (dez por cento) e honorários advocatícios, também de 10% (dez por cento), sobre o valor da condenação, e terá início a fase de expropriação, com a expedição de mandado de penhora e avaliação de bens, inclusive por meio de bloqueio eletrônico de ativos financeiros.\n\nTranscorrido o prazo de pagamento sem que o valor seja satisfeito, inicia-se, independentemente de nova intimação ou de penhora, o prazo de 15 (quinze) dias para que o EXECUTADO, querendo, apresente IMPUGNAÇÃO ao cumprimento de sentença, nos termos do art. 525 do CPC, nos próprios autos. A impugnação, em regra, não impede a prática dos atos executivos.\n\nO débito decorre da sentença transitada em julgado em 12/08/2026, que condenou o EXECUTADO ao pagamento de indenização por danos materiais em razão de acidente de trânsito ocorrido em 03/03/2024, com juros de mora e correção monetária desde o evento danoso.\n\nCumpra-se. Intimem-se.\n\nCanoas, 07 de outubro de 2026.\n\nFulana de Tal Exemplo\nServidora de Secretaria\nDocumento assinado eletronicamente.\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma intimação da Justiça de Canoas dirigida à empresa Transportes Rodoviários Pampeiro Ltda, cobrada por Maristela Godoy Albuquerque. A cobrança é de R$ 7.352,18 por causa de um acidente de trânsito ocorrido em 03/03/2024, conforme decisão da Justiça de 12/08/2026 da qual não cabe mais recurso. A empresa tem o prazo de 15 dias úteis para fazer o pagamento voluntário do valor cobrado. Se a empresa não pagar nesse prazo, o valor da dívida será aumentado com uma multa de 10% e mais 10% de honorários para os advogados. Além disso, a Justiça começará a tomar bens da empresa e poderá bloquear o dinheiro diretamente na conta bancária. Se o prazo de pagamento terminar sem o pagamento ser feito, a empresa terá 15 dias para apresentar a sua defesa na Justiça, chamada de impugnação. Fazer a defesa não impede que a Justiça continue bloqueando bens ou valores.",
+    "executiveSummary": "A empresa Transportes Rodoviários Pampeiro Ltda foi intimada a pagar R$ 7.352,18 a Maristela Godoy Albuquerque por indenização de acidente de trânsito. O prazo para pagamento voluntário é de 15 dias úteis, sob pena de multa de 10%, honorários de 10% e bloqueio de bens e contas bancárias.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento espontâneo da dívida de R$ 7.352,18.",
+        "deadline": "15 dias úteis a contar da publicação da intimação"
+      },
+      {
+        "description": "Apresentar defesa (impugnação ao cumprimento de sentença).",
+        "deadline": "15 dias após o encerramento do prazo de pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Exequente",
+        "definition": "Pessoa que está cobrando a dívida na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "Pessoa ou empresa que está sendo cobrada na Justiça."
+      },
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Etapa do processo em que a Justiça cobra o cumprimento do que foi decidido no julgamento."
+      },
+      {
+        "term": "Sentença transitada em julgado",
+        "definition": "Decisão final da Justiça contra a qual não é mais possível enviar recursos."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Nome da defesa que quem deve pode apresentar contra a cobrança da Justiça."
+      },
+      {
+        "term": "Bloqueio eletrônico de ativos financeiros",
+        "definition": "Ordem da Justiça para congelar o dinheiro existente nas contas bancárias de quem deve."
+      },
+      {
+        "term": "Honorários advocatícios",
+        "definition": "Valor pago pelos serviços prestados pelos advogados."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma intimação da Justiça de Canoas dirigida à empresa Transportes Rodoviários Pampeiro Ltda, cobrada por Maristela Godoy Albuquerque. A cobrança é de R$ 7.352,18 por causa de um acidente de trânsito ocorrido em 03/03/2024, conforme decisão da Justiça de 12/08/2026 da qual não cabe mais recurso. A empresa tem o prazo de 15 dias úteis para fazer o pagamento voluntário do valor cobrado. Se a empresa não pagar nesse prazo, o valor da dívida será aumentado com uma multa de 10% e mais 10% de honorários para os advogados. Além disso, a Justiça começará a tomar bens da empresa e poderá bloquear o dinheiro diretamente na conta bancária. Se o prazo de pagamento terminar sem o pagamento ser feito, a empresa terá 15 dias para apresentar a sua defesa na Justiça, chamada de impugnação. Fazer a defesa não impede que a Justiça continue bloqueando bens ou valores.",
+    "executiveSummary": "A empresa Transportes Rodoviários Pampeiro Ltda foi intimada a pagar R$ 7.352,18 a Maristela Godoy Albuquerque por indenização de acidente de trânsito. O prazo para pagamento voluntário é de 15 dias úteis, sob pena de multa de 10%, honorários de 10% e bloqueio de bens e contas bancárias.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento espontâneo da dívida de R$ 7.352,18.",
+        "deadline": "15 dias úteis a contar da publicação da intimação"
+      },
+      {
+        "description": "Apresentar defesa (impugnação ao cumprimento de sentença).",
+        "deadline": "15 dias após o encerramento do prazo de pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Exequente",
+        "definition": "Pessoa que está cobrando a dívida na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "Pessoa ou empresa que está sendo cobrada na Justiça."
+      },
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Etapa do processo em que a Justiça cobra o cumprimento do que foi decidido no julgamento."
+      },
+      {
+        "term": "Sentença transitada em julgado",
+        "definition": "Decisão final da Justiça contra a qual não é mais possível enviar recursos."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Nome da defesa que quem deve pode apresentar contra a cobrança da Justiça."
+      },
+      {
+        "term": "Bloqueio eletrônico de ativos financeiros",
+        "definition": "Ordem da Justiça para congelar o dinheiro existente nas contas bancárias de quem deve."
+      },
+      {
+        "term": "Honorários advocatícios",
+        "definition": "Valor pago pelos serviços prestados pelos advogados."
+      }
+    ]
+  }
+}

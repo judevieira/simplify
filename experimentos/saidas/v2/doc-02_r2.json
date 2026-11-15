@@ -1,0 +1,143 @@
+{
+  "documento": "doc-02",
+  "versao": "v2",
+  "repeticao": 2,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-12T23:38:26.869Z",
+  "tempo_ms": 27134,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "CONTRATO DE LOCAÇÃO RESIDENCIAL\n\nPelo presente instrumento particular, de um lado ISADORA FERRAZ MONTENEGRO, \nbrasileira, divorciada, empresária, CPF nº [DADO_PESSOAL_1], RG nº [DADO_PESSOAL_5]\nSSP/SC, residente na Avenida Beira-Mar Norte, nº 1.870, Florianópolis/SC, \ndoravante denominada LOCADORA; de outro lado TIAGO HENRIQUE BORGHETTI NEVES, \nbrasileiro, solteiro, analista de sistemas, CPF nº [DADO_PESSOAL_2], doravante \ndenominado LOCATÁRIO; e, como FIADORA, LÚCIA HELENA BORGHETTI NEVES, \nbrasileira, viúva, professora, CPF nº [DADO_PESSOAL_3], mãe do LOCATÁRIO, \ntêm entre si justo e contratado o seguinte:\n\nCLÁUSULA 1ª – DO OBJETO. A LOCADORA cede ao LOCATÁRIO, para fins \nexclusivamente residenciais, o imóvel situado na Rua dos Coqueiros, nº 95, \napartamento 301, Bairro Trindade, Florianópolis/SC, CEP [DADO_PESSOAL_4].\n\nCLÁUSULA 2ª – DO PRAZO. A locação vigorará por 30 (trinta) meses, com início \nem 1º de novembro de 2026 e término em 30 de abril de 2029, data em que o \nimóvel deverá ser restituído, independentemente de notificação ou aviso.\n\nCLÁUSULA 3ª – DO ALUGUEL. O aluguel mensal é de R$ 1.850,00 (mil oitocentos e \ncinquenta reais), a ser pago até o dia 5 (cinco) de cada mês, mediante \ntransferência para a conta indicada pela LOCADORA. O valor será reajustado \na cada 12 (doze) meses pela variação do IPCA, ou outro índice que venha a \nsubstituí-lo.\n\nCLÁUSULA 4ª – DOS ENCARGOS. Correrão por conta do LOCATÁRIO, além do aluguel, \nas despesas ordinárias de condomínio, o consumo de água, energia elétrica e \ngás, bem como o IPTU incidente sobre o imóvel durante a vigência da locação.\n\nCLÁUSULA 5ª – DA GARANTIA. A locação é garantida por fiança, obrigando-se a \nFIADORA solidariamente com o LOCATÁRIO, como principal pagadora, por todas \nas obrigações deste contrato até a efetiva entrega das chaves, renunciando \nexpressamente ao benefício de ordem.\n\nCLÁUSULA 6ª – DAS BENFEITORIAS. O LOCATÁRIO não poderá realizar obras ou \nmodificações no imóvel sem autorização prévia e escrita da LOCADORA. \nAs benfeitorias necessárias, ainda que não autorizadas, e as úteis, desde que \nautorizadas, serão indenizáveis; as voluptuárias não o serão, mas poderão ser \nlevantadas pelo LOCATÁRIO se não afetarem a estrutura do imóvel.\n\nCLÁUSULA 7ª – DA DEVOLUÇÃO ANTECIPADA. Caso o LOCATÁRIO devolva o imóvel \nantes do término do prazo, pagará multa equivalente a 3 (três) aluguéis \nvigentes, reduzida proporcionalmente ao período do contrato já cumprido, \nnos termos da lei. A multa não será devida se a devolução decorrer de \ntransferência de emprego para localidade diversa, mediante notificação \nprévia, por escrito, com antecedência mínima de 30 (trinta) dias.\n\nCLÁUSULA 8ª – DO DIREITO DE PREFERÊNCIA. Em caso de venda do imóvel durante \na locação, a LOCADORA dará preferência ao LOCATÁRIO em igualdade de condições\n com terceiros, devendo comunicar-lhe a proposta por escrito.\n\nCLÁUSULA 9ª – DA CLÁUSULA PENAL. O descumprimento de qualquer obrigação \ncontratual sujeitará a parte infratora à multa de 10% (dez por cento) \nsobre o valor de um aluguel, sem prejuízo de perdas e danos.\n\nCLÁUSULA 10ª – DO FORO. Fica eleito o foro da Comarca de Florianópolis/SC \npara dirimir quaisquer controvérsias oriundas deste contrato.\n\nE, por estarem justos e contratados, assinam o presente em 2 (duas) vias de \nigual teor, na presença de duas testemunhas.\n\nFlorianópolis, 20 de outubro de 2026.\n\nISADORA FERRAZ MONTENEGRO – Locadora\nTIAGO HENRIQUE BORGHETTI NEVES – Locatário\nLÚCIA HELENA BORGHETTI NEVES – Fiadora\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é um contrato de aluguel de um apartamento residencial. De um lado está ISADORA FERRAZ MONTENEGRO (locadora, a dona do imóvel), brasileira, divorciada, empresária, CPF nº [DADO_PESSOAL_1], RG nº [DADO_PESSOAL_5] SSP/SC, moradora da Avenida Beira-Mar Norte, nº 1.870, Florianópolis/SC. Do outro lado está TIAGO HENRIQUE BORGHETTI NEVES (locatário, quem vai alugar e morar no imóvel), brasileiro, solteiro, analista de sistemas, CPF nº [DADO_PESSOAL_2]. Como fiadora está LÚCIA HELENA BORGHETTI NEVES, brasileira, viúva, professora, CPF nº [DADO_PESSOAL_3], mãe do locatário. Cláusula 1ª – Do Objeto: A locadora aluga para o locatário, exclusivamente para moradia, o apartamento localizado na Rua dos Coqueiros, nº 95, apartamento 301, Bairro Trindade, Florianópolis/SC, CEP [DADO_PESSOAL_4]. Cláusula 2ª – Do Prazo: O aluguel terá duração de 30 meses, começando no dia 1º de novembro de 2026 e terminando no dia 30 de abril de 2029. Nessa data final, o imóvel deve ser devolvido sem a necessidade de aviso ou notificação prévia. Cláusula 3ª – Do Aluguel: O valor cobrado por mês é de R$ 1.850,00, que deve ser pago até o dia 5 de cada mês por transferência para a conta indicada pela locadora. O valor do aluguel será atualizado a cada 12 meses com base no índice IPCA (ou por outro índice oficial que o substitua). Cláusula 4ª – Dos Encargos: Além do valor do aluguel, o locatário deverá pagar o condomínio normal, as contas de água, energia elétrica e gás, além do valor do IPTU do imóvel durante todo o tempo em que o contrato estiver valendo. Cláusula 5ª – Da Garantia: O contrato tem fiança como garantia. A fiadora assume junto com o locatário a responsabilidade por todos os pagamentos e obrigações deste contrato até a entrega final das chaves, abrindo mão do direito de exigir que a cobrança seja feita primeiro ao locatário. Cláusula 6ª – Das Benfeitorias: O locatário não pode fazer obras ou alterações no imóvel sem a permissão prévia e por escrito da locadora. Obras necessárias para a conservação do imóvel (mesmo sem autorização) e obras úteis que facilitem o uso (desde que autorizadas) serão reembolsadas pela locadora. Obras de mero enfeitamento ou luxo não serão pagas pela locadora, mas poderão ser retiradas pelo locatário ao sair, desde que não estraguem a estrutura do imóvel. Cláusula 7ª – Da Devolução Antecipada: Se o locatário entregar o imóvel antes do fim do prazo de 30 meses, terá que pagar uma multa equivalente a 3 meses de aluguel atual, calculada de forma proporcional ao tempo que restava para acabar o contrato. Essa multa não será cobrada se o motivo da saída for a transferência do seu trabalho para outra cidade, contanto que avise a locadora por escrito com pelo menos 30 dias de antecedência. Cláusula 8ª – Do Direito de Preferência: Se a locadora decidir vender o imóvel durante o contrato, o locatário terá a preferência para comprar pelo mesmo preço e condições oferecidos a outras pessoas, devendo ser comunicado por escrito sobre a proposta. Cláusula 9ª – Da Cláusula Penal: Quem descumprir qualquer regra deste contrato pagará à outra parte uma multa de 10% sobre o valor de um aluguel, além de poder responder por perdas e danos. Cláusula 10ª – Do Foro: Fica escolhida a Justiça da cidade de Florianópolis/SC para resolver qualquer dúvida ou problema judicial em relação a este contrato. O contrato foi assinado por locadora, locatário e fiadora no dia 20 de outubro de 2026, na presença de duas testemunhas.",
+    "executiveSummary": "Trata-se de um contrato de aluguel residencial do apartamento 301 situado na Rua dos Coqueiros, nº 95, em Florianópolis/SC. O inquilino Tiago aluga o imóvel da proprietária Isadora pelo prazo de 30 meses, pagando R$ 1.850,00 por mês (com reajuste anual pelo IPCA) e assumindo despesas como condomínio, água, luz, gás e IPTU, contando com Lúcia Helena como fiadora solidária.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Pagar o aluguel mensal no valor de R$ 1.850,00 mediante transferência para a conta indicada pela locadora.",
+        "deadline": "até o dia 5 de cada mês"
+      },
+      {
+        "description": "Restituir o imóvel à locadora.",
+        "deadline": "30 de abril de 2029"
+      },
+      {
+        "description": "Pagar as despesas ordinárias de condomínio, o consumo de água, energia elétrica, gás e o IPTU incidente sobre o imóvel.",
+        "deadline": "durante a vigência da locação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "LOCADORA",
+        "definition": "Pessoa que é proprietária do imóvel e o cede em aluguel."
+      },
+      {
+        "term": "LOCATÁRIO",
+        "definition": "Pessoa que aluga o imóvel para residir e assume os pagamentos."
+      },
+      {
+        "term": "FIADORA",
+        "definition": "Pessoa que garante o pagamento da dívida e o cumprimento das obrigações caso o locatário não pague."
+      },
+      {
+        "term": "IPCA",
+        "definition": "Índice oficial que mede a inflação no Brasil, usado para reajustar o valor do aluguel a cada ano."
+      },
+      {
+        "term": "ENCARGOS",
+        "definition": "Despesas extras ligadas ao imóvel além do aluguel, como condomínio, contas de água, luz, gás e IPTU."
+      },
+      {
+        "term": "BENEFÍCIO DE ORDEM",
+        "definition": "Direito do fiador de pedir que a cobrança seja feita primeiro bens do locatário antes de cobrar a ele próprio."
+      },
+      {
+        "term": "BENFEITORIAS",
+        "definition": "Obras, reformas ou melhorias realizadas no imóvel."
+      },
+      {
+        "term": "BENFEITORIAS NECESSÁRIAS",
+        "definition": "Obras indispensáveis para reparar ou conservar o imóvel e evitar seu estrago."
+      },
+      {
+        "term": "BENFEITORIAS ÚTEIS",
+        "definition": "Obras que melhoram ou facilitam o uso do imóvel."
+      },
+      {
+        "term": "BENFEITORIAS VOLUPTUÁRIAS",
+        "definition": "Obras para fins estéticos, decorativos ou de lazer, que não aumentam o uso habitual do imóvel."
+      },
+      {
+        "term": "FORO",
+        "definition": "A cidade ou tribunal judicial escolhido para julgar eventuais divergências ou processos sobre o contrato."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento é um contrato de aluguel de um apartamento residencial. De um lado está ISADORA FERRAZ MONTENEGRO (locadora, a dona do imóvel), brasileira, divorciada, empresária, CPF nº 614.802.357-91, RG nº 7.220.419-3 SSP/SC, moradora da Avenida Beira-Mar Norte, nº 1.870, Florianópolis/SC. Do outro lado está TIAGO HENRIQUE BORGHETTI NEVES (locatário, quem vai alugar e morar no imóvel), brasileiro, solteiro, analista de sistemas, CPF nº 083.746.215-28. Como fiadora está LÚCIA HELENA BORGHETTI NEVES, brasileira, viúva, professora, CPF nº 452.917.380-04, mãe do locatário. Cláusula 1ª – Do Objeto: A locadora aluga para o locatário, exclusivamente para moradia, o apartamento localizado na Rua dos Coqueiros, nº 95, apartamento 301, Bairro Trindade, Florianópolis/SC, CEP 88.036-500. Cláusula 2ª – Do Prazo: O aluguel terá duração de 30 meses, começando no dia 1º de novembro de 2026 e terminando no dia 30 de abril de 2029. Nessa data final, o imóvel deve ser devolvido sem a necessidade de aviso ou notificação prévia. Cláusula 3ª – Do Aluguel: O valor cobrado por mês é de R$ 1.850,00, que deve ser pago até o dia 5 de cada mês por transferência para a conta indicada pela locadora. O valor do aluguel será atualizado a cada 12 meses com base no índice IPCA (ou por outro índice oficial que o substitua). Cláusula 4ª – Dos Encargos: Além do valor do aluguel, o locatário deverá pagar o condomínio normal, as contas de água, energia elétrica e gás, além do valor do IPTU do imóvel durante todo o tempo em que o contrato estiver valendo. Cláusula 5ª – Da Garantia: O contrato tem fiança como garantia. A fiadora assume junto com o locatário a responsabilidade por todos os pagamentos e obrigações deste contrato até a entrega final das chaves, abrindo mão do direito de exigir que a cobrança seja feita primeiro ao locatário. Cláusula 6ª – Das Benfeitorias: O locatário não pode fazer obras ou alterações no imóvel sem a permissão prévia e por escrito da locadora. Obras necessárias para a conservação do imóvel (mesmo sem autorização) e obras úteis que facilitem o uso (desde que autorizadas) serão reembolsadas pela locadora. Obras de mero enfeitamento ou luxo não serão pagas pela locadora, mas poderão ser retiradas pelo locatário ao sair, desde que não estraguem a estrutura do imóvel. Cláusula 7ª – Da Devolução Antecipada: Se o locatário entregar o imóvel antes do fim do prazo de 30 meses, terá que pagar uma multa equivalente a 3 meses de aluguel atual, calculada de forma proporcional ao tempo que restava para acabar o contrato. Essa multa não será cobrada se o motivo da saída for a transferência do seu trabalho para outra cidade, contanto que avise a locadora por escrito com pelo menos 30 dias de antecedência. Cláusula 8ª – Do Direito de Preferência: Se a locadora decidir vender o imóvel durante o contrato, o locatário terá a preferência para comprar pelo mesmo preço e condições oferecidos a outras pessoas, devendo ser comunicado por escrito sobre a proposta. Cláusula 9ª – Da Cláusula Penal: Quem descumprir qualquer regra deste contrato pagará à outra parte uma multa de 10% sobre o valor de um aluguel, além de poder responder por perdas e danos. Cláusula 10ª – Do Foro: Fica escolhida a Justiça da cidade de Florianópolis/SC para resolver qualquer dúvida ou problema judicial em relação a este contrato. O contrato foi assinado por locadora, locatário e fiadora no dia 20 de outubro de 2026, na presença de duas testemunhas.",
+    "executiveSummary": "Trata-se de um contrato de aluguel residencial do apartamento 301 situado na Rua dos Coqueiros, nº 95, em Florianópolis/SC. O inquilino Tiago aluga o imóvel da proprietária Isadora pelo prazo de 30 meses, pagando R$ 1.850,00 por mês (com reajuste anual pelo IPCA) e assumindo despesas como condomínio, água, luz, gás e IPTU, contando com Lúcia Helena como fiadora solidária.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Pagar o aluguel mensal no valor de R$ 1.850,00 mediante transferência para a conta indicada pela locadora.",
+        "deadline": "até o dia 5 de cada mês"
+      },
+      {
+        "description": "Restituir o imóvel à locadora.",
+        "deadline": "30 de abril de 2029"
+      },
+      {
+        "description": "Pagar as despesas ordinárias de condomínio, o consumo de água, energia elétrica, gás e o IPTU incidente sobre o imóvel.",
+        "deadline": "durante a vigência da locação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "LOCADORA",
+        "definition": "Pessoa que é proprietária do imóvel e o cede em aluguel."
+      },
+      {
+        "term": "LOCATÁRIO",
+        "definition": "Pessoa que aluga o imóvel para residir e assume os pagamentos."
+      },
+      {
+        "term": "FIADORA",
+        "definition": "Pessoa que garante o pagamento da dívida e o cumprimento das obrigações caso o locatário não pague."
+      },
+      {
+        "term": "IPCA",
+        "definition": "Índice oficial que mede a inflação no Brasil, usado para reajustar o valor do aluguel a cada ano."
+      },
+      {
+        "term": "ENCARGOS",
+        "definition": "Despesas extras ligadas ao imóvel além do aluguel, como condomínio, contas de água, luz, gás e IPTU."
+      },
+      {
+        "term": "BENEFÍCIO DE ORDEM",
+        "definition": "Direito do fiador de pedir que a cobrança seja feita primeiro bens do locatário antes de cobrar a ele próprio."
+      },
+      {
+        "term": "BENFEITORIAS",
+        "definition": "Obras, reformas ou melhorias realizadas no imóvel."
+      },
+      {
+        "term": "BENFEITORIAS NECESSÁRIAS",
+        "definition": "Obras indispensáveis para reparar ou conservar o imóvel e evitar seu estrago."
+      },
+      {
+        "term": "BENFEITORIAS ÚTEIS",
+        "definition": "Obras que melhoram ou facilitam o uso do imóvel."
+      },
+      {
+        "term": "BENFEITORIAS VOLUPTUÁRIAS",
+        "definition": "Obras para fins estéticos, decorativos ou de lazer, que não aumentam o uso habitual do imóvel."
+      },
+      {
+        "term": "FORO",
+        "definition": "A cidade ou tribunal judicial escolhido para julgar eventuais divergências ou processos sobre o contrato."
+      }
+    ]
+  }
+}

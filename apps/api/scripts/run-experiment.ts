@@ -219,8 +219,9 @@ class ExperimentRunner {
         if (error instanceof Error && error.message.startsWith('HTTP ')) {
           throw error;
         }
+        const reason = error instanceof Error ? error.message : String(error);
         console.log(
-          `  falha de conexão, tentativa ${attempt} de ${MAX_ATTEMPTS}`,
+          `  falha de conexão (${reason}), tentativa ${attempt} de ${MAX_ATTEMPTS}`,
         );
       }
       await this.sleep(RETRY_WAIT_MS * attempt);

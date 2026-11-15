@@ -1,0 +1,103 @@
+{
+  "documento": "doc-08",
+  "versao": "v1",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-12T23:16:47.178Z",
+  "tempo_ms": 12243,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "TERMO DE RESCISÃO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O EMPREGADO\n\nEMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ [DADO_PESSOAL_1]\nEndereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]\n\nEMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING\nCPF: [DADO_PESSOAL_2] | PIS: 123.45678.90-1 | CTPS nº 0045321, série 0012/SC\nCargo: Auxiliar de estoque | Salário mensal: R$ 3.200,00\n\nData de admissão: 04/03/2022\nData do aviso prévio: 21/09/2026 (aviso prévio indenizado)\nData do afastamento: 21/09/2026\nCausa do afastamento: Rescisão sem justa causa, por iniciativa do empregador\n\nVERBAS RESCISÓRIAS\nSaldo de salário (12 dias)............................. R$ 1.280,00\nAviso prévio indenizado................................ R$ 3.200,00\n13º salário proporcional (9/12)........................ R$ 2.400,00\nFérias proporcionais (7/12)............................ R$ 1.866,67\nTerço constitucional sobre férias proporcionais........ R$ 622,22\nTOTAL BRUTO DAS VERBAS................................. R$ 9.368,89\n\nDESCONTOS\nContribuição previdenciária (INSS)..................... R$ 412,36\n\nVALOR LÍQUIDO A RECEBER............................... R$ 8.956,53\n\nFGTS: O saldo depositado na conta vinculada é de R$ 5.820,00. Sobre os depósitos incide a multa rescisória de 40% (quarenta por cento), no valor de R$ 2.328,00, a ser depositada na conta vinculada pelo empregador, e não paga diretamente ao empregado.\n\nORIENTAÇÕES AO EMPREGADO\n1. O pagamento das verbas rescisórias deverá ser efetuado no prazo de 10 (dez) dias corridos contados do término do contrato, ou seja, até 01/10/2026. O atraso sujeita o empregador a multa em favor do empregado equivalente ao seu salário, além de eventual atualização.\n2. O empregado deverá receber as guias para saque do FGTS e, se preencher os requisitos legais, para requerimento do seguro-desemprego, que deve ser solicitado dentro do prazo de 7 (sete) a 120 (cento e vinte) dias contados da data da dispensa.\n3. A homologação do termo no sindicato não é exigida por lei. A assinatura do TRCT dá quitação apenas das parcelas e valores nele discriminados, e não de todas as verbas do contrato, sendo ressalvado o direito de discutir diferenças.\n4. A Carteira de Trabalho (CTPS) foi devolvida com a baixa anotada.\n\nBlumenau, 21 de setembro de 2026.\n\n__________________________        __________________________\nCOMERCIAL VALE DO SOL – Empregador   JOÃO PEDRO ARAÚJO KLEINÜBING – Empregado\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "DOCUMENTO DE ENCERRAMENTO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O TRABALHADOR. EMPRESA: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ [DADO_PESSOAL_1]. Endereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]. TRABALHADOR: JOÃO PEDRO ARAÚJO KLEINÜBING. CPF: [DADO_PESSOAL_2] | PIS: 123.45678.90-1 | Carteira de Trabalho nº 0045321, série 0012/SC. Função: Auxiliar de estoque | Salário por mês: R$ 3.200,00. Data de início no trabalho: 04/03/2022. Data do aviso prévio: 21/09/2026 (aviso prévio pago sem precisar trabalhar). Data da saída: 21/09/2026. Motivo da saída: Demissão sem justa causa, por decisão da empresa. PAGAMENTOS DA RESCISÃO: Salário dos dias trabalhados (12 dias): R$ 1.280,00. Aviso prévio pago sem trabalhar: R$ 3.200,00. 13º salário proporcional (9 meses de 12): R$ 2.400,00. Férias proporcionais (7 meses de 12): R$ 1.866,67. Adicional de 1/3 sobre as férias proporcionais: R$ 622,22. SOMA TOTAL BRUTA: R$ 9.368,89. DESCONTOS: Imposto do INSS (Previdência): R$ 412,36. VALOR FINAL A RECEBER EM DINHEIRO: R$ 8.956,53. FGTS: O valor guardado na conta do FGTS é de R$ 5.820,00. Sobre os depósitos do FGTS, incide a multa de 40%, no valor de R$ 2.328,00, que será depositada direto na conta do FGTS do trabalhador pela empresa, e não paga diretamente em mãos. ORIENTAÇÕES AO TRABALHADOR: 1. O pagamento do valor da rescisão deve ser feito em até 10 dias seguidos a partir do fim do contrato, ou seja, até o dia 01/10/2026. Se a empresa atrasar, ela terá que pagar uma multa no valor de um salário do trabalhador, além de correção do valor. 2. O trabalhador deve receber os papéis (guias) para retirar o FGTS e para pedir o seguro-desemprego, se tiver direito. O seguro-desemprego deve ser pedido no prazo de 7 a 120 dias contados a partir da data da demissão. 3. Não é obrigatório ir ao sindicato para aprovar este documento. Assinar este papel confirma o recebimento apenas dos valores descritos nele, e não de todos os direitos do contrato, podendo o trabalhador cobrar outras diferenças na justiça se houver. 4. A Carteira de Trabalho foi devolvida com a data de saída anotada. Blumenau, 21 de setembro de 2026. Assinaturas do patrão e do empregado.",
+    "executiveSummary": "Este documento informa o encerramento do contrato de trabalho de João Pedro Araújo Kleinübing por demissão sem justa causa. Ele detalha o valor líquido final de R$ 8.956,53 que o trabalhador deve receber da empresa, além da multa de 40% do FGTS (R$ 2.328,00) a ser depositada na conta vinculada, e apresenta os prazos para pagamento e solicitação do seguro-desemprego.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Receber o pagamento das verbas rescisórias da empresa",
+        "deadline": "Até 01/10/2026 (10 dias corridos contados do término do contrato)"
+      },
+      {
+        "description": "Requerer o seguro-desemprego (se preencher os requisitos da lei)",
+        "deadline": "Do 7º ao 120º dia contado da data da dispensa (entre 28/09/2026 e 19/01/2027)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "TRCT",
+        "definition": "Termo de Rescisão do Contrato de Trabalho, documento oficial que registra o fim do trabalho e lista os valores pagos e descontados."
+      },
+      {
+        "term": "Rescisão sem justa causa",
+        "definition": "Demissão feita por decisão da empresa sem que o trabalhador tenha cometido uma falta grave."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Valor pago pela empresa quando ela demite o funcionário e prefere dispensá-lo de trabalhar durante o período do aviso."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Valores em dinheiro que o trabalhador tem o direito de receber quando é demitido."
+      },
+      {
+        "term": "Terço constitucional",
+        "definition": "Valor a mais equivalente a um terço das férias, garantido pela Constituição a todo trabalhador."
+      },
+      {
+        "term": "Homologação",
+        "definition": "Aprovação ou conferência formal do término do contrato feita pelo sindicato ou Ministério do Trabalho."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Confirmação de que determinado pagamento foi realizado e recebido."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "DOCUMENTO DE ENCERRAMENTO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O TRABALHADOR. EMPRESA: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ 45.678.901/0001-23. Endereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP 89.010-001. TRABALHADOR: JOÃO PEDRO ARAÚJO KLEINÜBING. CPF: 092.418.736-50 | PIS: 123.45678.90-1 | Carteira de Trabalho nº 0045321, série 0012/SC. Função: Auxiliar de estoque | Salário por mês: R$ 3.200,00. Data de início no trabalho: 04/03/2022. Data do aviso prévio: 21/09/2026 (aviso prévio pago sem precisar trabalhar). Data da saída: 21/09/2026. Motivo da saída: Demissão sem justa causa, por decisão da empresa. PAGAMENTOS DA RESCISÃO: Salário dos dias trabalhados (12 dias): R$ 1.280,00. Aviso prévio pago sem trabalhar: R$ 3.200,00. 13º salário proporcional (9 meses de 12): R$ 2.400,00. Férias proporcionais (7 meses de 12): R$ 1.866,67. Adicional de 1/3 sobre as férias proporcionais: R$ 622,22. SOMA TOTAL BRUTA: R$ 9.368,89. DESCONTOS: Imposto do INSS (Previdência): R$ 412,36. VALOR FINAL A RECEBER EM DINHEIRO: R$ 8.956,53. FGTS: O valor guardado na conta do FGTS é de R$ 5.820,00. Sobre os depósitos do FGTS, incide a multa de 40%, no valor de R$ 2.328,00, que será depositada direto na conta do FGTS do trabalhador pela empresa, e não paga diretamente em mãos. ORIENTAÇÕES AO TRABALHADOR: 1. O pagamento do valor da rescisão deve ser feito em até 10 dias seguidos a partir do fim do contrato, ou seja, até o dia 01/10/2026. Se a empresa atrasar, ela terá que pagar uma multa no valor de um salário do trabalhador, além de correção do valor. 2. O trabalhador deve receber os papéis (guias) para retirar o FGTS e para pedir o seguro-desemprego, se tiver direito. O seguro-desemprego deve ser pedido no prazo de 7 a 120 dias contados a partir da data da demissão. 3. Não é obrigatório ir ao sindicato para aprovar este documento. Assinar este papel confirma o recebimento apenas dos valores descritos nele, e não de todos os direitos do contrato, podendo o trabalhador cobrar outras diferenças na justiça se houver. 4. A Carteira de Trabalho foi devolvida com a data de saída anotada. Blumenau, 21 de setembro de 2026. Assinaturas do patrão e do empregado.",
+    "executiveSummary": "Este documento informa o encerramento do contrato de trabalho de João Pedro Araújo Kleinübing por demissão sem justa causa. Ele detalha o valor líquido final de R$ 8.956,53 que o trabalhador deve receber da empresa, além da multa de 40% do FGTS (R$ 2.328,00) a ser depositada na conta vinculada, e apresenta os prazos para pagamento e solicitação do seguro-desemprego.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Receber o pagamento das verbas rescisórias da empresa",
+        "deadline": "Até 01/10/2026 (10 dias corridos contados do término do contrato)"
+      },
+      {
+        "description": "Requerer o seguro-desemprego (se preencher os requisitos da lei)",
+        "deadline": "Do 7º ao 120º dia contado da data da dispensa (entre 28/09/2026 e 19/01/2027)"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "TRCT",
+        "definition": "Termo de Rescisão do Contrato de Trabalho, documento oficial que registra o fim do trabalho e lista os valores pagos e descontados."
+      },
+      {
+        "term": "Rescisão sem justa causa",
+        "definition": "Demissão feita por decisão da empresa sem que o trabalhador tenha cometido uma falta grave."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Valor pago pela empresa quando ela demite o funcionário e prefere dispensá-lo de trabalhar durante o período do aviso."
+      },
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Valores em dinheiro que o trabalhador tem o direito de receber quando é demitido."
+      },
+      {
+        "term": "Terço constitucional",
+        "definition": "Valor a mais equivalente a um terço das férias, garantido pela Constituição a todo trabalhador."
+      },
+      {
+        "term": "Homologação",
+        "definition": "Aprovação ou conferência formal do término do contrato feita pelo sindicato ou Ministério do Trabalho."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Confirmação de que determinado pagamento foi realizado e recebido."
+      }
+    ]
+  }
+}

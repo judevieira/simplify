@@ -1,0 +1,103 @@
+{
+  "documento": "doc-05",
+  "versao": "v2",
+  "repeticao": 2,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-13T23:28:02.969Z",
+  "tempo_ms": 21602,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DO RIO GRANDE DO SUL\nCOMARCA DE CANOAS – 3ª VARA CÍVEL\n\nPROCESSO Nº 5012844-37.2026.8.21.0008\nCLASSE: CUMPRIMENTO DE SENTENÇA\nEXEQUENTE: MARISTELA GODOY ALBUQUERQUE – CPF [DADO_PESSOAL_2]\nEXECUTADO: TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA – CNPJ [DADO_PESSOAL_1]\n\nATO ORDINATÓRIO / INTIMAÇÃO\n\nFica o EXECUTADO, por seu procurador, INTIMADO para, no prazo de 15 (quinze) dias úteis, contados da publicação desta intimação, efetuar o pagamento voluntário do débito apontado na memória de cálculo apresentada pela EXEQUENTE, no valor de R$ 7.352,18 (sete mil, trezentos e cinquenta e dois reais e dezoito centavos), atualizado até 30/09/2026, nos termos do art. 523 do Código de Processo Civil.\n\nFica advertido o EXECUTADO de que, não ocorrendo o pagamento voluntário no prazo acima assinalado, incidirá sobre o débito multa de 10% (dez por cento) e honorários advocatícios, também de 10% (dez por cento), sobre o valor da condenação, e terá início a fase de expropriação, com a expedição de mandado de penhora e avaliação de bens, inclusive por meio de bloqueio eletrônico de ativos financeiros.\n\nTranscorrido o prazo de pagamento sem que o valor seja satisfeito, inicia-se, independentemente de nova intimação ou de penhora, o prazo de 15 (quinze) dias para que o EXECUTADO, querendo, apresente IMPUGNAÇÃO ao cumprimento de sentença, nos termos do art. 525 do CPC, nos próprios autos. A impugnação, em regra, não impede a prática dos atos executivos.\n\nO débito decorre da sentença transitada em julgado em 12/08/2026, que condenou o EXECUTADO ao pagamento de indenização por danos materiais em razão de acidente de trânsito ocorrido em 03/03/2024, com juros de mora e correção monetária desde o evento danoso.\n\nCumpra-se. Intimem-se.\n\nCanoas, 07 de outubro de 2026.\n\nFulana de Tal Exemplo\nServidora de Secretaria\nDocumento assinado eletronicamente.\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este é um aviso oficial da Justiça para a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA (CNPJ [DADO_PESSOAL_1]), enviado ao seu advogado. A empresa está sendo intimada para pagar voluntariamente o valor de R$ 7.352,18 para MARISTELA GODOY ALBUQUERQUE (CPF [DADO_PESSOAL_2]). Esse valor foi calculado até 30/09/2026 e é referente ao pagamento de indenização por danos materiais causados por um acidente de trânsito ocorrido em 03/03/2024, já com juros e correção de valor, conforme decisão da Justiça da qual não cabe mais recurso desde 12/08/2026. A empresa tem o prazo de 15 dias úteis, contados a partir da publicação desta intimação, para fazer o pagamento voluntário. Caso a empresa não faça o pagamento nesse prazo, haverá uma cobrança extra de multa de 10% e mais 10% de honorários de advogado sobre o valor da condenação. Além disso, começará a busca por bens da empresa para pagar a dívida, o que inclui a possibilidade de bloqueio de dinheiro em conta bancária. Se o prazo para pagamento terminar sem que a dívida seja paga, a empresa terá o direito de, se quiser, apresentar uma defesa chamada impugnação ao cumprimento de sentença no prazo de 15 dias, sem a necessidade de um novo aviso da Justiça. Apresentar essa defesa, em regra, não impede que a Justiça continue tomando medidas para buscar os bens e pagar a dívida.",
+    "executiveSummary": "A Justiça intimou a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA a pagar voluntariamente o valor de R$ 7.352,18 a MARISTELA GODOY ALBUQUERQUE no prazo de 15 dias úteis. Se o pagamento não for feito no prazo, a dívida terá acréscimo de 10% de multa e 10% de honorários de advogado, além do bloqueio e penhora de bens e dinheiro.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Efetuar o pagamento voluntário do débito no valor de R$ 7.352,18",
+        "deadline": "15 (quinze) dias úteis, contados da publicação desta intimação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Fase do processo em que a Justiça cobra o cumprimento da decisão final que mandou pagar algum valor."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o dinheiro cobrado na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que foi condenada e deve pagar o dinheiro cobrado na Justiça."
+      },
+      {
+        "term": "Ato ordinatório / Intimação",
+        "definition": "Aviso oficial do processo emitido para comunicar as partes sobre uma decisão ou chamar alguém para fazer algo."
+      },
+      {
+        "term": "Honorários advocatícios",
+        "definition": "Valor pago pelo trabalho exercido pelos advogados no processo."
+      },
+      {
+        "term": "Expropriação / Penhora / Bloqueio eletrônico",
+        "definition": "Ato da Justiça de apreender bens ou congelar dinheiro em contas bancárias para garantir o pagamento de uma dívida."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Nome do recurso ou defesa que o cobrado pode apresentar para contestar a cobrança."
+      },
+      {
+        "term": "Transitada em julgado",
+        "definition": "Decisão da Justiça da qual não se pode mais recorrer, tornando-se definitiva."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este é um aviso oficial da Justiça para a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA (CNPJ 98.765.432/0001-10), enviado ao seu advogado. A empresa está sendo intimada para pagar voluntariamente o valor de R$ 7.352,18 para MARISTELA GODOY ALBUQUERQUE (CPF 681.350.924-17). Esse valor foi calculado até 30/09/2026 e é referente ao pagamento de indenização por danos materiais causados por um acidente de trânsito ocorrido em 03/03/2024, já com juros e correção de valor, conforme decisão da Justiça da qual não cabe mais recurso desde 12/08/2026. A empresa tem o prazo de 15 dias úteis, contados a partir da publicação desta intimação, para fazer o pagamento voluntário. Caso a empresa não faça o pagamento nesse prazo, haverá uma cobrança extra de multa de 10% e mais 10% de honorários de advogado sobre o valor da condenação. Além disso, começará a busca por bens da empresa para pagar a dívida, o que inclui a possibilidade de bloqueio de dinheiro em conta bancária. Se o prazo para pagamento terminar sem que a dívida seja paga, a empresa terá o direito de, se quiser, apresentar uma defesa chamada impugnação ao cumprimento de sentença no prazo de 15 dias, sem a necessidade de um novo aviso da Justiça. Apresentar essa defesa, em regra, não impede que a Justiça continue tomando medidas para buscar os bens e pagar a dívida.",
+    "executiveSummary": "A Justiça intimou a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA a pagar voluntariamente o valor de R$ 7.352,18 a MARISTELA GODOY ALBUQUERQUE no prazo de 15 dias úteis. Se o pagamento não for feito no prazo, a dívida terá acréscimo de 10% de multa e 10% de honorários de advogado, além do bloqueio e penhora de bens e dinheiro.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Efetuar o pagamento voluntário do débito no valor de R$ 7.352,18",
+        "deadline": "15 (quinze) dias úteis, contados da publicação desta intimação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cumprimento de sentença",
+        "definition": "Fase do processo em que a Justiça cobra o cumprimento da decisão final que mandou pagar algum valor."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o dinheiro cobrado na Justiça."
+      },
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que foi condenada e deve pagar o dinheiro cobrado na Justiça."
+      },
+      {
+        "term": "Ato ordinatório / Intimação",
+        "definition": "Aviso oficial do processo emitido para comunicar as partes sobre uma decisão ou chamar alguém para fazer algo."
+      },
+      {
+        "term": "Honorários advocatícios",
+        "definition": "Valor pago pelo trabalho exercido pelos advogados no processo."
+      },
+      {
+        "term": "Expropriação / Penhora / Bloqueio eletrônico",
+        "definition": "Ato da Justiça de apreender bens ou congelar dinheiro em contas bancárias para garantir o pagamento de uma dívida."
+      },
+      {
+        "term": "Impugnação ao cumprimento de sentença",
+        "definition": "Nome do recurso ou defesa que o cobrado pode apresentar para contestar a cobrança."
+      },
+      {
+        "term": "Transitada em julgado",
+        "definition": "Decisão da Justiça da qual não se pode mais recorrer, tornando-se definitiva."
+      }
+    ]
+  }
+}

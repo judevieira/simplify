@@ -1,0 +1,85 @@
+{
+  "documento": "doc-08",
+  "versao": "v2",
+  "repeticao": 3,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-13T23:34:41.455Z",
+  "tempo_ms": 30659,
+  "tentativas": 3,
+  "pii_vazou": [],
+  "texto_enviado": "TERMO DE RESCISÃO DO CONTRATO DE TRABALHO (TRCT) – RESUMO PARA O EMPREGADO\n\nEMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA – CNPJ [DADO_PESSOAL_1]\nEndereço: Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]\n\nEMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING\nCPF: [DADO_PESSOAL_2] | PIS: 123.45678.90-1 | CTPS nº 0045321, série 0012/SC\nCargo: Auxiliar de estoque | Salário mensal: R$ 3.200,00\n\nData de admissão: 04/03/2022\nData do aviso prévio: 21/09/2026 (aviso prévio indenizado)\nData do afastamento: 21/09/2026\nCausa do afastamento: Rescisão sem justa causa, por iniciativa do empregador\n\nVERBAS RESCISÓRIAS\nSaldo de salário (12 dias)............................. R$ 1.280,00\nAviso prévio indenizado................................ R$ 3.200,00\n13º salário proporcional (9/12)........................ R$ 2.400,00\nFérias proporcionais (7/12)............................ R$ 1.866,67\nTerço constitucional sobre férias proporcionais........ R$ 622,22\nTOTAL BRUTO DAS VERBAS................................. R$ 9.368,89\n\nDESCONTOS\nContribuição previdenciária (INSS)..................... R$ 412,36\n\nVALOR LÍQUIDO A RECEBER............................... R$ 8.956,53\n\nFGTS: O saldo depositado na conta vinculada é de R$ 5.820,00. Sobre os depósitos incide a multa rescisória de 40% (quarenta por cento), no valor de R$ 2.328,00, a ser depositada na conta vinculada pelo empregador, e não paga diretamente ao empregado.\n\nORIENTAÇÕES AO EMPREGADO\n1. O pagamento das verbas rescisórias deverá ser efetuado no prazo de 10 (dez) dias corridos contados do término do contrato, ou seja, até 01/10/2026. O atraso sujeita o empregador a multa em favor do empregado equivalente ao seu salário, além de eventual atualização.\n2. O empregado deverá receber as guias para saque do FGTS e, se preencher os requisitos legais, para requerimento do seguro-desemprego, que deve ser solicitado dentro do prazo de 7 (sete) a 120 (cento e vinte) dias contados da data da dispensa.\n3. A homologação do termo no sindicato não é exigida por lei. A assinatura do TRCT dá quitação apenas das parcelas e valores nele discriminados, e não de todas as verbas do contrato, sendo ressalvado o direito de discutir diferenças.\n4. A Carteira de Trabalho (CTPS) foi devolvida com a baixa anotada.\n\nBlumenau, 21 de setembro de 2026.\n\n__________________________        __________________________\nCOMERCIAL VALE DO SOL – Empregador   JOÃO PEDRO ARAÚJO KLEINÜBING – Empregado\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento trata do encerramento do contrato de trabalho. EMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA, CNPJ [DADO_PESSOAL_1], localizado na Rua XV de Novembro, nº 640, Blumenau/SC, CEP [DADO_PESSOAL_3]. EMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING, CPF [DADO_PESSOAL_2], PIS 123.45678.90-1, Carteira de Trabalho nº 0045321, série 0012/SC. Cargo: Auxiliar de estoque. Salário no mês: R$ 3.200,00. Data em que começou a trabalhar: 04/03/2022. Data do aviso prévio: 21/09/2026 (aviso prévio indenizado). Data do encerramento do trabalho: 21/09/2026. Motivo da saída: Demissão sem justa causa, por decisão da empresa. VALORES DA RESCISÃO: Saldo de salário (referente a 12 dias trabalhados): R$ 1.280,00. Aviso prévio indenizado: R$ 3.200,00. 13º salário proporcional (9 de 12 meses): R$ 2.400,00. Férias proporcionais (7 de 12 meses): R$ 1.866,67. Adicional de um terço da Constituição sobre as férias proporcionais: R$ 622,22. Soma de todos os valores antes dos descontos: R$ 9.368,89. DESCONTOS: Desconto do INSS: R$ 412,36. VALOR FINAL A RECEBER: R$ 8.956,53. REGRAS DO FGTS: O valor guardado na conta do FGTS do trabalhador é de R$ 5.820,00. A empresa precisa pagar uma multa de 40% sobre os depósitos do FGTS, no valor de R$ 2.328,00. Esse valor da multa será colocado diretamente na conta do FGTS e não será entregue na mão do trabalhador. ORIENTAÇÕES PARA O TRABALHADOR: 1. O dinheiro das verbas rescisórias deve ser pago em até 10 dias corridos a contar do fim do contrato, ou seja, até 01/10/2026. Se houver atraso, o patrão terá que pagar uma multa no valor de um salário para o trabalhador, além do valor corrigido. 2. O trabalhador deve receber os papéis necessários para tirar o FGTS e, caso cumpra as exigências da lei, para dar entrada no seguro-desemprego. O seguro-desemprego pode ser solicitado no prazo de 7 a 120 dias a partir da data em que foi demitido. 3. Não é obrigatório aprovar este termo no sindicato. A assinatura neste termo só confirma a quitação dos valores e parcelas que estão escritos nele, não de todo o contrato, continuando garantido o direito de cobrar eventuais diferenças na Justiça. 4. A Carteira de Trabalho foi devolvida com a anotação do encerramento do contrato. Blumenau, 21 de setembro de 2026. Assinam o Empregador (Comercial Vale do Sol) e o Empregado (João Pedro Araújo Kleinübing).",
+    "executiveSummary": "Trata-se da rescisão do contrato de trabalho de João Pedro Araújo Kleinübing por demissão sem justa causa pela empresa Comercial Vale do Sol Alimentos Ltda. O trabalhador receberá o valor líquido de R$ 8.956,53 referente às verbas rescisórias até 01/10/2026, além do depósito da multa de 40% do FGTS em sua conta vinculada e do envio de guias para saque do FGTS e pedido de seguro-desemprego.",
+    "actionsAndDeadlines": [],
+    "glossary": [
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Valores pagos ao trabalhador na rescisão do contrato de trabalho, incluindo salário restante, férias e 13º proporcional."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Pagamento feito ao empregado quando ele é demitido imediatamente sem precisar trabalhar no período do aviso."
+      },
+      {
+        "term": "Terço constitucional",
+        "definition": "Valor adicional garantido por lei equivalente a um terço do valor das férias."
+      },
+      {
+        "term": "Contribuição previdenciária (INSS)",
+        "definition": "Valor descontado do salário para custear a previdência social e garantir aposentadoria e benefícios."
+      },
+      {
+        "term": "Conta vinculada",
+        "definition": "Conta bancária oficial do FGTS vinculada ao contrato de trabalho do empregado."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Declaração de pagamento efetuado, confirmando que os valores indicados foram recebidos."
+      },
+      {
+        "term": "Homologação",
+        "definition": "Confirmação formal da rescisão contratual feita perante autoridade ou sindicato."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Este documento trata do encerramento do contrato de trabalho. EMPREGADOR: COMERCIAL VALE DO SOL ALIMENTOS LTDA, CNPJ 45.678.901/0001-23, localizado na Rua XV de Novembro, nº 640, Blumenau/SC, CEP 89.010-001. EMPREGADO: JOÃO PEDRO ARAÚJO KLEINÜBING, CPF 092.418.736-50, PIS 123.45678.90-1, Carteira de Trabalho nº 0045321, série 0012/SC. Cargo: Auxiliar de estoque. Salário no mês: R$ 3.200,00. Data em que começou a trabalhar: 04/03/2022. Data do aviso prévio: 21/09/2026 (aviso prévio indenizado). Data do encerramento do trabalho: 21/09/2026. Motivo da saída: Demissão sem justa causa, por decisão da empresa. VALORES DA RESCISÃO: Saldo de salário (referente a 12 dias trabalhados): R$ 1.280,00. Aviso prévio indenizado: R$ 3.200,00. 13º salário proporcional (9 de 12 meses): R$ 2.400,00. Férias proporcionais (7 de 12 meses): R$ 1.866,67. Adicional de um terço da Constituição sobre as férias proporcionais: R$ 622,22. Soma de todos os valores antes dos descontos: R$ 9.368,89. DESCONTOS: Desconto do INSS: R$ 412,36. VALOR FINAL A RECEBER: R$ 8.956,53. REGRAS DO FGTS: O valor guardado na conta do FGTS do trabalhador é de R$ 5.820,00. A empresa precisa pagar uma multa de 40% sobre os depósitos do FGTS, no valor de R$ 2.328,00. Esse valor da multa será colocado diretamente na conta do FGTS e não será entregue na mão do trabalhador. ORIENTAÇÕES PARA O TRABALHADOR: 1. O dinheiro das verbas rescisórias deve ser pago em até 10 dias corridos a contar do fim do contrato, ou seja, até 01/10/2026. Se houver atraso, o patrão terá que pagar uma multa no valor de um salário para o trabalhador, além do valor corrigido. 2. O trabalhador deve receber os papéis necessários para tirar o FGTS e, caso cumpra as exigências da lei, para dar entrada no seguro-desemprego. O seguro-desemprego pode ser solicitado no prazo de 7 a 120 dias a partir da data em que foi demitido. 3. Não é obrigatório aprovar este termo no sindicato. A assinatura neste termo só confirma a quitação dos valores e parcelas que estão escritos nele, não de todo o contrato, continuando garantido o direito de cobrar eventuais diferenças na Justiça. 4. A Carteira de Trabalho foi devolvida com a anotação do encerramento do contrato. Blumenau, 21 de setembro de 2026. Assinam o Empregador (Comercial Vale do Sol) e o Empregado (João Pedro Araújo Kleinübing).",
+    "executiveSummary": "Trata-se da rescisão do contrato de trabalho de João Pedro Araújo Kleinübing por demissão sem justa causa pela empresa Comercial Vale do Sol Alimentos Ltda. O trabalhador receberá o valor líquido de R$ 8.956,53 referente às verbas rescisórias até 01/10/2026, além do depósito da multa de 40% do FGTS em sua conta vinculada e do envio de guias para saque do FGTS e pedido de seguro-desemprego.",
+    "actionsAndDeadlines": [],
+    "glossary": [
+      {
+        "term": "Verbas rescisórias",
+        "definition": "Valores pagos ao trabalhador na rescisão do contrato de trabalho, incluindo salário restante, férias e 13º proporcional."
+      },
+      {
+        "term": "Aviso prévio indenizado",
+        "definition": "Pagamento feito ao empregado quando ele é demitido imediatamente sem precisar trabalhar no período do aviso."
+      },
+      {
+        "term": "Terço constitucional",
+        "definition": "Valor adicional garantido por lei equivalente a um terço do valor das férias."
+      },
+      {
+        "term": "Contribuição previdenciária (INSS)",
+        "definition": "Valor descontado do salário para custear a previdência social e garantir aposentadoria e benefícios."
+      },
+      {
+        "term": "Conta vinculada",
+        "definition": "Conta bancária oficial do FGTS vinculada ao contrato de trabalho do empregado."
+      },
+      {
+        "term": "Quitação",
+        "definition": "Declaração de pagamento efetuado, confirmando que os valores indicados foram recebidos."
+      },
+      {
+        "term": "Homologação",
+        "definition": "Confirmação formal da rescisão contratual feita perante autoridade ou sindicato."
+      }
+    ]
+  }
+}

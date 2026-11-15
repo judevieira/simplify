@@ -1,0 +1,87 @@
+{
+  "documento": "doc-01",
+  "versao": "v2",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-02T14:40:05.258Z",
+  "tempo_ms": 17143,
+  "tentativas": 3,
+  "pii_vazou": [],
+  "texto_enviado": "NOTIFICAÇÃO EXTRAJUDICIAL\n\nNOTIFICANTE: ANSELMO TEODORO BRANDÃO PIRES, brasileiro, viúvo, aposentado, \nportador da Cédula de Identidade RG nº [DADO_PESSOAL_7] SSP/RS e inscrito no CPF \nsob o nº [DADO_PESSOAL_2], residente e domiciliado na Rua das Paineiras, nº 412,\n Bairro Jardim Esmeralda, Porto Alegre/RS, CEP [DADO_PESSOAL_6], e-mail \n [DADO_PESSOAL_1], telefone [DADO_PESSOAL_5].\n\nNOTIFICADO: RAFAEL AUGUSTO LEMES CARVALHAIS, brasileiro, solteiro, motorista \nde aplicativo, inscrito no CPF sob o nº [DADO_PESSOAL_3], residente e domiciliado\n na Rua das Paineiras, nº 412, apartamento 23, Bairro Jardim Esmeralda, \n Porto Alegre/RS.\n\nPorto Alegre, 14 de outubro de 2026.\n\nPrezado Senhor,\n\nPelo presente instrumento, o NOTIFICANTE, na qualidade de LOCADOR, vem, \nrespeitosamente, NOTIFICAR o NOTIFICADO, na qualidade de LOCATÁRIO, a respeito \ndos fatos e fundamentos a seguir expostos.\n\n1. Em 1º de março de 2025, as partes celebraram contrato de locação \nresidencial, com prazo determinado de 30 (trinta) meses, tendo por objeto o \napartamento nº 23 do imóvel acima identificado, mediante o pagamento de \naluguel mensal de R$ 800,00 (oitocentos reais), com vencimento todo dia 10 \n(dez) de cada mês.\n\n2. Ocorre que o NOTIFICADO deixou de adimplir os aluguéis vencidos em 10 de \njulho, 10 de agosto e 10 de setembro de 2026, encontrando-se em mora desde a \nprimeira dessas datas. O débito principal soma R$ 2.400,00 (dois mil e \nquatrocentos reais), sem prejuízo dos encargos contratuais.\n\n3. Nos termos da cláusula nona do contrato, o atraso no pagamento sujeita o \nLOCATÁRIO à multa moratória de 10% (dez por cento) sobre o valor devido, além \nde juros de 1% (um por cento) ao mês e correção monetária pelo índice pactuado.\n\n4. Fica o NOTIFICADO, portanto, INTIMADO a purgar a mora, mediante o pagamento \nintegral do débito atualizado, no prazo de 5 (cinco) dias a contar do \nrecebimento desta notificação, por meio de depósito na conta bancária \nindicada pelo NOTIFICANTE, ou diretamente em suas mãos.\n\n5. Decorrido o prazo sem a regularização, o NOTIFICANTE considerará resolvido\n o contrato por inadimplemento e promoverá a competente ação de despejo por \n falta de pagamento, cumulada com cobrança dos aluguéis e acessórios, ficando \n o NOTIFICADO sujeito, ainda, ao pagamento das custas processuais e dos \n honorários advocatícios. O fiador solidário, Sr. OSVALDO MENDONÇA ARRUDA, \n CPF nº [DADO_PESSOAL_4], que se obrigou como principal pagador, também será demandado.\n\n6. O NOTIFICANTE ressalva que o recebimento de qualquer valor parcial não \nimportará novação da dívida nem renúncia aos direitos aqui mencionados.\n\nSem mais para o momento, aguarda-se a regularização.\n\nANSELMO TEODORO BRANDÃO PIRES\nNotificante\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Aviso formal enviado fora da Justiça. Quem envia o aviso (Notificante): Anselmo Teodoro Brandão Pires, brasileiro, viúvo, aposentado, portador da Cédula de Identidade RG nº [DADO_PESSOAL_7] SSP/RS e inscrito no CPF sob o nº [DADO_PESSOAL_2], morador da Rua das Paineiras, nº 412, Bairro Jardim Esmeralda, Porto Alegre/RS, CEP [DADO_PESSOAL_6], e-mail [DADO_PESSOAL_1], telefone [DADO_PESSOAL_5]. Quem recebe o aviso (Notificado): Rafael Augusto Lemes Carvalhais, brasileiro, solteiro, motorista de aplicativo, inscrito no CPF sob o nº [DADO_PESSOAL_3], morador da Rua das Paineiras, nº 412, apartamento 23, Bairro Jardim Esmeralda, Porto Alegre/RS. Data: Porto Alegre, 14 de outubro de 2026. Por este documento, o Notificante, como dono do imóvel (locador), avisa respeitosamente o Notificado, como inquilino (locatário), sobre o seguinte: 1. Em 1º de março de 2025, as duas partes assinaram contrato de aluguel residencial pelo prazo fixo de 30 meses, do apartamento 23 no endereço acima, combinando o pagamento de aluguel mensal de R$ 800,00, com vencimento em todo dia 10 de cada mês. 2. O inquilino deixou de pagar os aluguéis que venceram em 10 de julho, 10 de agosto e 10 de setembro de 2026, estando em dívida desde a primeira data. O valor principal da dívida é de R$ 2.400,00, além dos acréscimos do contrato. 3. De acordo com a cláusula nona do contrato, o atraso no pagamento faz o inquilino ter que pagar multa de 10% sobre o valor devido, mais juros de 1% ao mês e atualização do valor (correção monetária). 4. O inquilino fica portanto chamado a pagar a dívida inteira e atualizada no prazo de 5 dias contados de quando receber este aviso, fazendo depósito na conta bancária informada pelo dono do imóvel ou pagando diretamente a ele em mãos. 5. Se o prazo passar sem o pagamento, o dono do imóvel vai considerar o contrato cancelado por falta de pagamento e vai entrar com um processo de despejo na Justiça por falta de pagamento, junto com a cobrança dos aluguéis e despesas do imóvel. O inquilino também terá que pagar os custos do processo e os advogados. O fiador responsável, Sr. Osvaldo Mendonça Arruda, CPF nº [DADO_PESSOAL_4], que se comprometeu a pagar como pagador principal, também será cobrado na Justiça. 6. O dono do imóvel avisa que se receber qualquer pagamento parcial, isso não significará que a dívida foi trocada ou perdoada, nem que ele desistiu dos seus direitos.",
+    "executiveSummary": "O dono do imóvel está cobrando do inquilino o pagamento de três meses de aluguel atrasados (julho, agosto e setembro de 2026), que somam R$ 2.400,00 mais juros e multa. O inquilino tem o prazo de 5 dias a contar do recebimento desta notificação para pagar o total devido, sob pena de cancelamento do contrato, processo de despejo na Justiça e cobrança judicial inclusive contra o fiador.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento integral da dívida atualizada (aluguéis atrasados com multa, juros e correção) por depósito na conta bancária do notificante ou diretamente a ele em mãos.",
+        "deadline": "5 (cinco) dias a contar do recebimento desta notificação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Notificação extrajudicial",
+        "definition": "Um aviso ou cobrança formal enviado diretamente entre as partes, sem precisar passar pela Justiça."
+      },
+      {
+        "term": "Purgar a mora",
+        "definition": "Pagar toda a dívida atrasada, incluindo juros, multas e correções, para regularizar a situação."
+      },
+      {
+        "term": "Inadimplemento",
+        "definition": "Descumprimento de um compromisso ou obrigação, como deixar de pagar o aluguel no prazo."
+      },
+      {
+        "term": "Ação de despejo",
+        "definition": "Processo cobrado na Justiça para obrigar o inquilino a desocupar e devolver o imóvel."
+      },
+      {
+        "term": "Fiador solidário",
+        "definition": "Pessoa que aceita responder pela dívida junto com o inquilino, podendo ser cobrada diretamente pelo valor total devido."
+      },
+      {
+        "term": "Novação",
+        "definition": "Substituição de uma dívida antiga por uma dívida nova, cancelando a anterior."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Aviso formal enviado fora da Justiça. Quem envia o aviso (Notificante): Anselmo Teodoro Brandão Pires, brasileiro, viúvo, aposentado, portador da Cédula de Identidade RG nº 4.081.337-2 SSP/RS e inscrito no CPF sob o nº 538.294.176-03, morador da Rua das Paineiras, nº 412, Bairro Jardim Esmeralda, Porto Alegre/RS, CEP 91.350-210, e-mail anselmo.pires@exemplo.com.br, telefone (51) 99843-2217. Quem recebe o aviso (Notificado): Rafael Augusto Lemes Carvalhais, brasileiro, solteiro, motorista de aplicativo, inscrito no CPF sob o nº 207.615.839-40, morador da Rua das Paineiras, nº 412, apartamento 23, Bairro Jardim Esmeralda, Porto Alegre/RS. Data: Porto Alegre, 14 de outubro de 2026. Por este documento, o Notificante, como dono do imóvel (locador), avisa respeitosamente o Notificado, como inquilino (locatário), sobre o seguinte: 1. Em 1º de março de 2025, as duas partes assinaram contrato de aluguel residencial pelo prazo fixo de 30 meses, do apartamento 23 no endereço acima, combinando o pagamento de aluguel mensal de R$ 800,00, com vencimento em todo dia 10 de cada mês. 2. O inquilino deixou de pagar os aluguéis que venceram em 10 de julho, 10 de agosto e 10 de setembro de 2026, estando em dívida desde a primeira data. O valor principal da dívida é de R$ 2.400,00, além dos acréscimos do contrato. 3. De acordo com a cláusula nona do contrato, o atraso no pagamento faz o inquilino ter que pagar multa de 10% sobre o valor devido, mais juros de 1% ao mês e atualização do valor (correção monetária). 4. O inquilino fica portanto chamado a pagar a dívida inteira e atualizada no prazo de 5 dias contados de quando receber este aviso, fazendo depósito na conta bancária informada pelo dono do imóvel ou pagando diretamente a ele em mãos. 5. Se o prazo passar sem o pagamento, o dono do imóvel vai considerar o contrato cancelado por falta de pagamento e vai entrar com um processo de despejo na Justiça por falta de pagamento, junto com a cobrança dos aluguéis e despesas do imóvel. O inquilino também terá que pagar os custos do processo e os advogados. O fiador responsável, Sr. Osvaldo Mendonça Arruda, CPF nº 391.082.754-66, que se comprometeu a pagar como pagador principal, também será cobrado na Justiça. 6. O dono do imóvel avisa que se receber qualquer pagamento parcial, isso não significará que a dívida foi trocada ou perdoada, nem que ele desistiu dos seus direitos.",
+    "executiveSummary": "O dono do imóvel está cobrando do inquilino o pagamento de três meses de aluguel atrasados (julho, agosto e setembro de 2026), que somam R$ 2.400,00 mais juros e multa. O inquilino tem o prazo de 5 dias a contar do recebimento desta notificação para pagar o total devido, sob pena de cancelamento do contrato, processo de despejo na Justiça e cobrança judicial inclusive contra o fiador.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento integral da dívida atualizada (aluguéis atrasados com multa, juros e correção) por depósito na conta bancária do notificante ou diretamente a ele em mãos.",
+        "deadline": "5 (cinco) dias a contar do recebimento desta notificação"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Notificação extrajudicial",
+        "definition": "Um aviso ou cobrança formal enviado diretamente entre as partes, sem precisar passar pela Justiça."
+      },
+      {
+        "term": "Purgar a mora",
+        "definition": "Pagar toda a dívida atrasada, incluindo juros, multas e correções, para regularizar a situação."
+      },
+      {
+        "term": "Inadimplemento",
+        "definition": "Descumprimento de um compromisso ou obrigação, como deixar de pagar o aluguel no prazo."
+      },
+      {
+        "term": "Ação de despejo",
+        "definition": "Processo cobrado na Justiça para obrigar o inquilino a desocupar e devolver o imóvel."
+      },
+      {
+        "term": "Fiador solidário",
+        "definition": "Pessoa que aceita responder pela dívida junto com o inquilino, podendo ser cobrada diretamente pelo valor total devido."
+      },
+      {
+        "term": "Novação",
+        "definition": "Substituição de uma dívida antiga por uma dívida nova, cancelando a anterior."
+      }
+    ]
+  }
+}

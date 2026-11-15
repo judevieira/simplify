@@ -1,0 +1,71 @@
+{
+  "documento": "doc-04",
+  "versao": "v2",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-13T23:25:24.357Z",
+  "tempo_ms": 35155,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "DEPARTAMENTO ESTADUAL DE TRÂNSITO – ÓRGÃO AUTUADOR\nNOTIFICAÇÃO DE AUTUAÇÃO POR INFRAÇÃO DE TRÂNSITO\n\nNº do Auto de Infração: Z000451298\nData da expedição: 29/09/2026\n\nPROPRIETÁRIO DO VEÍCULO: DANIELA CRISTINA VASCONCELLOS PORTO\nCPF: [DADO_PESSOAL_2]\nEndereço: Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5]\n\nVEÍCULO: Placa IRX-4B71 | RENAVAM [DADO_PESSOAL_3] | Marca/Modelo: Fiat/Argo Drive 1.0 | Cor: Prata\n\nDADOS DA INFRAÇÃO\nData e hora: 12/09/2026, às 15h42\nLocal: BR-287, km 172, sentido Santa Maria – Porto Alegre\nDescrição: Transitar em velocidade superior à máxima permitida em até 20%\nEnquadramento: art. 218, inciso I, do Código de Trânsito Brasileiro (CTB)\nMedição realizada: 74 km/h | Velocidade considerada: 67 km/h | Velocidade regulamentada: 60 km/h\nGravidade: Média | Pontuação: 4 (quatro) pontos na CNH do condutor infrator\nValor da multa: R$ 130,16\n\nATENÇÃO – PRAZOS\n1. Esta notificação dá início ao processo administrativo. O proprietário poderá apresentar DEFESA DA AUTUAÇÃO, por escrito, no órgão autuador ou pelo aplicativo oficial, até 20/11/2026.\n2. Caso o proprietário não seja o condutor no momento da infração, deverá INDICAR O CONDUTOR INFRATOR, preenchendo o formulário próprio, anexando cópia da CNH do condutor e assinando em conjunto com ele, também até 20/11/2026. A não indicação sujeitará o proprietário, quando houver pontuação, à penalidade de multa e à pontuação na sua própria habilitação, conforme a norma.\n3. Não havendo apresentação de defesa nem indicação do condutor no prazo, a autuação seguirá para a fase de imposição da penalidade, e o proprietário receberá nova notificação, com abertura de prazo para pagamento ou para recurso à Junta Administrativa de Recursos de Infrações (JARI).\n4. A defesa da autuação não suspende a obrigação de licenciamento do veículo, e a existência de multa em aberto poderá impedir o licenciamento anual enquanto não houver decisão ou pagamento, nos termos da legislação.\n\nEsta notificação foi expedida por via postal e disponibilizada em meio eletrônico, com aviso de recebimento nº AR 774 120 991 BR.\n\nEm caso de dúvidas, atendimento pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1]\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "O Departamento Estadual de Trânsito enviou uma notificação de infração de trânsito. O número do Auto de Infração é Z000451298 e a data de expedição foi 29/09/2026. A proprietária do veículo é Daniela Cristina Vasconcellos Porto, CPF [DADO_PESSOAL_2], residente na Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5]. O veículo é da marca e modelo Fiat/Argo Drive 1.0, cor prata, placa IRX-4B71 e RENAVAM [DADO_PESSOAL_3]. A infração ocorreu no dia 12/09/2026, às 15h42, na BR-287, km 172, no sentido Santa Maria para Porto Alegre. A infração descrita é transitar em velocidade superior à máxima permitida em até 20%, com base no artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A medição feita foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade máxima permitida no local era de 60 km/h. A gravidade é média, gerando 4 pontos na CNH do condutor e multa no valor de R$ 130,16. Sobre os prazos: 1. Esta notificação inicia o processo administrativo. A proprietária tem o direito de apresentar Defesa da Autuação por escrito no órgão autuador ou pelo aplicativo oficial até a data de 20/11/2026. 2. Se a proprietária não era quem dirigia o veículo no momento da infração, ela deve indicar o condutor infrator até 20/11/2026, preenchendo o formulário próprio, anexando cópia da CNH do condutor e assinando junto com ele. Se não fizer a indicação, a penalidade de multa e a pontuação irão para a habilitação da própria proprietária. 3. Se não houver apresentação de defesa nem indicação do condutor no prazo, o processo segue para a imposição da pena. A proprietária receberá uma nova notificação com prazo para pagar ou para recorrer à JARI. 4. Apresentar a defesa da autuação não suspende a obrigação de licenciar o veículo, e a existência de multa em aberto pode impedir o licenciamento anual enquanto não houver pagamento ou decisão. Esta notificação foi enviada pelos correios e disponibilizada pela internet, com o código de aviso de recebimento AR 774 120 991 BR. Em caso de dúvidas, o atendimento é pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1].",
+    "executiveSummary": "Daniela Cristina Vasconcellos Porto recebeu uma notificação de infração por trafegar acima do limite de velocidade na BR-287. A penalidade prevista é uma multa de R$ 130,16 e 4 pontos na CNH, havendo prazo até 20/11/2026 para indicar o motorista responsável ou apresentar defesa.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Indicar o condutor infrator preenchendo formulário próprio, anexando cópia da CNH do condutor e assinando em conjunto com ele (caso o proprietário não seja o condutor no momento da infração)",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Auto de Infração",
+        "definition": "Documento oficial emitido pelo agente ou aparelho de trânsito que registra a ocorrência de uma infração."
+      },
+      {
+        "term": "Órgão autuador",
+        "definition": "Entidade de trânsito responsável pela fiscalização e por emitir a notificação da infração."
+      },
+      {
+        "term": "RENAVAM",
+        "definition": "Registro Nacional de Veículos Automotores, número único que identifica o veículo no sistema do governo."
+      },
+      {
+        "term": "JARI",
+        "definition": "Junta Administrativa de Recursos de Infrações, órgão que julga os recursos apresentados contra multas de trânsito."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "O Departamento Estadual de Trânsito enviou uma notificação de infração de trânsito. O número do Auto de Infração é Z000451298 e a data de expedição foi 29/09/2026. A proprietária do veículo é Daniela Cristina Vasconcellos Porto, CPF 349.027.681-12, residente na Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP 97.010-001. O veículo é da marca e modelo Fiat/Argo Drive 1.0, cor prata, placa IRX-4B71 e RENAVAM 01234567890. A infração ocorreu no dia 12/09/2026, às 15h42, na BR-287, km 172, no sentido Santa Maria para Porto Alegre. A infração descrita é transitar em velocidade superior à máxima permitida em até 20%, com base no artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A medição feita foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade máxima permitida no local era de 60 km/h. A gravidade é média, gerando 4 pontos na CNH do condutor e multa no valor de R$ 130,16. Sobre os prazos: 1. Esta notificação inicia o processo administrativo. A proprietária tem o direito de apresentar Defesa da Autuação por escrito no órgão autuador ou pelo aplicativo oficial até a data de 20/11/2026. 2. Se a proprietária não era quem dirigia o veículo no momento da infração, ela deve indicar o condutor infrator até 20/11/2026, preenchendo o formulário próprio, anexando cópia da CNH do condutor e assinando junto com ele. Se não fizer a indicação, a penalidade de multa e a pontuação irão para a habilitação da própria proprietária. 3. Se não houver apresentação de defesa nem indicação do condutor no prazo, o processo segue para a imposição da pena. A proprietária receberá uma nova notificação com prazo para pagar ou para recorrer à JARI. 4. Apresentar a defesa da autuação não suspende a obrigação de licenciar o veículo, e a existência de multa em aberto pode impedir o licenciamento anual enquanto não houver pagamento ou decisão. Esta notificação foi enviada pelos correios e disponibilizada pela internet, com o código de aviso de recebimento AR 774 120 991 BR. Em caso de dúvidas, o atendimento é pelo telefone (55) 3220-1500 ou pelo e-mail atendimento.multas@exemplo.gov.br..",
+    "executiveSummary": "Daniela Cristina Vasconcellos Porto recebeu uma notificação de infração por trafegar acima do limite de velocidade na BR-287. A penalidade prevista é uma multa de R$ 130,16 e 4 pontos na CNH, havendo prazo até 20/11/2026 para indicar o motorista responsável ou apresentar defesa.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Indicar o condutor infrator preenchendo formulário próprio, anexando cópia da CNH do condutor e assinando em conjunto com ele (caso o proprietário não seja o condutor no momento da infração)",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Auto de Infração",
+        "definition": "Documento oficial emitido pelo agente ou aparelho de trânsito que registra a ocorrência de uma infração."
+      },
+      {
+        "term": "Órgão autuador",
+        "definition": "Entidade de trânsito responsável pela fiscalização e por emitir a notificação da infração."
+      },
+      {
+        "term": "RENAVAM",
+        "definition": "Registro Nacional de Veículos Automotores, número único que identifica o veículo no sistema do governo."
+      },
+      {
+        "term": "JARI",
+        "definition": "Junta Administrativa de Recursos de Infrações, órgão que julga os recursos apresentados contra multas de trânsito."
+      }
+    ]
+  }
+}

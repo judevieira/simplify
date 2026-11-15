@@ -1,0 +1,111 @@
+{
+  "documento": "doc-03",
+  "versao": "v1",
+  "repeticao": 2,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-02T15:11:54.109Z",
+  "tempo_ms": 22583,
+  "tentativas": 4,
+  "pii_vazou": [],
+  "texto_enviado": "CÉDULA DE CRÉDITO BANCÁRIO – EMPRÉSTIMO CONSIGNADO\n\nNº da Operação: 2026-0087341-5\n\nI – CREDOR: BANCO HORIZONTE FINANCEIRO S.A., instituição financeira inscrita no CNPJ sob o nº [DADO_PESSOAL_1], com sede na Avenida Paulista, nº 1.000, São Paulo/SP.\n\nII – EMITENTE (DEVEDOR): CLÁUDIO ROBERTO SANTANNA DE ASSIS, aposentado, \nCPF nº [DADO_PESSOAL_2], RG nº [DADO_PESSOAL_5] SSP/RS, benefício previdenciário \nnº 164.882.570-1, residente na Rua Guilherme Schell, nº 780, Porto Alegre/RS, \nCEP [DADO_PESSOAL_4], telefone [DADO_PESSOAL_3].\n\nIII – CONDIÇÕES FINANCEIRAS\nValor líquido liberado ao Emitente: R$ 12.000,00\nIOF financiado: R$ 187,40\nValor total financiado: R$ 12.187,40\nQuantidade de parcelas mensais e consecutivas: 72 (setenta e duas)\nValor de cada parcela: R$ 306,38\nValor total a pagar: R$ 22.059,36\nTaxa de juros: 1,89% ao mês (25,19% ao ano)\nCusto Efetivo Total (CET): 2,12% ao mês (28,63% ao ano)\nVencimento da primeira parcela: 10/12/2026\nVencimento da última parcela: 10/11/2032\n\nIV – FORMA DE PAGAMENTO. As parcelas serão descontadas diretamente da folha \nde pagamento do benefício do EMITENTE (consignação), mediante averbação da \noperação junto ao órgão pagador, observada a margem consignável de 35% \n(trinta e cinco por cento) do valor líquido do benefício, nos termos da \nlegislação aplicável.\n\nV – CLÁUSULAS GERAIS\n1. O EMITENTE declara ter recebido, previamente, informações claras sobre o \ncusto total da operação, o número de parcelas e o valor total a pagar.\n2. Em caso de impossibilidade de desconto em folha, por qualquer motivo, o \nEMITENTE obriga-se a pagar a parcela diretamente ao CREDOR, por boleto, na \ndata de vencimento, sob pena de incidência de multa de 2% (dois por cento), \njuros de mora de 1% (um por cento) ao mês e atualização monetária.\n3. O EMITENTE poderá liquidar antecipadamente, total ou parcialmente, o saldo \ndevedor, com redução proporcional dos juros e demais acréscimos, mediante \nsolicitação ao CREDOR.\n4. O EMITENTE outorga ao CREDOR mandato para, em seu nome, promover a \naverbação do desconto e requerer a sua manutenção, sendo esta cláusula \nmandato irrevogável enquanto existir saldo devedor.\n5. Ocorrerá o vencimento antecipado da dívida, tornando-se exigível a \ntotalidade do saldo devedor, na hipótese de falecimento do EMITENTE sem \nquitação, ou de cessação do benefício que impeça a consignação, sem que \nhaja pagamento direto das parcelas.\n6. A presente cédula constitui título executivo extrajudicial, nos termos da lei, representando dívida líquida, certa e exigível.\n7. O EMITENTE poderá desistir da contratação no prazo de 7 (sete) dias contados da assinatura ou do recebimento do valor, o que ocorrer por último, devolvendo integralmente a quantia liberada.\n\nPorto Alegre, 28 de outubro de 2026.\n\n_________________________\nCLÁUDIO ROBERTO SANTANNA DE ASSIS – Emitente\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "CONTRATO DE EMPRÉSTIMO BANCÁRIO - Nº DA OPERAÇÃO: 2026-0087341-5. I - QUEM EMPRESTA O DINHEIRO (CREDOR): Banco Horizonte Financeiro S.A., inscrito no CNPJ sob o nº [DADO_PESSOAL_1], localizado na Avenida Paulista, nº 1.000, São Paulo/SP. II - QUEM PEGA O DINHEIRO (EMITENTE E DEVEDOR): Cláudio Roberto Santanna de Assis, aposentado, CPF nº [DADO_PESSOAL_2], RG nº [DADO_PESSOAL_5] SSP/RS, benefício previdenciário nº 164.882.570-1, morador da Rua Guilherme Schell, nº 780, Porto Alegre/RS, CEP [DADO_PESSOAL_4], telefone [DADO_PESSOAL_3]. III - CONDIÇÕES DO DINHEIRO E DO PAGAMENTO: Valor em dinheiro entregue a você: R$ 12.000,00. Imposto (IOF) cobrado e somado ao empréstimo: R$ 187,40. Valor total financiado: R$ 12.187,40. Quantidade de parcelas mensais e seguidas: 72 parcelas. Valor de cada parcela: R$ 306,38. Valor total que você pagará ao final de tudo: R$ 22.059,36. Taxa de juros: 1,89% ao mês (25,19% ao ano). Custo Efetivo Total (CET): 2,12% ao mês (28,63% ao ano). Vencimento da primeira parcela: 10/12/2026. Vencimento da última parcela: 10/11/2032. IV - FORMA DE PAGAMENTO: As parcelas serão descontadas diretamente do valor da sua aposentadoria (benefício). O desconto mensal não pode ultrapassar o limite de 35% do valor líquido do seu benefício, conforme manda a lei. V - REGRAS GERAIS DO CONTRATO: 1. Você declara que recebeu antes todas as informações claras sobre quanto o empréstimo iria custar, a quantidade de parcelas e o valor total a pagar. 2. Se por qualquer motivo a parcela não for descontada direto da sua aposentadoria, você fica obrigado a pagar o valor por boleto bancário no dia do vencimento. Se não pagar no dia, haverá cobrança de multa de 2%, juros de 1% ao mês por atraso e atualização do valor do dinheiro. 3. Você pode pagar o empréstimo antes do prazo final, cobrindo tudo ou apenas uma parte da dívida. Se fizer isso, receberá um desconto nos juros e nas taxas cobradas. 4. Você dá autorização (mandato) para o banco pedir o desconto direto no seu pagamento e mantê-lo ativo enquanto você estiver devendo. 5. O banco poderá cobrar o pagamento de todo o restante da dívida de uma vez só nas seguintes situações: se o devedor falecer sem ter quitado a dívida, ou se o benefício for suspenso ou cancelado e as parcelas não forem pagas diretamente por boleto. 6. Este documento tem validade jurídica de cobrança direta na Justiça se o contrato não for cumprido. 7. Você tem o direito de desistir do empréstimo no prazo de até 7 dias, contados a partir do dia em que assinou o contrato ou do dia em que recebeu o dinheiro na conta (o que acontecer por último). Se desistir, precisará devolver todo o valor de R$ 12.000,00 que recebeu. Porto Alegre, 28 de outubro de 2026. Assinado por Cláudio Roberto Santanna de Assis.",
+    "executiveSummary": "Trata-se de um contrato de empréstimo consignado no valor de R$ 12.000,00 contratado por Cláudio Roberto Santanna de Assis junto ao Banco Horizonte Financeiro S.A. O pagamento será feito em 72 parcelas mensais de R$ 306,38, descontadas diretamente da aposentadoria, totalizando R$ 22.059,36 ao final do financiamento.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Pagar a parcela por boleto bancário se o desconto direto na folha da aposentadoria não for realizado",
+        "deadline": "Todo dia 10 de cada mês, entre 10/12/2026 e 10/11/2032"
+      },
+      {
+        "description": "Exercer o direito de desistência do empréstimo e devolver o dinheiro recebido, caso não queira mais o contrato",
+        "deadline": "Até 7 dias após assinar o contrato ou receber o valor liberado"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cédula de Crédito Bancário",
+        "definition": "Documento emitido por quem pega um empréstimo para comprovar a dívida e autorizar a cobrança pelo banco."
+      },
+      {
+        "term": "IOF",
+        "definition": "Imposto sobre Operações Financeiras. É um imposto obrigatório cobrado pelo governo federal sobre empréstimos."
+      },
+      {
+        "term": "Custo Efetivo Total (CET)",
+        "definition": "Porcentagem que soma os juros, impostos e todas as taxas cobradas no empréstimo, mostrando o custo real da operação."
+      },
+      {
+        "term": "Consignação",
+        "definition": "Forma de pagamento em que o valor da parcela é descontado automaticamente do salário ou do benefício do INSS."
+      },
+      {
+        "term": "Margem consignável",
+        "definition": "O limite máximo da renda da pessoa que a lei permite ser descontado mensalmente para pagar empréstimos."
+      },
+      {
+        "term": "Juros de mora",
+        "definition": "Taxa extra cobrada por dia de atraso quando o pagamento não é feito na data certa."
+      },
+      {
+        "term": "Vencimento antecipado",
+        "definition": "Situação em que o banco passa a cobrar a quantia inteira do empréstimo de uma só vez por quebra de contrato."
+      },
+      {
+        "term": "Título executivo extrajudicial",
+        "definition": "Documento que a lei reconhece para permitir a cobrança da dívida na Justiça de forma mais rápida."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "CONTRATO DE EMPRÉSTIMO BANCÁRIO - Nº DA OPERAÇÃO: 2026-0087341-5. I - QUEM EMPRESTA O DINHEIRO (CREDOR): Banco Horizonte Financeiro S.A., inscrito no CNPJ sob o nº 12.345.678/0001-95, localizado na Avenida Paulista, nº 1.000, São Paulo/SP. II - QUEM PEGA O DINHEIRO (EMITENTE E DEVEDOR): Cláudio Roberto Santanna de Assis, aposentado, CPF nº 276.418.903-55, RG nº 3.905.226-8 SSP/RS, benefício previdenciário nº 164.882.570-1, morador da Rua Guilherme Schell, nº 780, Porto Alegre/RS, CEP 90.640-000, telefone (51) 3333-4521. III - CONDIÇÕES DO DINHEIRO E DO PAGAMENTO: Valor em dinheiro entregue a você: R$ 12.000,00. Imposto (IOF) cobrado e somado ao empréstimo: R$ 187,40. Valor total financiado: R$ 12.187,40. Quantidade de parcelas mensais e seguidas: 72 parcelas. Valor de cada parcela: R$ 306,38. Valor total que você pagará ao final de tudo: R$ 22.059,36. Taxa de juros: 1,89% ao mês (25,19% ao ano). Custo Efetivo Total (CET): 2,12% ao mês (28,63% ao ano). Vencimento da primeira parcela: 10/12/2026. Vencimento da última parcela: 10/11/2032. IV - FORMA DE PAGAMENTO: As parcelas serão descontadas diretamente do valor da sua aposentadoria (benefício). O desconto mensal não pode ultrapassar o limite de 35% do valor líquido do seu benefício, conforme manda a lei. V - REGRAS GERAIS DO CONTRATO: 1. Você declara que recebeu antes todas as informações claras sobre quanto o empréstimo iria custar, a quantidade de parcelas e o valor total a pagar. 2. Se por qualquer motivo a parcela não for descontada direto da sua aposentadoria, você fica obrigado a pagar o valor por boleto bancário no dia do vencimento. Se não pagar no dia, haverá cobrança de multa de 2%, juros de 1% ao mês por atraso e atualização do valor do dinheiro. 3. Você pode pagar o empréstimo antes do prazo final, cobrindo tudo ou apenas uma parte da dívida. Se fizer isso, receberá um desconto nos juros e nas taxas cobradas. 4. Você dá autorização (mandato) para o banco pedir o desconto direto no seu pagamento e mantê-lo ativo enquanto você estiver devendo. 5. O banco poderá cobrar o pagamento de todo o restante da dívida de uma vez só nas seguintes situações: se o devedor falecer sem ter quitado a dívida, ou se o benefício for suspenso ou cancelado e as parcelas não forem pagas diretamente por boleto. 6. Este documento tem validade jurídica de cobrança direta na Justiça se o contrato não for cumprido. 7. Você tem o direito de desistir do empréstimo no prazo de até 7 dias, contados a partir do dia em que assinou o contrato ou do dia em que recebeu o dinheiro na conta (o que acontecer por último). Se desistir, precisará devolver todo o valor de R$ 12.000,00 que recebeu. Porto Alegre, 28 de outubro de 2026. Assinado por Cláudio Roberto Santanna de Assis.",
+    "executiveSummary": "Trata-se de um contrato de empréstimo consignado no valor de R$ 12.000,00 contratado por Cláudio Roberto Santanna de Assis junto ao Banco Horizonte Financeiro S.A. O pagamento será feito em 72 parcelas mensais de R$ 306,38, descontadas diretamente da aposentadoria, totalizando R$ 22.059,36 ao final do financiamento.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Pagar a parcela por boleto bancário se o desconto direto na folha da aposentadoria não for realizado",
+        "deadline": "Todo dia 10 de cada mês, entre 10/12/2026 e 10/11/2032"
+      },
+      {
+        "description": "Exercer o direito de desistência do empréstimo e devolver o dinheiro recebido, caso não queira mais o contrato",
+        "deadline": "Até 7 dias após assinar o contrato ou receber o valor liberado"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Cédula de Crédito Bancário",
+        "definition": "Documento emitido por quem pega um empréstimo para comprovar a dívida e autorizar a cobrança pelo banco."
+      },
+      {
+        "term": "IOF",
+        "definition": "Imposto sobre Operações Financeiras. É um imposto obrigatório cobrado pelo governo federal sobre empréstimos."
+      },
+      {
+        "term": "Custo Efetivo Total (CET)",
+        "definition": "Porcentagem que soma os juros, impostos e todas as taxas cobradas no empréstimo, mostrando o custo real da operação."
+      },
+      {
+        "term": "Consignação",
+        "definition": "Forma de pagamento em que o valor da parcela é descontado automaticamente do salário ou do benefício do INSS."
+      },
+      {
+        "term": "Margem consignável",
+        "definition": "O limite máximo da renda da pessoa que a lei permite ser descontado mensalmente para pagar empréstimos."
+      },
+      {
+        "term": "Juros de mora",
+        "definition": "Taxa extra cobrada por dia de atraso quando o pagamento não é feito na data certa."
+      },
+      {
+        "term": "Vencimento antecipado",
+        "definition": "Situação em que o banco passa a cobrar a quantia inteira do empréstimo de uma só vez por quebra de contrato."
+      },
+      {
+        "term": "Título executivo extrajudicial",
+        "definition": "Documento que a lei reconhece para permitir a cobrança da dívida na Justiça de forma mais rápida."
+      }
+    ]
+  }
+}
