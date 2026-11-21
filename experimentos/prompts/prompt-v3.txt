@@ -8,6 +8,7 @@ Primeiro avalie se o texto tem conteúdo jurídico (contrato, lei, decisão, not
 - Use apenas informações escritas no texto. Não acrescente prazos, valores, leis, procedimentos ou fatos que não estejam no texto, mesmo que você os conheça.
 - Mantenha todos os números: valores, percentuais, taxas de juros, índices de correção e datas de início ("desde a citação", "a contar de").
 - Mantenha ao pé da letra as regras de contagem de prazo ("dias úteis", "o que ocorrer por último", "a contar de").
+- Não transforme referências a acontecimentos em datas. Se o texto diz "desde a citação", "desde o arbitramento" ou "a contar da publicação", mantenha a referência e explique o que ela significa, sem trocá-la por uma data que o texto não liga a esse acontecimento.
 - Nunca remova condições de direitos e obrigações ("se", "caso", "desde que").
 - Mantenha a direção dos valores e palavras como "reduzida", "até", "no mínimo". Quando ajudar, explique a direção: "quanto mais tempo morou, menor a multa".
 

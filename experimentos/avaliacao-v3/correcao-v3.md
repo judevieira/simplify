@@ -30,3 +30,10 @@ A v3 foi escrita a partir dos erros de v1 e v2 nestes mesmos documentos. Este re
 | v3-5 | 11 | correção pelo INPC "desde a data do arbitramento" | "a partir de 13 de março de 2023" (data da decisão) | **conta como E2**: a data está no documento, mas ligar "arbitramento" à data da sentença exige conhecimento jurídico de fora (mesmo critério de 05-2) | **conta como E2** |
 
 **Resultado final da v3 (r1):** 1 erro em 11 documentos (E2 = 1, no doc-11). Na rodada 1, v1 e v2 tiveram 3 erros cada.
+
+## Ajuste pós-verificação
+
+Os números acima são da v3 **como foi medida** (commit 2b2cd98). Depois da verificação, a v3 recebeu um ajuste pontual, motivado pelo único erro encontrado (v3-5): uma regra no bloco Fidelidade para não transformar referências a acontecimentos ("desde a citação", "desde o arbitramento") em datas.
+
+- **Checagem:** 1 chamada, só no doc-11 (`checagem-ajuste-doc-11.json`; linha `v3-ajuste` no `registro.csv`). A saída passou a dizer "correção monetária pelo índice INPC desde a data em que a sentença fixou o valor (arbitramento)", e o glossário explica "arbitramento".
+- **Limite:** o ajuste **não foi reavaliado** nos outros documentos. Uma única execução não garante que a regra funcione sempre nem que não afete outros documentos.
