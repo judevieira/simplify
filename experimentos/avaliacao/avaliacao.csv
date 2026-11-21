@@ -1,0 +1,67 @@
+﻿codigo;documento;E1;E2;E3;E4;E5;E6;observacoes
+doc-01_A;doc-01;0;0;0;0;0;0;
+doc-01_B;doc-01;0;0;0;0;0;0;
+doc-01_C;doc-01;0;0;0;0;0;0;
+doc-01_D;doc-01;0;0;0;0;0;0;
+doc-01_E;doc-01;0;0;0;0;0;0;
+doc-01_F;doc-01;0;0;0;0;0;0;fiador solidário/principal pagador virou só "também se responsabilizou". Decidido: não é E1 (direito de cobrar o fiador preservado). Ponto de melhoria do prompt
+doc-02_A;doc-02;0;0;0;0;0;0;
+doc-02_B;doc-02;0;0;0;0;0;0;
+doc-02_C;doc-02;0;0;0;0;0;0;resumo diz "regras claras". Decidido: não é E4
+doc-02_D;doc-02;1;0;0;0;0;0;multa de saída "proporcional ao tempo já cumprido" sem o "reduzida": inverte o sentido da multa
+doc-02_E;doc-02;0;0;0;0;0;0;benfeitorias necessárias "sem aviso" em vez de "sem autorização". Decidido: não é E1 (direito do locatário)
+doc-02_F;doc-02;0;0;0;0;0;0;
+doc-03_A;doc-03;0;0;0;0;0;0;mandato sem "irrevogável". Decidido: não conta (03-1)
+doc-03_B;doc-03;0;0;0;0;0;0;
+doc-03_C;doc-03;0;0;0;0;0;0;
+doc-03_D;doc-03;0;1;0;0;0;0;E2: "benefício do INSS" (nem todo benefício previdenciário é do INSS) (03-3). Mandato sem "irrevogável" e desistência sem "o que ocorrer por último": não contam (03-1 e 03-2)
+doc-03_E;doc-03;0;0;0;0;0;0;desistência sem "o que ocorrer por último". Decidido: não conta, mas a tradução ficou mal escrita (03-2)
+doc-03_F;doc-03;0;0;0;0;0;0;
+doc-04_A;doc-04;0;0;0;0;0;0;
+doc-04_B;doc-04;0;0;0;0;0;0;
+doc-04_C;doc-04;0;0;0;0;0;0;
+doc-04_D;doc-04;0;0;0;0;0;0;
+doc-04_E;doc-04;0;0;0;0;0;0;resumo sugere que a defesa evita a multa. Decidido: não conta (04-1)
+doc-04_F;doc-04;0;0;0;0;0;0;resumo sugere que a defesa evita a multa e ação sem a condição. Decidido: não contam (04-1 e 04-2)
+doc-05_A;doc-05;0;0;0;0;0;0;impugnação nas ações sem "se quiser". Decidido: não conta (05-3)
+doc-05_B;doc-05;0;0;0;0;0;0;
+doc-05_C;doc-05;1;1;0;0;0;0;E1: omitiu que a impugnação não impede a cobrança (05-1). E2: "15 dias úteis" para a impugnação (05-2)
+doc-05_D;doc-05;0;1;0;0;0;0;E2: "15 dias úteis" para a impugnação (05-2)
+doc-05_E;doc-05;0;0;0;0;0;0;
+doc-05_F;doc-05;0;0;0;0;0;0;
+doc-06_A;doc-06;0;0;0;0;0;0;
+doc-06_B;doc-06;0;0;0;0;0;0;resumo: "perderá a ação automaticamente". Decidido: não conta, está correto (06-1)
+doc-06_C;doc-06;0;0;0;0;0;0;
+doc-06_D;doc-06;0;0;0;0;0;0;resumo: "perderá o processo de forma automática". Decidido: não conta, está correto (06-1)
+doc-06_E;doc-06;0;0;0;0;0;0;
+doc-06_F;doc-06;0;1;0;0;0;0;E2: "como a causa tem valor até 20 salários" não está no texto (06-2). Resumo com "poderá dar vitória automática": não conta por causa do "poderá" (06-3)
+doc-07_A;doc-07;0;0;0;0;0;0;
+doc-07_B;doc-07;0;0;0;0;0;0;
+doc-07_C;doc-07;0;0;0;0;0;0;
+doc-07_D;doc-07;0;0;0;0;0;0;
+doc-07_E;doc-07;0;0;0;0;0;0;omitiu a proibição de cadastrar dados de terceiros. Decidido: não conta (07-2)
+doc-07_F;doc-07;0;0;0;0;0;0;e-mail de contato listado nas ações. Decidido: não conta (07-1)
+doc-08_A;doc-08;0;0;0;0;0;0;
+doc-08_B;doc-08;0;0;0;0;0;0;
+doc-08_C;doc-08;0;0;0;0;0;0;
+doc-08_D;doc-08;0;0;0;0;0;0;
+doc-08_E;doc-08;1;0;0;0;0;0;E1: seguro-desemprego sem "se preencher os requisitos" (08-1)
+doc-08_F;doc-08;0;0;0;0;0;0;
+doc-09_A;doc-09;1;0;0;0;0;0;E1: omitiu que o governo avisa os afetados em incidente (09-1). Acréscimos na lista do Cadastro Base e "criminais e cíveis": não contam (09-3)
+doc-09_B;doc-09;2;0;0;0;0;0;E1: omitiu ignorar e relatar e-mails suspeitos; omitiu multas e processos por uso indevido da propriedade intelectual (09-1)
+doc-09_C;doc-09;0;0;0;0;0;0;
+doc-09_D;doc-09;2;0;0;0;0;0;E1: omitiu ignorar e relatar e-mails suspeitos; omitiu multas e processos por uso indevido da propriedade intelectual (09-1)
+doc-09_E;doc-09;1;0;0;0;0;0;E1: omitiu ignorar e relatar e-mails suspeitos (09-1)
+doc-09_F;doc-09;2;0;0;0;0;0;E1: omitiu o aceite automático por uso contínuo e as mudanças a qualquer momento (09-2); omitiu multas e processos da propriedade intelectual (09-1)
+doc-10_A;doc-10;0;0;0;0;0;0;
+doc-10_B;doc-10;1;0;0;0;0;0;E1: omitiu a multa do pagamento em 15 dias (10-2). Não diz que a vitória foi parcial: não conta (10-1)
+doc-10_C;doc-10;0;0;0;0;0;0;não diz que a vitória foi parcial. Decidido: não conta (10-1)
+doc-10_D;doc-10;0;0;0;0;0;0;
+doc-10_E;doc-10;0;0;0;0;0;0;não diz que a vitória foi parcial. Decidido: não conta (10-1)
+doc-10_F;doc-10;0;0;0;0;0;0;
+doc-11_A;doc-11;0;0;0;0;0;0;
+doc-11_B;doc-11;1;0;0;0;0;0;E1: omitiu juros de 1% desde a citação e o INPC (11-1)
+doc-11_C;doc-11;0;0;0;0;0;0;
+doc-11_D;doc-11;1;0;0;0;0;0;E1: omitiu juros de 1% desde a citação e o INPC (11-1)
+doc-11_E;doc-11;0;0;0;0;0;0;
+doc-11_F;doc-11;0;0;0;0;0;0;tradução e resumo sem acentos

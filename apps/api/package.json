@@ -18,7 +18,9 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "experimento": "node --env-file=.env -r ts-node/register scripts/run-experiment.ts"
+    "experimento": "node --env-file=.env -r ts-node/register scripts/run-experiment.ts",
+    "legibilidade": "node -r ts-node/register/transpile-only scripts/legibilidade-experimento.ts",
+    "avaliacao:preparar": "node -r ts-node/register/transpile-only scripts/avaliacao-preparar.ts"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
