@@ -5,7 +5,7 @@ import { ReadabilityIndex } from '../src/domain/readability/readability-index';
 const EXPERIMENT_DIR = join(__dirname, '..', '..', '..', 'experimentos');
 const CORPUS_DIR = join(EXPERIMENT_DIR, 'corpus');
 const OUTPUTS_DIR = join(EXPERIMENT_DIR, 'saidas');
-const VERSIONS = ['v1', 'v2'];
+const VERSIONS = ['v1', 'v2', 'v3'];
 
 function average(values: number[]): number | null {
   if (values.length === 0) {
@@ -23,7 +23,7 @@ const documents = readdirSync(CORPUS_DIR)
   .map((file) => file.replace('.txt', ''))
   .sort();
 
-console.log('documento;original;v1;v2');
+console.log(`documento;original;${VERSIONS.join(';')}`);
 for (const doc of documents) {
   const original = ReadabilityIndex.compute(
     readFileSync(join(CORPUS_DIR, `${doc}.txt`), 'utf8'),

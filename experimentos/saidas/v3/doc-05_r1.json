@@ -1,0 +1,87 @@
+{
+  "documento": "doc-05",
+  "versao": "v3",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-21T01:40:03.789Z",
+  "tempo_ms": 22395,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "PODER JUDICIÁRIO DO ESTADO DO RIO GRANDE DO SUL\nCOMARCA DE CANOAS – 3ª VARA CÍVEL\n\nPROCESSO Nº 5012844-37.2026.8.21.0008\nCLASSE: CUMPRIMENTO DE SENTENÇA\nEXEQUENTE: MARISTELA GODOY ALBUQUERQUE – CPF [DADO_PESSOAL_2]\nEXECUTADO: TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA – CNPJ [DADO_PESSOAL_1]\n\nATO ORDINATÓRIO / INTIMAÇÃO\n\nFica o EXECUTADO, por seu procurador, INTIMADO para, no prazo de 15 (quinze) dias úteis, contados da publicação desta intimação, efetuar o pagamento voluntário do débito apontado na memória de cálculo apresentada pela EXEQUENTE, no valor de R$ 7.352,18 (sete mil, trezentos e cinquenta e dois reais e dezoito centavos), atualizado até 30/09/2026, nos termos do art. 523 do Código de Processo Civil.\n\nFica advertido o EXECUTADO de que, não ocorrendo o pagamento voluntário no prazo acima assinalado, incidirá sobre o débito multa de 10% (dez por cento) e honorários advocatícios, também de 10% (dez por cento), sobre o valor da condenação, e terá início a fase de expropriação, com a expedição de mandado de penhora e avaliação de bens, inclusive por meio de bloqueio eletrônico de ativos financeiros.\n\nTranscorrido o prazo de pagamento sem que o valor seja satisfeito, inicia-se, independentemente de nova intimação ou de penhora, o prazo de 15 (quinze) dias para que o EXECUTADO, querendo, apresente IMPUGNAÇÃO ao cumprimento de sentença, nos termos do art. 525 do CPC, nos próprios autos. A impugnação, em regra, não impede a prática dos atos executivos.\n\nO débito decorre da sentença transitada em julgado em 12/08/2026, que condenou o EXECUTADO ao pagamento de indenização por danos materiais em razão de acidente de trânsito ocorrido em 03/03/2024, com juros de mora e correção monetária desde o evento danoso.\n\nCumpra-se. Intimem-se.\n\nCanoas, 07 de outubro de 2026.\n\nFulana de Tal Exemplo\nServidora de Secretaria\nDocumento assinado eletronicamente.\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma intimação judicial para a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA.\\n\\nA empresa foi cobrada para fazer o pagamento de R$ 7.352,18 para MARISTELA GODOY ALBUQUERQUE. Esse valor é a indenização por danos materiais por causa de um acidente de trânsito ocorrido em 03/03/2024. A decisão final da Justiça que definiu essa cobrança aconteceu em 12/08/2026, com juros de mora e correção monetária desde a data do acidente, e o valor total foi atualizado até 30/09/2026.\\n\\nO prazo para pagar esse valor por vontade própria é de 15 dias úteis, contados a partir da publicação desta intimação.\\n\\nCaso o pagamento não seja feito nesse prazo de 15 dias úteis, o valor cobrado vai aumentar: será aplicada uma multa de 10% e também cobrados 10% de honorários dos advogados sobre o valor da condenação. Além disso, a Justiça começará a tomar bens para pagamento, incluindo o bloqueio de dinheiro da conta bancária da empresa.\\n\\nSe o prazo de 15 dias úteis para pagamento passar sem o depósito do valor, começará automaticamente outro prazo de 15 dias, sem necessidade de nova mensagem ou de penhora de bens. Nesse segundo prazo de 15 dias, a empresa poderá apresentar uma defesa no processo, chamada impugnação. Apresentar essa defesa, em regra, não impede que a Justiça continue buscando bens e bloqueando valores para pagar o débito.",
+    "executiveSummary": "A empresa Transportes Rodoviários Pampeiro Ltda foi intimada a pagar voluntariamente o valor de R$ 7.352,18 a Maristela Godoy Albuquerque em até 15 dias úteis por conta de danos materiais de um acidente de trânsito. Se não pagar no prazo, haverá acréscimo de 10% de multa, 10% de honorários e a Justiça poderá bloquear dinheiro da conta bancária.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento voluntário da quantia de R$ 7.352,18.",
+        "deadline": "15 dias úteis, contados a partir da publicação da intimação"
+      },
+      {
+        "description": "Apresentar impugnação (defesa contra a cobrança) nos próprios autos do processo.",
+        "deadline": "15 dias, contados a partir do término do prazo para pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que tem o dever de pagar uma dívida reconhecida pela Justiça."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o valor cobrado na Justiça."
+      },
+      {
+        "term": "Cumprimento de Sentença",
+        "definition": "Etapa final do processo em que a Justiça cobra e faz cumprir o que determinou na decisão anterior."
+      },
+      {
+        "term": "Impugnação",
+        "definition": "É a defesa que quem está sendo cobrado pode apresentar para questionar o valor ou eventuais erros da cobrança."
+      },
+      {
+        "term": "Expropriação / Penhora",
+        "definition": "Retirada de bens ou bloqueio de valores da conta bancária do devedor para garantir o pagamento da dívida."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma intimação judicial para a empresa TRANSPORTES RODOVIÁRIOS PAMPEIRO LTDA.\\n\\nA empresa foi cobrada para fazer o pagamento de R$ 7.352,18 para MARISTELA GODOY ALBUQUERQUE. Esse valor é a indenização por danos materiais por causa de um acidente de trânsito ocorrido em 03/03/2024. A decisão final da Justiça que definiu essa cobrança aconteceu em 12/08/2026, com juros de mora e correção monetária desde a data do acidente, e o valor total foi atualizado até 30/09/2026.\\n\\nO prazo para pagar esse valor por vontade própria é de 15 dias úteis, contados a partir da publicação desta intimação.\\n\\nCaso o pagamento não seja feito nesse prazo de 15 dias úteis, o valor cobrado vai aumentar: será aplicada uma multa de 10% e também cobrados 10% de honorários dos advogados sobre o valor da condenação. Além disso, a Justiça começará a tomar bens para pagamento, incluindo o bloqueio de dinheiro da conta bancária da empresa.\\n\\nSe o prazo de 15 dias úteis para pagamento passar sem o depósito do valor, começará automaticamente outro prazo de 15 dias, sem necessidade de nova mensagem ou de penhora de bens. Nesse segundo prazo de 15 dias, a empresa poderá apresentar uma defesa no processo, chamada impugnação. Apresentar essa defesa, em regra, não impede que a Justiça continue buscando bens e bloqueando valores para pagar o débito.",
+    "executiveSummary": "A empresa Transportes Rodoviários Pampeiro Ltda foi intimada a pagar voluntariamente o valor de R$ 7.352,18 a Maristela Godoy Albuquerque em até 15 dias úteis por conta de danos materiais de um acidente de trânsito. Se não pagar no prazo, haverá acréscimo de 10% de multa, 10% de honorários e a Justiça poderá bloquear dinheiro da conta bancária.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Fazer o pagamento voluntário da quantia de R$ 7.352,18.",
+        "deadline": "15 dias úteis, contados a partir da publicação da intimação"
+      },
+      {
+        "description": "Apresentar impugnação (defesa contra a cobrança) nos próprios autos do processo.",
+        "deadline": "15 dias, contados a partir do término do prazo para pagamento voluntário"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Executado",
+        "definition": "A pessoa ou empresa que tem o dever de pagar uma dívida reconhecida pela Justiça."
+      },
+      {
+        "term": "Exequente",
+        "definition": "A pessoa que tem o direito de receber o valor cobrado na Justiça."
+      },
+      {
+        "term": "Cumprimento de Sentença",
+        "definition": "Etapa final do processo em que a Justiça cobra e faz cumprir o que determinou na decisão anterior."
+      },
+      {
+        "term": "Impugnação",
+        "definition": "É a defesa que quem está sendo cobrado pode apresentar para questionar o valor ou eventuais erros da cobrança."
+      },
+      {
+        "term": "Expropriação / Penhora",
+        "definition": "Retirada de bens ou bloqueio de valores da conta bancária do devedor para garantir o pagamento da dívida."
+      }
+    ]
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "documento": "doc-04",
+  "versao": "v3",
+  "repeticao": 1,
+  "modelo": "gemini-3.5-flash",
+  "modelVersion": "gemini-3.6-flash",
+  "temperatura": "padrão do modelo",
+  "data": "2026-11-21T01:39:37.356Z",
+  "tempo_ms": 59410,
+  "tentativas": 1,
+  "pii_vazou": [],
+  "texto_enviado": "DEPARTAMENTO ESTADUAL DE TRÂNSITO – ÓRGÃO AUTUADOR\nNOTIFICAÇÃO DE AUTUAÇÃO POR INFRAÇÃO DE TRÂNSITO\n\nNº do Auto de Infração: Z000451298\nData da expedição: 29/09/2026\n\nPROPRIETÁRIO DO VEÍCULO: DANIELA CRISTINA VASCONCELLOS PORTO\nCPF: [DADO_PESSOAL_2]\nEndereço: Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5]\n\nVEÍCULO: Placa IRX-4B71 | RENAVAM [DADO_PESSOAL_3] | Marca/Modelo: Fiat/Argo Drive 1.0 | Cor: Prata\n\nDADOS DA INFRAÇÃO\nData e hora: 12/09/2026, às 15h42\nLocal: BR-287, km 172, sentido Santa Maria – Porto Alegre\nDescrição: Transitar em velocidade superior à máxima permitida em até 20%\nEnquadramento: art. 218, inciso I, do Código de Trânsito Brasileiro (CTB)\nMedição realizada: 74 km/h | Velocidade considerada: 67 km/h | Velocidade regulamentada: 60 km/h\nGravidade: Média | Pontuação: 4 (quatro) pontos na CNH do condutor infrator\nValor da multa: R$ 130,16\n\nATENÇÃO – PRAZOS\n1. Esta notificação dá início ao processo administrativo. O proprietário poderá apresentar DEFESA DA AUTUAÇÃO, por escrito, no órgão autuador ou pelo aplicativo oficial, até 20/11/2026.\n2. Caso o proprietário não seja o condutor no momento da infração, deverá INDICAR O CONDUTOR INFRATOR, preenchendo o formulário próprio, anexando cópia da CNH do condutor e assinando em conjunto com ele, também até 20/11/2026. A não indicação sujeitará o proprietário, quando houver pontuação, à penalidade de multa e à pontuação na sua própria habilitação, conforme a norma.\n3. Não havendo apresentação de defesa nem indicação do condutor no prazo, a autuação seguirá para a fase de imposição da penalidade, e o proprietário receberá nova notificação, com abertura de prazo para pagamento ou para recurso à Junta Administrativa de Recursos de Infrações (JARI).\n4. A defesa da autuação não suspende a obrigação de licenciamento do veículo, e a existência de multa em aberto poderá impedir o licenciamento anual enquanto não houver decisão ou pagamento, nos termos da legislação.\n\nEsta notificação foi expedida por via postal e disponibilizada em meio eletrônico, com aviso de recebimento nº AR 774 120 991 BR.\n\nEm caso de dúvidas, atendimento pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1]\n",
+  "resposta": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma Notificação de Autuação por Infração de Trânsito enviada pelo Departamento Estadual de Trânsito em 29/09/2026, com o número de auto de infração Z000451298. O documento é direcionado a DANIELA CRISTINA VASCONCELLOS PORTO (CPF [DADO_PESSOAL_2]), moradora da Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP [DADO_PESSOAL_5], proprietária do veículo Fiat/Argo Drive 1.0, cor prata, de placa IRX-4B71 e RENAVAM [DADO_PESSOAL_3].\n\nA infração ocorreu no dia 12/09/2026, às 15h42, na rodovia BR-287, km 172, no sentido Santa Maria para Porto Alegre. O motivo foi andar em velocidade até 20% acima do limite permitido, com base no artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A medição realizada pelo radar foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade máxima permitida no local era de 60 km/h. Trata-se de uma infração de gravidade média, com multa no valor de R$ 130,16 e punição de 4 pontos na CNH do motorista.\n\nEsta notificação dá início ao processo na administração pública. O proprietário do veículo tem até o dia 20/11/2026 para apresentar uma Defesa da Autuação por escrito no próprio órgão de trânsito ou pelo aplicativo oficial. Se o proprietário não era a pessoa que estava dirigindo no momento da multa, ele deve indicar quem era o motorista infrator até essa mesma data de 20/11/2026. Para fazer a indicação, é preciso preencher o formulário próprio, anexar a cópia da CNH do motorista e recolher a assinatura do proprietário e do motorista juntos. Se essa indicação não for feita, os 4 pontos e a responsabilidade da multa ficarão na carteira do próprio proprietário.\n\nSe nenhuma defesa for enviada e nenhum motorista for indicado até o prazo de 20/11/2026, a infração avançará para a etapa de aplicação da pena. O proprietário receberá uma nova notificação com prazo para fazer o pagamento ou para entrar com recurso na JARI. Entrar com a defesa não cancela nem adia a obrigação de fazer o licenciamento anual do carro. Caso a multa permaneça em aberto, ela poderá impedir o licenciamento do veículo até que haja pagamento ou julgamento do caso.\n\nA notificação foi enviada por correio (código de rastreio AR 774 120 991 BR) e também ficou disponível em meio eletrônico. Para esclarecer dúvidas, o atendimento está disponível pelo telefone [DADO_PESSOAL_4] ou pelo e-mail [DADO_PESSOAL_1].",
+    "executiveSummary": "Notificação de autuação do veículo placa IRX-4B71 por trafegar a 67 km/h em via cujo limite era de 60 km/h (infração média, com multa de R$ 130,16 e 4 pontos na CNH). O proprietário tem até 20/11/2026 para apresentar defesa ou indicar o condutor que estava dirigindo no momento.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Apresentar Defesa da Autuação por escrito no órgão autuador ou pelo aplicativo oficial",
+        "deadline": "20/11/2026"
+      },
+      {
+        "description": "Indicar o condutor infrator preenchendo o formulário próprio, anexando cópia da CNH do motorista e colhendo as assinaturas de ambos",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Órgão Autuador",
+        "definition": "O departamento ou entidade de trânsito responsável por registrar a infração e aplicar o aviso ao proprietário."
+      },
+      {
+        "term": "CTB (Código de Trânsito Brasileiro)",
+        "definition": "Conjunto de leis que determina as regras, direitos e deveres do trânsito em todo o país."
+      },
+      {
+        "term": "JARI (Junta Administrativa de Recursos de Infrações)",
+        "definition": "Grupo responsável por julgar os recursos apresentados contra as multas de trânsito."
+      },
+      {
+        "term": "Licenciamento",
+        "definition": "Procedimento e documento anual obrigatório que autoriza o veículo a circular legalmente."
+      },
+      {
+        "term": "Defesa da Autuação",
+        "definition": "Primeiro contestamento formal feito pelo proprietário ou condutor antes que a multa seja definitivamente cobrada."
+      }
+    ]
+  },
+  "resposta_final": {
+    "isJuridico": true,
+    "citizenTranslation": "Esta é uma Notificação de Autuação por Infração de Trânsito enviada pelo Departamento Estadual de Trânsito em 29/09/2026, com o número de auto de infração Z000451298. O documento é direcionado a DANIELA CRISTINA VASCONCELLOS PORTO (CPF 349.027.681-12), moradora da Rua Duque de Caxias, nº 233, Centro, Santa Maria/RS, CEP 97.010-001, proprietária do veículo Fiat/Argo Drive 1.0, cor prata, de placa IRX-4B71 e RENAVAM 01234567890.\n\nA infração ocorreu no dia 12/09/2026, às 15h42, na rodovia BR-287, km 172, no sentido Santa Maria para Porto Alegre. O motivo foi andar em velocidade até 20% acima do limite permitido, com base no artigo 218, inciso I, do Código de Trânsito Brasileiro (CTB). A medição realizada pelo radar foi de 74 km/h, a velocidade considerada foi de 67 km/h e a velocidade máxima permitida no local era de 60 km/h. Trata-se de uma infração de gravidade média, com multa no valor de R$ 130,16 e punição de 4 pontos na CNH do motorista.\n\nEsta notificação dá início ao processo na administração pública. O proprietário do veículo tem até o dia 20/11/2026 para apresentar uma Defesa da Autuação por escrito no próprio órgão de trânsito ou pelo aplicativo oficial. Se o proprietário não era a pessoa que estava dirigindo no momento da multa, ele deve indicar quem era o motorista infrator até essa mesma data de 20/11/2026. Para fazer a indicação, é preciso preencher o formulário próprio, anexar a cópia da CNH do motorista e recolher a assinatura do proprietário e do motorista juntos. Se essa indicação não for feita, os 4 pontos e a responsabilidade da multa ficarão na carteira do próprio proprietário.\n\nSe nenhuma defesa for enviada e nenhum motorista for indicado até o prazo de 20/11/2026, a infração avançará para a etapa de aplicação da pena. O proprietário receberá uma nova notificação com prazo para fazer o pagamento ou para entrar com recurso na JARI. Entrar com a defesa não cancela nem adia a obrigação de fazer o licenciamento anual do carro. Caso a multa permaneça em aberto, ela poderá impedir o licenciamento do veículo até que haja pagamento ou julgamento do caso.\n\nA notificação foi enviada por correio (código de rastreio AR 774 120 991 BR) e também ficou disponível em meio eletrônico. Para esclarecer dúvidas, o atendimento está disponível pelo telefone (55) 3220-1500 ou pelo e-mail atendimento.multas@exemplo.gov.br..",
+    "executiveSummary": "Notificação de autuação do veículo placa IRX-4B71 por trafegar a 67 km/h em via cujo limite era de 60 km/h (infração média, com multa de R$ 130,16 e 4 pontos na CNH). O proprietário tem até 20/11/2026 para apresentar defesa ou indicar o condutor que estava dirigindo no momento.",
+    "actionsAndDeadlines": [
+      {
+        "description": "Apresentar Defesa da Autuação por escrito no órgão autuador ou pelo aplicativo oficial",
+        "deadline": "20/11/2026"
+      },
+      {
+        "description": "Indicar o condutor infrator preenchendo o formulário próprio, anexando cópia da CNH do motorista e colhendo as assinaturas de ambos",
+        "deadline": "20/11/2026"
+      }
+    ],
+    "glossary": [
+      {
+        "term": "Órgão Autuador",
+        "definition": "O departamento ou entidade de trânsito responsável por registrar a infração e aplicar o aviso ao proprietário."
+      },
+      {
+        "term": "CTB (Código de Trânsito Brasileiro)",
+        "definition": "Conjunto de leis que determina as regras, direitos e deveres do trânsito em todo o país."
+      },
+      {
+        "term": "JARI (Junta Administrativa de Recursos de Infrações)",
+        "definition": "Grupo responsável por julgar os recursos apresentados contra as multas de trânsito."
+      },
+      {
+        "term": "Licenciamento",
+        "definition": "Procedimento e documento anual obrigatório que autoriza o veículo a circular legalmente."
+      },
+      {
+        "term": "Defesa da Autuação",
+        "definition": "Primeiro contestamento formal feito pelo proprietário ou condutor antes que a multa seja definitivamente cobrada."
+      }
+    ]
+  }
+}
