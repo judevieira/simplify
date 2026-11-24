@@ -85,6 +85,32 @@ describe('GeminiEngine', () => {
     );
   });
 
+  it('converte "\\n" escrito como texto em quebra de linha na tradução', async () => {
+    fetchMock.mockResolvedValueOnce(
+      geminiAnswer({
+        ...RESULT,
+        citizenTranslation: 'Primeiro parágrafo.\\n\\nSegundo parágrafo.',
+      }),
+    );
+
+    const result = await engine.simplify('texto');
+
+    expect(result.citizenTranslation).toBe(
+      'Primeiro parágrafo.\n\nSegundo parágrafo.',
+    );
+  });
+
+  it('mantém as quebras de linha que já vieram corretas', async () => {
+    const translation = 'Primeiro parágrafo.\n\nSegundo parágrafo.';
+    fetchMock.mockResolvedValueOnce(
+      geminiAnswer({ ...RESULT, citizenTranslation: translation }),
+    );
+
+    const result = await engine.simplify('texto');
+
+    expect(result.citizenTranslation).toBe(translation);
+  });
+
   it('lança AIEngineUnavailableError quando a conexão falha', async () => {
     fetchMock.mockRejectedValue(new Error('timeout'));
 

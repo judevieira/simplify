@@ -88,6 +88,9 @@ export class GeminiEngine extends AIEngineStrategy {
     if (!this.isSimplificationResult(result)) {
       throw new Error(`${model} devolveu um JSON fora do formato esperado`);
     }
+    result.citizenTranslation = this.normalizeLineBreaks(
+      result.citizenTranslation,
+    );
     return result;
   }
 
@@ -105,6 +108,10 @@ export class GeminiEngine extends AIEngineStrategy {
       Array.isArray(candidate.actionsAndDeadlines) &&
       Array.isArray(candidate.glossary)
     );
+  }
+
+  private normalizeLineBreaks(text: string): string {
+    return text.replaceAll('\\n', '\n');
   }
 
   private errorMessage(error: unknown): string {
