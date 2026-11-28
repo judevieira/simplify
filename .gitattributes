@@ -1,0 +1,6 @@
+# Arquivos binários: o git não deve converter quebras de linha (corromperia PDFs e imagens)
+*.pdf binary
+*.docx binary
+*.png binary
+*.jpg binary
+*.jpeg binary
