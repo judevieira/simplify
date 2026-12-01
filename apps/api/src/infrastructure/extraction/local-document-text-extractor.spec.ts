@@ -1,6 +1,4 @@
 import { DocumentFormat } from '../../domain/document/document-format';
-import { OcrService } from '../../domain/document/ocr.service';
-import { DocxTextExtractor } from './docx-text-extractor';
 import { LocalDocumentTextExtractor } from './local-document-text-extractor';
 import { PdfTextExtractor } from './pdf-text-extractor';
 
@@ -18,8 +16,8 @@ describe('LocalDocumentTextExtractor', () => {
     ocr = { recognize: jest.fn().mockResolvedValue('texto da imagem') };
     extractor = new LocalDocumentTextExtractor(
       pdf as unknown as PdfTextExtractor,
-      docx as unknown as DocxTextExtractor,
-      ocr as OcrService,
+      docx,
+      ocr,
     );
   });
 

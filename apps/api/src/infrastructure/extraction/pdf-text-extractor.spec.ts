@@ -1,7 +1,9 @@
 import { readFileSync } from 'fs';
 import { join } from 'path';
 import { OcrService } from '../../domain/document/ocr.service';
+import { ScannedPageLimit } from '../../domain/document/scanned-page-limit';
 import { TextExtractionError } from '../../domain/document/text-extraction.error';
+import { TooManyScannedPagesError } from '../../domain/document/too-many-scanned-pages.error';
 import { TesseractOcrService } from '../ocr/tesseract-ocr.service';
 import { PdfTextExtractor } from './pdf-text-extractor';
 
@@ -92,6 +94,37 @@ describe('PdfTextExtractor', () => {
       expect(recognize).toHaveBeenCalledTimes(2);
       recognize.mockRestore();
     }, 30000);
+  });
+
+  describe('limite de páginas escaneadas', () => {
+    let fakeOcr: { recognize: jest.Mock };
+    let extractorWithFakeOcr: PdfTextExtractor;
+
+    beforeEach(() => {
+      fakeOcr = { recognize: jest.fn().mockResolvedValue('texto da página') };
+      extractorWithFakeOcr = new PdfTextExtractor(fakeOcr);
+    });
+
+    it('aceita um PDF com exatamente o limite de páginas escaneadas', async () => {
+      await extractorWithFakeOcr.extract(fixture('escaneado-20-paginas.pdf'));
+
+      expect(fakeOcr.recognize).toHaveBeenCalledTimes(
+        ScannedPageLimit.MAX_PAGES,
+      );
+    }, 30000);
+
+    it('recusa um PDF acima do limite antes de rodar o OCR', async () => {
+      await expect(
+        extractorWithFakeOcr.extract(fixture('escaneado-21-paginas.pdf')),
+      ).rejects.toBeInstanceOf(TooManyScannedPagesError);
+      expect(fakeOcr.recognize).not.toHaveBeenCalled();
+    });
+
+    it('não conta páginas digitais no limite', async () => {
+      await expect(
+        extractorWithFakeOcr.extract(fixture('contrato.pdf')),
+      ).resolves.toContain('O locatário deve pagar o aluguel até o dia 5.');
+    });
   });
 
   it('lança TextExtractionError para arquivo que não é PDF', async () => {

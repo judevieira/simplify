@@ -4,10 +4,15 @@ import {
   Controller,
   HttpCode,
   Post,
+  UploadedFile,
   UseFilters,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
 import { SimplificationResponse } from '@simplify/shared';
+import { SimplifyDocumentUseCase } from '../application/simplify-document.use-case';
 import { SimplifyTextUseCase } from '../application/simplify-text.use-case';
+import { FileSizeLimit } from '../domain/document/file-size-limit';
 import { DomainErrorFilter } from './domain-error.filter';
 
 interface SimplifyRequestBody {
@@ -17,7 +22,10 @@ interface SimplifyRequestBody {
 @Controller('simplificacoes')
 @UseFilters(DomainErrorFilter)
 export class SimplificationController {
-  constructor(private readonly simplifyText: SimplifyTextUseCase) {}
+  constructor(
+    private readonly simplifyText: SimplifyTextUseCase,
+    private readonly simplifyDocument: SimplifyDocumentUseCase,
+  ) {}
 
   @Post()
   @HttpCode(200)
@@ -28,5 +36,26 @@ export class SimplificationController {
       );
     }
     return this.simplifyText.execute(body.text);
+  }
+
+  @Post('arquivo')
+  @HttpCode(200)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      limits: { fileSize: FileSizeLimit.MAX_BYTES },
+    }),
+  )
+  simplifyFile(
+    @UploadedFile() file: Express.Multer.File | undefined,
+  ): Promise<SimplificationResponse> {
+    if (file === undefined) {
+      throw new BadRequestException(
+        'Envie o arquivo do documento no campo "file".',
+      );
+    }
+    return this.simplifyDocument.execute({
+      fileName: file.originalname,
+      content: file.buffer,
+    });
   }
 }

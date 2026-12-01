@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { PDFParse } from 'pdf-parse';
 import { OcrService } from '../../domain/document/ocr.service';
+import { ScannedPageLimit } from '../../domain/document/scanned-page-limit';
 import { TextExtractionError } from '../../domain/document/text-extraction.error';
 
 const SCREENSHOT_SCALE = 2;
@@ -22,6 +23,8 @@ export class PdfTextExtractor {
       const scannedPageNumbers = pages
         .filter((page) => this.looksScanned(page))
         .map((page) => page.num);
+      ScannedPageLimit.check(scannedPageNumbers.length);
+
       const ocrTexts = await this.readScannedPages(parser, scannedPageNumbers);
 
       const pageTexts = pages

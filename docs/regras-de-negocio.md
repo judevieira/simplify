@@ -6,6 +6,7 @@ O sistema deve aceitar a submissão de conteúdo jurídico exclusivamente por me
 
 - Os formatos de arquivos aceitos limitam-se estritamente a `.pdf` e `.docx` para documentos, e `.jpeg`, `.jpg` e `.png` para imagens.
 - O tamanho máximo permitido para qualquer arquivo individualizado submetido não deve exceder o limite de 5 megabytes (5MB).
+- Documentos PDF podem conter no máximo 20 (vinte) páginas escaneadas, isto é, páginas sem texto digital que precisam passar por reconhecimento óptico de caracteres (OCR). Páginas com texto digital não contam para esse limite. O valor foi definido a partir do tempo medido de OCR (cerca de 3,5 segundos por página) e do tempo de resposta tolerável, e pode ser ajustado conforme o uso real.
 
 ## RN-02: Garantia de Preservação do Sentido Legal (Fidelidade)
 

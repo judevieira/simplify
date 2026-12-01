@@ -1,6 +1,5 @@
 import { SimplificationResponse } from '@simplify/shared';
 import { DocumentFormat } from '../domain/document/document-format';
-import { DocumentTextExtractor } from '../domain/document/document-text-extractor';
 import { FileSizeLimit } from '../domain/document/file-size-limit';
 import { FileTooLargeError } from '../domain/document/file-too-large.error';
 import { TextExtractionError } from '../domain/document/text-extraction.error';
@@ -20,7 +19,7 @@ describe('SimplifyDocumentUseCase', () => {
     extractor = { extract: jest.fn().mockResolvedValue('texto extraído') };
     simplifyText = { execute: jest.fn().mockResolvedValue(response) };
     useCase = new SimplifyDocumentUseCase(
-      extractor as DocumentTextExtractor,
+      extractor,
       simplifyText as unknown as SimplifyTextUseCase,
     );
   });
