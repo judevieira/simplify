@@ -1,0 +1,111 @@
+import { EmailAlreadyInUseError } from '../domain/user/email-already-in-use.error';
+import { InvalidRegistrationError } from '../domain/user/invalid-registration.error';
+import { PasswordHasher } from '../domain/user/password-hasher';
+import { NewUser, User } from '../domain/user/user';
+import { UserRepository } from '../domain/user/user.repository';
+import { RegisterUserUseCase } from './register-user.use-case';
+
+class InMemoryUserRepository extends UserRepository {
+  readonly users: User[] = [];
+
+  findByEmail(email: string): Promise<User | null> {
+    return Promise.resolve(this.users.find((u) => u.email === email) ?? null);
+  }
+
+  create(user: NewUser): Promise<User> {
+    const created: User = {
+      id: `user-${this.users.length + 1}`,
+      ...user,
+      termsAcceptedAt: null,
+      createdAt: new Date('2026-12-01T12:00:00Z'),
+    };
+    this.users.push(created);
+    return Promise.resolve(created);
+  }
+}
+
+class FakePasswordHasher extends PasswordHasher {
+  hash(password: string): Promise<string> {
+    return Promise.resolve(`hash:${password}`);
+  }
+
+  verify(password: string, hash: string): Promise<boolean> {
+    return Promise.resolve(hash === `hash:${password}`);
+  }
+}
+
+describe('RegisterUserUseCase', () => {
+  let repository: InMemoryUserRepository;
+  let useCase: RegisterUserUseCase;
+
+  beforeEach(() => {
+    repository = new InMemoryUserRepository();
+    useCase = new RegisterUserUseCase(repository, new FakePasswordHasher());
+  });
+
+  it('grava a senha em hash, e não a senha original', async () => {
+    await useCase.execute({
+      name: 'Maria',
+      email: 'maria@email.com',
+      password: 'senha123',
+    });
+
+    expect(repository.users).toHaveLength(1);
+    expect(repository.users[0].passwordHash).toBe('hash:senha123');
+  });
+
+  it('grava o nome e o e-mail normalizados', async () => {
+    await useCase.execute({
+      name: '  Maria ',
+      email: ' Maria@Email.COM ',
+      password: 'senha123',
+    });
+
+    expect(repository.users[0].name).toBe('Maria');
+    expect(repository.users[0].email).toBe('maria@email.com');
+  });
+
+  it('não devolve o passwordHash na resposta', async () => {
+    const result = await useCase.execute({
+      name: 'Maria',
+      email: 'maria@email.com',
+      password: 'senha123',
+    });
+
+    expect(result).toEqual({
+      id: 'user-1',
+      name: 'Maria',
+      email: 'maria@email.com',
+      createdAt: new Date('2026-12-01T12:00:00Z'),
+    });
+    expect(result).not.toHaveProperty('passwordHash');
+  });
+
+  it('recusa e-mail já cadastrado, mesmo com maiúsculas diferentes', async () => {
+    await useCase.execute({
+      name: 'Maria',
+      email: 'maria@email.com',
+      password: 'senha123',
+    });
+
+    await expect(
+      useCase.execute({
+        name: 'Outra Maria',
+        email: 'MARIA@email.com',
+        password: 'outra123',
+      }),
+    ).rejects.toThrow(EmailAlreadyInUseError);
+    expect(repository.users).toHaveLength(1);
+  });
+
+  it('recusa senha fraca sem gravar nada', async () => {
+    await expect(
+      useCase.execute({
+        name: 'Maria',
+        email: 'maria@email.com',
+        password: 'fraca',
+      }),
+    ).rejects.toThrow(InvalidRegistrationError);
+    expect(repository.users).toHaveLength(0);
+  });
+});

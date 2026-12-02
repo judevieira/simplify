@@ -12,6 +12,9 @@ import { FileTooLargeError } from '../domain/document/file-too-large.error';
 import { TextExtractionError } from '../domain/document/text-extraction.error';
 import { TooManyScannedPagesError } from '../domain/document/too-many-scanned-pages.error';
 import { UnsupportedFormatError } from '../domain/document/unsupported-format.error';
+import { EmailAlreadyInUseError } from '../domain/user/email-already-in-use.error';
+import { InvalidCredentialsError } from '../domain/user/invalid-credentials.error';
+import { InvalidRegistrationError } from '../domain/user/invalid-registration.error';
 import { NonLegalContentError } from '../domain/validation/non-legal-content.error';
 import { UnreadableInputError } from '../domain/validation/unreadable-input.error';
 
@@ -56,6 +59,21 @@ const ERROR_RESPONSES: ErrorResponse[] = [
     errorClass: FileTooLargeError,
     status: HttpStatus.PAYLOAD_TOO_LARGE,
     code: 'FILE_TOO_LARGE',
+  },
+  {
+    errorClass: InvalidRegistrationError,
+    status: HttpStatus.BAD_REQUEST,
+    code: 'INVALID_REGISTRATION',
+  },
+  {
+    errorClass: EmailAlreadyInUseError,
+    status: HttpStatus.CONFLICT,
+    code: 'EMAIL_IN_USE',
+  },
+  {
+    errorClass: InvalidCredentialsError,
+    status: HttpStatus.UNAUTHORIZED,
+    code: 'INVALID_CREDENTIALS',
   },
 ];
 
