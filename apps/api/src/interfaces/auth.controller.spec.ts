@@ -27,7 +27,6 @@ class InMemoryUserRepository extends UserRepository {
     const created: User = {
       id: `user-${this.users.length + 1}`,
       ...user,
-      termsAcceptedAt: null,
       createdAt: new Date('2026-12-01T12:00:00Z'),
     };
     this.users.push(created);
@@ -59,6 +58,7 @@ const VALID_BODY = {
   name: 'Maria',
   email: 'maria@email.com',
   password: 'senha123',
+  acceptedTerms: true,
 };
 
 async function createApp(
@@ -118,6 +118,29 @@ describe('POST /auth/cadastro', () => {
     expect(repository.users).toHaveLength(0);
   });
 
+  it('responde 400 quando falta o acceptedTerms', async () => {
+    await request(app.getHttpServer())
+      .post('/auth/cadastro')
+      .send({ name: 'Maria', email: 'maria@email.com', password: 'senha123' })
+      .expect(400);
+
+    expect(repository.users).toHaveLength(0);
+  });
+
+  it('responde 400 INVALID_REGISTRATION quando os termos não foram aceitos', async () => {
+    const response = await request(app.getHttpServer())
+      .post('/auth/cadastro')
+      .send({ ...VALID_BODY, acceptedTerms: false })
+      .expect(400);
+
+    const body = response.body as ErrorBody;
+    expect(body.error).toBe('INVALID_REGISTRATION');
+    expect(body.message).toBe(
+      'Você precisa aceitar os Termos de Uso para criar a conta.',
+    );
+    expect(repository.users).toHaveLength(0);
+  });
+
   it('responde 400 INVALID_REGISTRATION com senha fraca', async () => {
     const response = await request(app.getHttpServer())
       .post('/auth/cadastro')
@@ -158,6 +181,7 @@ describe('POST /auth/login', () => {
       name: 'Maria',
       email: 'maria@email.com',
       passwordHash: 'hash:senha123',
+      termsAcceptedAt: new Date('2026-12-01T12:00:00Z'),
     });
     app = await createApp(repository);
   });

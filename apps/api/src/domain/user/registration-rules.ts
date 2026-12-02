@@ -33,4 +33,12 @@ export class RegistrationRules {
       );
     }
   }
+
+  static checkTermsAccepted(accepted: boolean): void {
+    if (!accepted) {
+      throw new InvalidRegistrationError(
+        'Você precisa aceitar os Termos de Uso para criar a conta.',
+      );
+    }
+  }
 }

@@ -8,6 +8,7 @@ export interface RegisterUserCommand {
   name: string;
   email: string;
   password: string;
+  acceptedTerms: boolean;
 }
 
 export interface RegisteredUser {
@@ -28,13 +29,19 @@ export class RegisterUserUseCase {
     const name = RegistrationRules.normalizeName(command.name);
     const email = RegistrationRules.normalizeEmail(command.email);
     RegistrationRules.checkPassword(command.password);
+    RegistrationRules.checkTermsAccepted(command.acceptedTerms);
 
     if ((await this.users.findByEmail(email)) !== null) {
       throw new EmailAlreadyInUseError();
     }
 
     const passwordHash = await this.hasher.hash(command.password);
-    const user = await this.users.create({ name, email, passwordHash });
+    const user = await this.users.create({
+      name,
+      email,
+      passwordHash,
+      termsAcceptedAt: new Date(),
+    });
     return {
       id: user.id,
       name: user.name,

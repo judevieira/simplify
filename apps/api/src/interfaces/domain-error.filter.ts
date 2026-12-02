@@ -8,6 +8,8 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { AIEngineUnavailableError } from '../domain/ai/ai-engine-unavailable.error';
+import { ConversationNotFoundError } from '../domain/conversation/conversation-not-found.error';
+import { InvalidConversationTitleError } from '../domain/conversation/invalid-conversation-title.error';
 import { FileTooLargeError } from '../domain/document/file-too-large.error';
 import { TextExtractionError } from '../domain/document/text-extraction.error';
 import { TooManyScannedPagesError } from '../domain/document/too-many-scanned-pages.error';
@@ -74,6 +76,16 @@ const ERROR_RESPONSES: ErrorResponse[] = [
     errorClass: InvalidCredentialsError,
     status: HttpStatus.UNAUTHORIZED,
     code: 'INVALID_CREDENTIALS',
+  },
+  {
+    errorClass: InvalidConversationTitleError,
+    status: HttpStatus.BAD_REQUEST,
+    code: 'INVALID_TITLE',
+  },
+  {
+    errorClass: ConversationNotFoundError,
+    status: HttpStatus.NOT_FOUND,
+    code: 'CONVERSATION_NOT_FOUND',
   },
 ];
 

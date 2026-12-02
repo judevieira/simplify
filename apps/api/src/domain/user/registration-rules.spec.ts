@@ -71,4 +71,16 @@ describe('RegistrationRules', () => {
       expect(() => RegistrationRules.checkPassword('senha123')).not.toThrow();
     });
   });
+
+  describe('termos de uso', () => {
+    it('recusa quando os termos não foram aceitos', () => {
+      expect(() => RegistrationRules.checkTermsAccepted(false)).toThrow(
+        'Você precisa aceitar os Termos de Uso para criar a conta.',
+      );
+    });
+
+    it('aceita quando os termos foram aceitos', () => {
+      expect(() => RegistrationRules.checkTermsAccepted(true)).not.toThrow();
+    });
+  });
 });

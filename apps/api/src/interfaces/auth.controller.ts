@@ -17,6 +17,7 @@ interface RegisterRequestBody {
   name?: unknown;
   email?: unknown;
   password?: unknown;
+  acceptedTerms?: unknown;
 }
 
 interface LoginRequestBody {
@@ -38,16 +39,18 @@ export class AuthController {
     if (
       typeof body?.name !== 'string' ||
       typeof body?.email !== 'string' ||
-      typeof body?.password !== 'string'
+      typeof body?.password !== 'string' ||
+      typeof body?.acceptedTerms !== 'boolean'
     ) {
       throw new BadRequestException(
-        'Envie os campos "name", "email" e "password".',
+        'Envie os campos "name", "email", "password" e "acceptedTerms".',
       );
     }
     return this.registerUser.execute({
       name: body.name,
       email: body.email,
       password: body.password,
+      acceptedTerms: body.acceptedTerms,
     });
   }
 
