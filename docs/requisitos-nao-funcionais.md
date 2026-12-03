@@ -41,8 +41,10 @@ Funcionalidade: Isolamento de Registros e Autorização
     Dado que um usuário autenticado possui um identificador próprio
     Quando ele tentar acessar o histórico associado a outra conta
     Então a camada de autorização deve barrar a execução da requisição
-    E retornar erro de acesso negado sem expor qualquer dado do outro usuário
+    E retornar erro de recurso não encontrado (404) sem expor qualquer dado do outro usuário
 ```
+
+> *Nota de implementação: o registro de outra conta é tratado como inexistente (404), e não como acesso negado (403). Responder 403 confirmaria que o identificador existe, o que já é uma informação sobre a outra conta.*
 
 ## RNF-03: Auditoria Automatizada de Latência da IA
 

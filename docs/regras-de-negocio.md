@@ -97,7 +97,7 @@ O sistema deve exigir a confirmação de ciência e aceite dos Termos de Uso —
 
 Os documentos submetidos por usuários autenticados devem ser organizados em **conversas**, agrupamentos de finalidade exclusivamente organizacional, equivalentes a pastas.
 
-- O agrupamento é sempre **manual**: cabe ao usuário decidir quais documentos pertencem a uma mesma conversa, não devendo o sistema inferir relação entre eles.
+- Ao enviar um documento **sem** uma conversa aberta, o sistema cria automaticamente uma conversa nova, intitulada com o assunto do documento; ao enviar **com** uma conversa aberta, o documento é adicionado a ela. Cabe ao usuário decidir quais documentos pertencem a uma mesma conversa, não devendo o sistema inferir relação entre eles.
 - Cada documento é processado de forma **independente**: os demais documentos da mesma conversa não são fornecidos como contexto ao motor de IA. Esta independência é condição para o funcionamento do cache previsto na RN-04, que exige que uma mesma entrada produza sempre a mesma saída.
 - A interface deve refletir essa limitação de forma honesta, evitando terminologia que sugira processamento conjunto ou correlação automática entre documentos.
 

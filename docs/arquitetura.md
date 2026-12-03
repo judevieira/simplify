@@ -62,7 +62,7 @@ Falha na extração encerra o fluxo com mensagem orientativa ao usuário.
 
 **3. Validação de legibilidade da entrada** (RF-05) — heurística local que rejeita apenas conteúdo vazio ou sequências sem palavras reconhecíveis. A extensão do texto **não** é critério de rejeição: trechos curtos com teor jurídico legítimo — uma cláusula isolada, a menção a um prazo processual — seguem normalmente. A avaliação sobre a natureza jurídica do conteúdo cabe exclusivamente à etapa 6, que analisa teor e não comprimento.
 
-**4. Anonimização de dados sensíveis** (RF-13, RN-10) — detecção por expressões regulares de CPF, CNPJ, RG, CEP, telefone e e-mail. Os valores são substituídos por marcadores neutros (`[DADO_PESSOAL_N]`) e o mapa de correspondência é mantido **apenas em memória**, nunca persistido.
+**4. Anonimização de dados sensíveis** (RF-13, RN-10) — detecção por expressões regulares de CPF, CNPJ, RG, CEP, telefone e e-mail. Os valores são substituídos por marcadores neutros (`[DADO_PESSOAL_N]`). O mapa de correspondência nunca sai do servidor: para usuários anônimos, existe **apenas em memória** durante a requisição; para usuários autenticados, é também gravado no histórico **criptografado** (AES-256-GCM), conforme a seção 5.
 
 **5. Cálculo do hash e consulta ao cache** (RF-08, RN-04):
 
@@ -90,7 +90,7 @@ Nesta etapa são aplicados:
 
 **7. Pós-processamento** — executado localmente:
 
-- Reinserção dos dados originais nos marcadores, a partir do mapa mantido em memória
+- Reinserção dos dados originais nos marcadores, a partir do mapa da requisição (ao consultar o histórico, a partir do mapa decifrado)
 - Cálculo do índice de legibilidade do texto simplificado (RNF-07)
 - Contagem de caracteres do texto original e do texto gerado (RNF-04)
 
@@ -99,9 +99,11 @@ Nesta etapa são aplicados:
 | Destino | Condição |
 |---|---|
 | Cache global (hash → tradução anonimizada) | Sempre, exceto quando `is_juridico: false` |
-| Histórico do usuário | Somente para usuários autenticados |
+| Histórico do usuário (resultado e texto de entrada anonimizados + mapa criptografado) | Somente para usuários autenticados |
 
 Sessões anônimas não produzem nenhum registro de histórico, em conformidade com a RN-07.
+
+Para usuários autenticados, a conversa de destino é verificada **antes** da chamada à IA e da extração de texto: uma conversa inexistente ou de outra pessoa é recusada sem consumir cota do serviço externo.
 
 **9. Resposta** — payload estruturado com as quatro seções, acompanhado do aviso obrigatório de transparência sobre o uso de IA e suas limitações (RF-10).
 
@@ -117,7 +119,12 @@ Extração de texto e OCR executam localmente justamente para preservar essa gar
 
 ## 3. Organização em conversas
 
-Documentos são agrupados em **conversas**, que funcionam como um recurso puramente **organizacional** — equivalente a uma pasta criada pelo usuário. O agrupamento é sempre manual (RN-14): o sistema não tenta inferir relação entre documentos.
+Documentos são agrupados em **conversas**, que funcionam como um recurso puramente **organizacional** — equivalente a uma pasta. O comportamento segue o de assistentes de IA conversacionais (RN-14):
+
+- ao enviar um documento **sem** uma conversa aberta, o sistema cria automaticamente uma conversa nova, intitulada com o **assunto do documento** identificado pela IA na mesma chamada da simplificação (com título padrão "Documento de dd/mm/aaaa" quando o assunto não vem ou contém marcador de dado pessoal);
+- ao enviar **com** uma conversa aberta, o documento é adicionado a ela.
+
+O sistema não tenta inferir relação entre documentos: quem decide em qual conversa um documento entra é o usuário, ao abrir ou não uma conversa existente.
 
 Cada documento é traduzido de forma **independente**, sem considerar os demais documentos da mesma conversa. Essa independência é condição para o funcionamento do cache: a mesma entrada deve produzir sempre a mesma saída, qualquer que seja o contexto em que foi submetida.
 
@@ -153,13 +160,13 @@ A contenção de escopo é implementada no prompt e deve ser exercitada por test
 | `termsAcceptedAt` | DateTime? | registro do aceite (RF-12) |
 | `createdAt` | DateTime | |
 
-**`Conversation`** — agrupamento organizacional de documentos, criado manualmente pelo usuário (RN-14).
+**`Conversation`** — agrupamento organizacional de documentos, criado automaticamente no envio de um documento sem conversa aberta, ou manualmente pelo usuário (RN-14).
 
 | Campo | Tipo | Observação |
 |---|---|---|
 | `id` | UUID | |
-| `userId` | UUID | FK → User |
-| `title` | String | derivado do primeiro documento, editável pelo usuário |
+| `userId` | UUID | FK → User (exclusão em cascata) |
+| `title` | String | assunto do primeiro documento, gerado pela IA; editável pelo usuário |
 | `createdAt` / `updatedAt` | DateTime | |
 
 **`Document`** — registro de um processamento, exibido no histórico (RF-09).
@@ -167,11 +174,12 @@ A contenção de escopo é implementada no prompt e deve ser exercitada por test
 | Campo | Tipo | Observação |
 |---|---|---|
 | `id` | UUID | |
-| `conversationId` | UUID | FK → Conversation |
-| `title` | String | |
+| `conversationId` | UUID | FK → Conversation (exclusão em cascata) |
+| `title` | String | assunto do documento, gerado pela IA |
 | `inputType` | Enum | `TEXT` / `PDF` / `DOCX` / `IMAGE` |
-| `translationPayload` | Json | cópia própria da tradução (as quatro seções da RN-03) |
-| `anonymizationMap` | Text | mapa marcador → valor original, **criptografado** |
+| `translationPayload` | Json | cópia própria da tradução (as quatro seções da RN-03), **anonimizada** |
+| `anonymizationMap` | Text | mapa marcador → valor original, **criptografado** (AES-256-GCM, formato `iv:tag:conteúdo`) |
+| `anonymizedSourceText` | Text | texto de entrada (digitado ou extraído do arquivo) com marcadores — base para consulta no histórico e contexto das perguntas de esclarecimento |
 | `wasCacheHit` | Boolean | métrica de eficiência do cache |
 | `processingTimeMs` | Int? | RNF-03 — nulo em caso de cache hit |
 | `originalChars` / `simplifiedChars` | Int | RNF-04 |
@@ -228,15 +236,21 @@ TranslationCache   ← independente, sem relação com Document
 AnonymousUsage     ← independente, controle de cota
 ```
 
+Todas as ligações a partir de `User` usam **exclusão em cascata** no banco: apagar o usuário remove, numa única operação atômica, suas conversas, documentos, feedbacks e perguntas de esclarecimento (RN-09). `TranslationCache` e `AnonymousUsage` não são afetados, por não terem vínculo com o usuário.
+
 ### Decisões de modelagem
 
 **Duplicação da tradução no `Document`.** O histórico mantém cópia própria do resultado, em vez de referenciar o cache. Isso torna `TranslationCache` genuinamente descartável: entradas podem expirar ou ser removidas sem quebrar nenhum histórico. O custo adicional em armazenamento é irrelevante para conteúdo textual e a independência elimina uma dependência crítica disfarçada de otimização. Também reforça a RN-09: excluir a conta apaga efetivamente os documentos do usuário, sem depender do estado do cache.
 
-**Mapa de anonimização criptografado.** O `Document` armazena o mapa de correspondência entre marcadores e valores originais em formato criptografado, permitindo que o usuário reveja seu documento com os próprios dados ao consultar o histórico. A chave de criptografia reside em variável de ambiente, fora do banco. Consequência assumida: o `Document` passa a conter dado pessoal — o que é coerente com sua natureza de registro pessoal e reforça a importância da exclusão definitiva prevista na RN-09.
+**Mapa de anonimização criptografado.** O `Document` armazena o mapa de correspondência entre marcadores e valores originais em formato criptografado, permitindo que o usuário reveja seu documento com os próprios dados ao consultar o histórico. A chave de criptografia reside em variável de ambiente, fora do banco. Consequência assumida: o `Document` passa a conter dado pessoal — o que é coerente com sua natureza de registro pessoal e reforça a importância da exclusão definitiva prevista na RN-09. Risco operacional: a perda da chave torna os mapas ilegíveis, e o histórico deixa de poder ser exibido com os dados originais.
+
+**Texto de entrada anonimizado, sem o arquivo original.** O histórico guarda o texto do documento (digitado ou extraído do PDF, DOCX ou imagem) com marcadores no lugar dos dados pessoais, e não o arquivo enviado. O texto basta para consulta e para servir de contexto às perguntas de esclarecimento, que assim também chegam à IA sem dados pessoais; guardar arquivos aumentaria o armazenamento e a superfície de exposição.
+
+**Encerramento de sessão após exclusão de conta.** Os tokens JWT não guardam estado no servidor e continuam válidos até expirar. Para que a exclusão encerre o acesso imediatamente (RF-15), o guard de autenticação confirma a existência do usuário a cada requisição, por consulta pela chave primária. A exclusão exige a senha atual, para que um token obtido indevidamente não baste para apagar a conta.
 
 **Expiração do cache (TTL de 90 dias).** Cada entrada do cache carrega prazo de validade, com rotina agendada removendo registros vencidos. A expiração não afeta o funcionamento: conteúdo expirado simplesmente não produz correspondência, resultando em nova chamada à IA e nova entrada com prazo renovado. A janela de 90 dias equilibra o reaproveitamento de documentos-modelo, que reaparecem em ciclos mensais e trimestrais, com o princípio da necessidade previsto na LGPD — evitando retenção indefinida de conteúdo de terceiros.
 
-**Persistência do rate limiting em banco.** Os contadores de cota anônima residem em tabela, e não em memória. Ambientes de hospedagem em tier gratuito suspendem o serviço por inatividade, o que zeraria contadores em memória e tornaria a cota contornável por simples espera. O `@nestjs/throttler` é configurado com storage customizado apontando para o banco, preservando a estrutura de guard global exigida pelo RNF-11 e o disposto na RN-08.
+**Persistência do rate limiting em banco.** Os contadores de cota anônima residem em tabela, e não em memória. Ambientes de hospedagem em tier gratuito suspendem o serviço por inatividade, o que zeraria contadores em memória e tornaria a cota contornável por simples espera. A verificação é feita por um único guard (`AnonymousQuotaGuard`), aplicado às rotas de simplificação logo após a identificação opcional do usuário, o que atende à aplicação centralizada exigida pelo RNF-11. Optou-se por um guard próprio em vez do `@nestjs/throttler` com armazenamento customizado: a regra é uma cota **diária** simples, e o guard próprio resolve com uma única instrução SQL atômica (`INSERT ... ON CONFLICT ... RETURNING`), sem que requisições simultâneas escapem do limite. O IP é guardado como HMAC-SHA256 com segredo em variável de ambiente (RN-08): um hash simples seria reversível, dado que o espaço de endereços IPv4 é pequeno. O "dia" da cota segue o fuso de São Paulo. O limite é de **2 simplificações por dia** sem conta; tentativas bloqueadas também são contadas.
 
 **Feedback restrito a usuários autenticados.** `Feedback` referencia `Document`, que só existe para contas autenticadas. Sessões anônimas não produzem histórico (RN-07) e, por consequência, não avaliam traduções.
 
