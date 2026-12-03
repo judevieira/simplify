@@ -24,6 +24,14 @@ class InMemoryUserRepository extends UserRepository {
     this.users.push(created);
     return Promise.resolve(created);
   }
+
+  findById(): Promise<User | null> {
+    return Promise.reject(new Error('não usado no cadastro'));
+  }
+
+  deleteById(): Promise<void> {
+    return Promise.reject(new Error('não usado no cadastro'));
+  }
 }
 
 class FakePasswordHasher extends PasswordHasher {

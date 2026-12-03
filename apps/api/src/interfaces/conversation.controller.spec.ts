@@ -9,6 +9,8 @@ import { RenameConversationUseCase } from '../application/conversation/rename-co
 import { TokenService } from '../domain/auth/token-service';
 import { Conversation } from '../domain/conversation/conversation';
 import { ConversationRepository } from '../domain/conversation/conversation.repository';
+import { UserRepository } from '../domain/user/user.repository';
+import { InMemoryUsers } from '../testing/fakes';
 import { JwtAuthGuard } from './auth/jwt-auth.guard';
 import { ConversationController } from './conversation.controller';
 
@@ -87,6 +89,10 @@ describe('/conversas', () => {
         JwtAuthGuard,
         { provide: ConversationRepository, useValue: repository },
         { provide: TokenService, useValue: new FakeTokenService() },
+        {
+          provide: UserRepository,
+          useValue: new InMemoryUsers('maria', 'joao'),
+        },
       ],
     }).compile();
 

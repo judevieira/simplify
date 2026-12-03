@@ -10,11 +10,14 @@ import { Response } from 'express';
 import { AIEngineUnavailableError } from '../domain/ai/ai-engine-unavailable.error';
 import { ConversationNotFoundError } from '../domain/conversation/conversation-not-found.error';
 import { InvalidConversationTitleError } from '../domain/conversation/invalid-conversation-title.error';
+import { DocumentNotFoundError } from '../domain/document/document-not-found.error';
 import { FileTooLargeError } from '../domain/document/file-too-large.error';
 import { TextExtractionError } from '../domain/document/text-extraction.error';
 import { TooManyScannedPagesError } from '../domain/document/too-many-scanned-pages.error';
 import { UnsupportedFormatError } from '../domain/document/unsupported-format.error';
+import { DailyLimitReachedError } from '../domain/quota/daily-limit-reached.error';
 import { EmailAlreadyInUseError } from '../domain/user/email-already-in-use.error';
+import { IncorrectPasswordError } from '../domain/user/incorrect-password.error';
 import { InvalidCredentialsError } from '../domain/user/invalid-credentials.error';
 import { InvalidRegistrationError } from '../domain/user/invalid-registration.error';
 import { NonLegalContentError } from '../domain/validation/non-legal-content.error';
@@ -86,6 +89,21 @@ const ERROR_RESPONSES: ErrorResponse[] = [
     errorClass: ConversationNotFoundError,
     status: HttpStatus.NOT_FOUND,
     code: 'CONVERSATION_NOT_FOUND',
+  },
+  {
+    errorClass: DocumentNotFoundError,
+    status: HttpStatus.NOT_FOUND,
+    code: 'DOCUMENT_NOT_FOUND',
+  },
+  {
+    errorClass: IncorrectPasswordError,
+    status: HttpStatus.FORBIDDEN,
+    code: 'INCORRECT_PASSWORD',
+  },
+  {
+    errorClass: DailyLimitReachedError,
+    status: HttpStatus.TOO_MANY_REQUESTS,
+    code: 'DAILY_LIMIT_REACHED',
   },
 ];
 

@@ -225,4 +225,62 @@ describe('SimplifyTextUseCase', () => {
       expect(engine.calls).toBe(2);
     });
   });
+
+  describe('detalhes para o histórico', () => {
+    it('entrega texto e resultado anonimizados, com o mapa dos dados', async () => {
+      const useCase = new SimplifyTextUseCase(
+        new FakeAIEngine(ANSWER_WITH_MARKER),
+        new FakeCache(),
+      );
+
+      const { history } = await useCase.executeWithHistory(text);
+
+      expect(history.anonymizedSourceText).not.toContain('538.294.176-03');
+      expect(history.anonymizedResult.citizenTranslation).toContain(
+        '[DADO_PESSOAL_1]',
+      );
+      expect(history.replacements).toEqual({
+        '[DADO_PESSOAL_1]': '538.294.176-03',
+      });
+    });
+
+    it('na primeira vez marca que chamou a IA e mede o tempo', async () => {
+      const useCase = new SimplifyTextUseCase(
+        new FakeAIEngine(ANSWER_WITH_MARKER),
+        new FakeCache(),
+      );
+
+      const { history } = await useCase.executeWithHistory(text);
+
+      expect(history.wasCacheHit).toBe(false);
+      expect(history.processingTimeMs).toBeGreaterThanOrEqual(0);
+    });
+
+    it('vindo do cache, marca o acerto e não tem tempo de IA', async () => {
+      const useCase = new SimplifyTextUseCase(
+        new FakeAIEngine(ANSWER_WITH_MARKER),
+        new FakeCache(),
+      );
+
+      await useCase.executeWithHistory(text);
+      const { history } = await useCase.executeWithHistory(text);
+
+      expect(history.wasCacheHit).toBe(true);
+      expect(history.processingTimeMs).toBeNull();
+    });
+
+    it('devolve o assunto sem trocar os marcadores', async () => {
+      const useCase = new SimplifyTextUseCase(
+        new FakeAIEngine({
+          ...ANSWER_WITH_MARKER,
+          subject: 'Cobrança de aluguel',
+        }),
+        new FakeCache(),
+      );
+
+      const { response } = await useCase.executeWithHistory(text);
+
+      expect(response.result.subject).toBe('Cobrança de aluguel');
+    });
+  });
 });

@@ -22,6 +22,7 @@ Primeiro avalie se o texto tem conteúdo jurídico (contrato, lei, decisão, not
 - executiveSummary: um parágrafo curto com a essência do documento e o impacto na vida da pessoa. Se o texto tiver prazo, valor ou multa, cite-os.
 - actionsAndDeadlines: as providências que a pessoa precisa tomar, cada uma com o prazo quando o texto informar. Lista vazia se não houver.
 - glossary: os termos técnicos que permaneceram, cada um com uma explicação simples.
+- subject: o assunto do documento em até 8 palavras, para servir de título (ex.: "Contrato de aluguel residencial"). Não use nomes de pessoas, números de documentos nem marcadores [DADO_PESSOAL_N].
 
 ## 5. Limites
 - Não dê opinião, conselho, recomendação de conduta, nem avalie se algo é justo, abusivo ou válido.
@@ -60,6 +61,7 @@ export const RESPONSE_SCHEMA = {
         required: ['term', 'definition'],
       },
     },
+    subject: { type: 'STRING' },
   },
   required: [
     'isJuridico',
@@ -67,6 +69,7 @@ export const RESPONSE_SCHEMA = {
     'executiveSummary',
     'actionsAndDeadlines',
     'glossary',
+    'subject',
   ],
   propertyOrdering: [
     'isJuridico',
@@ -74,5 +77,6 @@ export const RESPONSE_SCHEMA = {
     'executiveSummary',
     'actionsAndDeadlines',
     'glossary',
+    'subject',
   ],
 };

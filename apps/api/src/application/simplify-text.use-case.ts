@@ -7,6 +7,7 @@ import {
 } from '@simplify/shared';
 import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
 import { Anonymizer } from '../domain/anonymization/anonymizer';
+import { PersonalDataRestorer } from '../domain/anonymization/personal-data-restorer';
 import { ContentHash } from '../domain/cache/content-hash';
 import { TranslationCacheRepository } from '../domain/cache/translation-cache.repository';
 import { CharacterCounter } from '../domain/metrics/character-counter';
@@ -14,6 +15,7 @@ import { ReadabilityIndex } from '../domain/readability/readability-index';
 import { InputReadability } from '../domain/validation/input-readability';
 import { NonLegalContentError } from '../domain/validation/non-legal-content.error';
 import { UnreadableInputError } from '../domain/validation/unreadable-input.error';
+import { SimplificationOutcome } from './simplification-outcome';
 
 @Injectable()
 export class SimplifyTextUseCase {
@@ -23,19 +25,36 @@ export class SimplifyTextUseCase {
   ) {}
 
   async execute(text: string): Promise<SimplificationResponse> {
+    const outcome = await this.executeWithHistory(text);
+    return outcome.response;
+  }
+
+  async executeWithHistory(text: string): Promise<SimplificationOutcome> {
     if (!InputReadability.isReadable(text)) {
       throw new UnreadableInputError();
     }
 
     const anonymizer = new Anonymizer();
     const anonymizedText = anonymizer.anonymize(text);
-    const anonymizedResult = await this.findOrSimplify(anonymizedText);
-    const result = this.restorePersonalData(anonymizedResult, anonymizer);
+    const simplified = await this.findOrSimplify(anonymizedText);
+    const replacements = Object.fromEntries(anonymizer.getReplacements());
+    const result = new PersonalDataRestorer(replacements).restoreResult(
+      simplified.result,
+    );
 
     return {
-      result,
-      metrics: this.computeMetrics(text, result),
-      aiDisclaimer: AI_DISCLAIMER,
+      response: {
+        result,
+        metrics: this.computeMetrics(text, result),
+        aiDisclaimer: AI_DISCLAIMER,
+      },
+      history: {
+        anonymizedSourceText: anonymizedText,
+        anonymizedResult: simplified.result,
+        replacements,
+        wasCacheHit: simplified.wasCacheHit,
+        processingTimeMs: simplified.processingTimeMs,
+      },
     };
   }
 
@@ -52,44 +71,26 @@ export class SimplifyTextUseCase {
     };
   }
 
-  private async findOrSimplify(
-    anonymizedText: string,
-  ): Promise<SimplificationResult> {
+  private async findOrSimplify(anonymizedText: string): Promise<{
+    result: SimplificationResult;
+    wasCacheHit: boolean;
+    processingTimeMs: number | null;
+  }> {
     const contentHash = ContentHash.compute(anonymizedText);
 
     const cached = await this.cache.findValidByHash(contentHash);
     if (cached !== null) {
-      return cached;
+      return { result: cached, wasCacheHit: true, processingTimeMs: null };
     }
 
+    const startedAt = performance.now();
     const result = await this.aiEngine.simplify(anonymizedText);
+    const processingTimeMs = Math.round(performance.now() - startedAt);
     if (!result.isJuridico) {
       throw new NonLegalContentError();
     }
 
     await this.cache.save(contentHash, anonymizedText, result);
-    return result;
-  }
-
-  private restorePersonalData(
-    result: SimplificationResult,
-    anonymizer: Anonymizer,
-  ): SimplificationResult {
-    return {
-      isJuridico: result.isJuridico,
-      citizenTranslation: anonymizer.restore(result.citizenTranslation),
-      executiveSummary: anonymizer.restore(result.executiveSummary),
-      actionsAndDeadlines: result.actionsAndDeadlines.map((action) => ({
-        description: anonymizer.restore(action.description),
-        deadline:
-          action.deadline === undefined
-            ? undefined
-            : anonymizer.restore(action.deadline),
-      })),
-      glossary: result.glossary.map((entry) => ({
-        term: anonymizer.restore(entry.term),
-        definition: anonymizer.restore(entry.definition),
-      })),
-    };
+    return { result, wasCacheHit: false, processingTimeMs };
   }
 }

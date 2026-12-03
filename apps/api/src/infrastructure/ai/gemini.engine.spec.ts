@@ -111,6 +111,24 @@ describe('GeminiEngine', () => {
     expect(result.citizenTranslation).toBe(translation);
   });
 
+  it('devolve o assunto quando o modelo envia', async () => {
+    fetchMock.mockResolvedValueOnce(
+      geminiAnswer({ ...RESULT, subject: 'Contrato de aluguel' }),
+    );
+
+    const result = await engine.simplify('texto');
+
+    expect(result.subject).toBe('Contrato de aluguel');
+  });
+
+  it('usa o modelo reserva quando o assunto não é texto', async () => {
+    fetchMock
+      .mockResolvedValueOnce(geminiAnswer({ ...RESULT, subject: 42 }))
+      .mockResolvedValueOnce(geminiAnswer(RESULT));
+
+    await expect(engine.simplify('texto')).resolves.toEqual(RESULT);
+  });
+
   it('lança AIEngineUnavailableError quando a conexão falha', async () => {
     fetchMock.mockRejectedValue(new Error('timeout'));
 

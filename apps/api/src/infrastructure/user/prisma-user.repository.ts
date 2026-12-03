@@ -17,6 +17,14 @@ export class PrismaUserRepository extends UserRepository {
     return this.prisma.user.findUnique({ where: { email } });
   }
 
+  findById(id: string): Promise<User | null> {
+    return this.prisma.user.findUnique({ where: { id } });
+  }
+
+  async deleteById(id: string): Promise<void> {
+    await this.prisma.user.delete({ where: { id } });
+  }
+
   async create(user: NewUser): Promise<User> {
     try {
       return await this.prisma.user.create({ data: user });

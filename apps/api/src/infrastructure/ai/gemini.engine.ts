@@ -106,7 +106,8 @@ export class GeminiEngine extends AIEngineStrategy {
       typeof candidate.citizenTranslation === 'string' &&
       typeof candidate.executiveSummary === 'string' &&
       Array.isArray(candidate.actionsAndDeadlines) &&
-      Array.isArray(candidate.glossary)
+      Array.isArray(candidate.glossary) &&
+      (candidate.subject === undefined || typeof candidate.subject === 'string')
     );
   }
 

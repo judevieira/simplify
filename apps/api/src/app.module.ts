@@ -6,6 +6,27 @@ import { AppService } from './application/app.service';
 import { CreateConversationUseCase } from './application/conversation/create-conversation.use-case';
 import { ListConversationsUseCase } from './application/conversation/list-conversations.use-case';
 import { RenameConversationUseCase } from './application/conversation/rename-conversation.use-case';
+import { GetDocumentUseCase } from './application/document/get-document.use-case';
+import { ListDocumentsUseCase } from './application/document/list-documents.use-case';
+import { SaveDocumentUseCase } from './application/document/save-document.use-case';
+import { DocumentController } from './interfaces/document.controller';
+import { ConsumeAnonymousQuotaUseCase } from './application/consume-anonymous-quota.use-case';
+import { DeleteAccountUseCase } from './application/delete-account.use-case';
+import { RateDocumentUseCase } from './application/document/rate-document.use-case';
+import { FeedbackRepository } from './domain/document/feedback.repository';
+import { AnonymousUsageRepository } from './domain/quota/anonymous-usage.repository';
+import { IpHasher } from './domain/quota/ip-hasher';
+import { PrismaFeedbackRepository } from './infrastructure/document/prisma-feedback.repository';
+import { HmacIpHasher } from './infrastructure/quota/hmac-ip-hasher';
+import { PrismaAnonymousUsageRepository } from './infrastructure/quota/prisma-anonymous-usage.repository';
+import { AccountController } from './interfaces/account.controller';
+import { AnonymousQuotaGuard } from './interfaces/auth/anonymous-quota.guard';
+import { SimplifyAndSaveUseCase } from './application/document/simplify-and-save.use-case';
+import { SavedDocumentRepository } from './domain/document/saved-document.repository';
+import { DataEncryptor } from './domain/security/data-encryptor';
+import { PrismaSavedDocumentRepository } from './infrastructure/document/prisma-saved-document.repository';
+import { AesGcmDataEncryptor } from './infrastructure/security/aes-gcm-data-encryptor';
+import { OptionalJwtAuthGuard } from './interfaces/auth/optional-jwt-auth.guard';
 import { LoginUseCase } from './application/login.use-case';
 import { RegisterUserUseCase } from './application/register-user.use-case';
 import { SimplifyDocumentUseCase } from './application/simplify-document.use-case';
@@ -50,6 +71,8 @@ import { SimplificationController } from './interfaces/simplification.controller
     SimplificationController,
     AuthController,
     ConversationController,
+    DocumentController,
+    AccountController,
   ],
   providers: [
     AppService,
@@ -78,6 +101,26 @@ import { SimplificationController } from './interfaces/simplification.controller
       provide: ConversationRepository,
       useClass: PrismaConversationRepository,
     },
+    SaveDocumentUseCase,
+    SimplifyAndSaveUseCase,
+    ListDocumentsUseCase,
+    GetDocumentUseCase,
+    OptionalJwtAuthGuard,
+    {
+      provide: SavedDocumentRepository,
+      useClass: PrismaSavedDocumentRepository,
+    },
+    { provide: DataEncryptor, useClass: AesGcmDataEncryptor },
+    DeleteAccountUseCase,
+    RateDocumentUseCase,
+    { provide: FeedbackRepository, useClass: PrismaFeedbackRepository },
+    ConsumeAnonymousQuotaUseCase,
+    AnonymousQuotaGuard,
+    {
+      provide: AnonymousUsageRepository,
+      useClass: PrismaAnonymousUsageRepository,
+    },
+    { provide: IpHasher, useClass: HmacIpHasher },
   ],
 })
 export class AppModule {}

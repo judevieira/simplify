@@ -3,6 +3,8 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { TokenService } from '../../domain/auth/token-service';
+import { UserRepository } from '../../domain/user/user.repository';
+import { InMemoryUsers } from '../../testing/fakes';
 import { CurrentUserId } from './current-user-id.decorator';
 import { JwtAuthGuard } from './jwt-auth.guard';
 
@@ -36,6 +38,7 @@ describe('JwtAuthGuard', () => {
       providers: [
         JwtAuthGuard,
         { provide: TokenService, useValue: new FakeTokenService() },
+        { provide: UserRepository, useValue: new InMemoryUsers('user-1') },
       ],
     }).compile();
 
@@ -78,5 +81,12 @@ describe('JwtAuthGuard', () => {
       .expect(200);
 
     expect(response.body).toEqual({ userId: 'user-1' });
+  });
+
+  it('responde 401 com token válido de uma conta que já foi excluída', async () => {
+    await request(app.getHttpServer())
+      .get('/protegida')
+      .set('Authorization', 'Bearer token-conta-excluida')
+      .expect(401);
   });
 });

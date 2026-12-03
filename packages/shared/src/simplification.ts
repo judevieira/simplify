@@ -10,6 +10,8 @@ export interface SimplificationResult {
   executiveSummary: string;
   actionsAndDeadlines: ActionItem[];
   glossary: GlossaryEntry[];
+  /** Assunto curto do documento, usado como título da conversa. */
+  subject?: string;
 }
 
 export interface ActionItem {
@@ -43,4 +45,10 @@ export interface SimplificationResponse {
   result: SimplificationResult;
   metrics: SimplificationMetrics;
   aiDisclaimer: string;
+}
+
+/** Resposta para quem está logado: o documento ficou salvo no histórico. */
+export interface SavedSimplificationResponse extends SimplificationResponse {
+  documentId: string;
+  conversationId: string;
 }
