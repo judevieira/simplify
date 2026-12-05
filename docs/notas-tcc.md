@@ -90,5 +90,34 @@ No teste, o modelo principal estourou o tempo e o reserva (`gemini-3.5-flash-lit
 - **Tempo de espera.** Com o modelo reserva, uma tradução levou 66 s. A tela avisa que "costuma levar menos de 1 minuto", mas não há barra de progresso real.
 - **Token no `localStorage`.** O token de login (JWT, validade de 1 dia) fica guardado no navegador para a sessão sobreviver a uma recarga da página. Se o site sofrer injeção de script (XSS), o script consegue ler o token. A alternativa mais segura é um cookie `HttpOnly`, que o JavaScript não lê, mas exige proteção contra CSRF e mudanças na API. Fica como trabalho futuro. O Angular escapa o conteúdo exibido por padrão, o que reduz o risco de XSS.
 
+## Fase 9: ajustes finais, métricas e entrega
+
+### RNF-12: recall da anonimização (resultado)
+- **Método.** Três bases com os dados marcados à mão: o corpus (40 dados), uma base de variações de formatos reais (48, usada para ajustar as regex) e uma base de validação (40), escrita antes do ajuste e nunca usada para ajustar. Conta como detectado só o dado com todos os dígitos trocados por marcador. Protocolo e números em `experimentos/pii/README.md`.
+- **Achado.** A primeira versão passava no corpus (95%), mas ficava em 75,0% na validação: escapavam telefones sem hífen ou com +55, RG de estados fora de SP, CPF e CEP sem pontuação. O corpus sozinho superestimava o recall, porque os documentos sintéticos foram escritos com os formatos que as regex esperavam.
+- **Ajuste.** As regex passaram a aceitar esses formatos; CEP só com dígitos e RG fora do padrão de SP só valem logo depois das palavras "CEP", "RG" ou "identidade", para não trocar protocolos e matrículas.
+- **Resultado.** Validação: 95,0% (meta: 90%). Falsos positivos: 1 antes e 1 depois (um RENAVAM). Escaparam telefone sem separador e com ponto.
+- **Limitação.** As bases foram escritas por quem escreveu as regex; a de validação reduz o viés, mas não o elimina. Amostra pequena por tipo (14 a 29 dados).
+- **Efeito colateral.** Textos com os formatos novos passam a gerar outro texto anonimizado e, portanto, outro hash: o cache antigo desses textos deixa de ser usado (não há erro, só uma nova chamada à IA).
+
+### RNF-09: tempo de resposta (resultado)
+- **Não atendido.** No histórico dos experimentos (56 traduções de até 5 mil caracteres), só 27% ficaram em até 15 s; mediana de 18,5 s e p95 de 72 s. Nas 3 medições novas (limitadas para preservar a cota do Gemini), as duas traduções ficaram em 14,4 s e 14,9 s; a terceira foi uma recusa de conteúdo não jurídico em 3,5 s. Com o modelo reserva, uma tradução levou 66 s (Fase 7).
+- **Causa.** O tempo é dominado pelo serviço externo de IA; o processamento local leva milissegundos. O cache resolve repetições (0,3 s), não a primeira tradução.
+- **Trabalho futuro.** Tempo limite menor antes do modelo reserva (hoje 60 s), modelo mais rápido como principal, resposta em partes (streaming). Detalhes em `experimentos/desempenho/README.md`.
+
+### Decisões
+- **Limpeza do cache também na subida da API.** No plano gratuito do Render, o servidor dorme após 15 minutos parado e pode não estar acordado às 3h.
+- **Deploy em três serviços gratuitos.** Neon (banco, sem prazo de validade, ao contrário do PostgreSQL gratuito do Render), Render (API) e Vercel (site). O site chama a API direto, com CORS restrito ao endereço do site, em vez de passar pelo proxy da Vercel: assim a API recebe o IP real do visitante, de que a cota anônima depende.
+- **Chaves geradas pela hospedagem.** O Render gera `JWT_SECRET`, `ENCRYPTION_KEY` e `IP_HASH_SECRET`; a `ENCRYPTION_KEY` precisa de cópia fora do Render (risco já registrado na Fase 6).
+- **Rota de saúde sem IA.** `GET /saude` testa só o banco, para a verificação periódica da hospedagem não gastar cota do Gemini.
+
+### Limitações do ambiente gratuito
+- **Servidor dorme:** a primeira requisição depois de 15 minutos parado leva cerca de 50 s.
+- **512 MB de memória:** o OCR (Tesseract) pode falhar em arquivos grandes.
+- **Cota do Gemini dividida** entre produção e desenvolvimento.
+
+### Rastreabilidade
+A situação de cada RF e RNF, com a evidência, está em `docs/rastreabilidade.md`: 17 de 17 RF atendidos; nos RNF, RNF-07 em parte (índice calculado e gravado, mas o nível de ensino fundamental não foi comprovado), RNF-08 depende do deploy e RNF-09 não atendido.
+
 ## Pendências anteriores
-Registradas em fases anteriores e ainda por escrever: ajuste pós-verificação da v3, limites do OCR, limite de 20 páginas escaneadas, achados de legibilidade, compressão em documentos longos e o RNF-09 (um contrato de 2,9 mil caracteres levou 16 s, acima da meta de 15 s).
+Registradas em fases anteriores e ainda por escrever: ajuste pós-verificação da v3, limites do OCR, limite de 20 páginas escaneadas, achados de legibilidade e compressão em documentos longos. O RNF-09 foi medido na Fase 9 (ver acima).

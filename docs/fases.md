@@ -1,12 +1,13 @@
 # Fases do Projeto
 
-> Roteiro de implementação do Simplify: o que já foi feito, o que falta e como retomar o trabalho em outro computador. Atualizado em 05/12/2026, ao fim da Fase 7.
+> Roteiro de implementação do Simplify: o que já foi feito, o que falta e como retomar o trabalho em outro computador. Atualizado em 05/12/2026, na Fase 9.
 
 ## Situação atual
 
-- **Concluídas:** Fases 0 a 8 e o experimento de avaliação dos prompts. A Fase 8 foi feita antes da 7, por ser só backend.
-- **Próxima:** Fase 9 (ajustes finais, métricas e entrega).
-- **Backend:** 296 testes passando (`npm test -w api`).
+- **Concluídas:** Fases 0 a 8, o experimento de avaliação dos prompts e a Fase 9 até o preparo do deploy. A Fase 8 foi feita antes da 7, por ser só backend.
+- **Falta:** colocar no ar (9.5), seguindo `docs/deploy.md`.
+- **Situação de cada requisito:** `docs/rastreabilidade.md`.
+- **Backend:** 317 testes passando (`npm test -w api`).
 - **Frontend:** 65 testes passando (`npm test -w web -- --watch=false`).
 
 ---
@@ -85,12 +86,21 @@ Contratos de conversa, documento e pergunta passaram para `packages/shared` (`hi
 
 ---
 
+### Fase 9: ajustes finais, métricas e entrega
+| Passo | O que foi feito |
+|---|---|
+| 9.1 | Limpeza diária do cache vencido (`@nestjs/schedule`, 3h de Brasília) e também na subida da API (RN-04) |
+| 9.2 | Medição de recall da anonimização em três bases; regex ampliadas; na validação, 75,0% → 95,0% (RNF-12, `experimentos/pii/`) |
+| 9.3 | Medição do tempo de resposta: histórico de 56 medições e 3 novas; meta não atendida (RNF-09, `experimentos/desempenho/`) |
+| 9.4 | Preparo para produção: `GET /saude`, CORS e `trust proxy` por variável de ambiente, endereço da API por ambiente no Angular, `render.yaml`, `vercel.json`, guia `docs/deploy.md` |
+| 9.6 | Tabela de rastreabilidade de todos os RF/RNF (`docs/rastreabilidade.md`) e notas do TCC |
+
+---
+
 ## Fases pendentes
 
-### Fase 9: ajustes finais, métricas e entrega
-- Rotina agendada para apagar cache vencido (90 dias), prevista com `@nestjs/schedule` e ainda não feita.
-- Medir o tempo de resposta com mais repetições (RNF-09: um contrato de 2,9 mil caracteres levou 16 s, meta de 15 s).
-- Deploy: Vercel (front) + Render/Railway (back e banco); configurar `trust proxy` para a cota por IP.
+### Fase 9 (restante)
+- **9.5 Deploy:** Neon (banco), Render (API) e Vercel (site), seguindo `docs/deploy.md`. Depois, conferir a cota anônima com acesso de outra rede (celular no 4G).
 - Escrever no TCC as pendências listadas em `docs/notas-tcc.md`.
 
 ---
