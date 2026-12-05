@@ -1,12 +1,13 @@
 # Fases do Projeto
 
-> Roteiro de implementação do Simplify: o que já foi feito, o que falta e como retomar o trabalho em outro computador. Atualizado em 04/12/2026, ao fim da Fase 8.
+> Roteiro de implementação do Simplify: o que já foi feito, o que falta e como retomar o trabalho em outro computador. Atualizado em 05/12/2026, ao fim da Fase 7.
 
 ## Situação atual
 
-- **Concluídas:** Fases 0 a 6, Fase 8 e o experimento de avaliação dos prompts. A Fase 8 foi feita antes da 7, por ser só backend.
-- **Próxima:** Fase 7 (frontend Angular).
+- **Concluídas:** Fases 0 a 8 e o experimento de avaliação dos prompts. A Fase 8 foi feita antes da 7, por ser só backend.
+- **Próxima:** Fase 9 (ajustes finais, métricas e entrega).
 - **Backend:** 296 testes passando (`npm test -w api`).
+- **Frontend:** 65 testes passando (`npm test -w web -- --watch=false`).
 
 ---
 
@@ -66,19 +67,25 @@ Chat por conversa: a IA considera todos os documentos da conversa e as últimas 
 
 Decisões, resultados e limitações da Fase 8 estão em `docs/notas-tcc.md`.
 
+### Fase 7: frontend Angular (`apps/web`)
+Interface no estilo de assistente de IA: abre direto no chat ("Qual documento vamos traduzir hoje?"), com menu lateral (hambúrguer no celular). Cada conversa é um fio único com traduções e perguntas em ordem de horário. CSS próprio, tema claro ou escuro conforme o sistema.
+
+| Passo | O que foi feito |
+|---|---|
+| 7.1 | Projeto Angular 22 no monorepo (Node 26), proxy `/api` → `:3000`, casca da tela (menu lateral, chat vazio) |
+| 7.2 | Cadastro com aceite de termos, login, sessão no navegador, *interceptor* do token (401 → tela de entrar), página de Termos de Uso (RF-01, RF-12) |
+| 7.3 | Envio de texto e arquivo com validação de formato e 5 MB no navegador; aceite de termos no primeiro envio sem conta; aviso de que nada fica salvo sem conta (RF-02 a RF-04, RF-12) |
+| 7.4 | Resultado nas 4 seções, glossário fechado, aviso de IA, métricas e 👍👎 (RF-07, RF-10, RF-14) |
+| 7.5 | Conversas no menu, reabrir o fio, renomear; o próximo envio entra na conversa aberta (RF-09, RN-14) |
+| 7.6 | Perguntas no mesmo fio: na conversa, o texto vira pergunta e um botão troca para "colar novo documento"; recusas visíveis (RF-17, RN-14) |
+| 7.7 | Mensagens de erro da API, "tentar de novo" (503 e sem conexão), cota anônima com convite para criar conta, exclusão de conta com senha (RF-15, RF-16) |
+| 7.8 | Documentação e teste real de ponta a ponta (25 verificações, com Gemini e banco) |
+
+Contratos de conversa, documento e pergunta passaram para `packages/shared` (`history.ts`), usados pela API e pelo front. Decisões e limitações em `docs/notas-tcc.md`.
+
 ---
 
 ## Fases pendentes
-
-### Fase 7: frontend Angular (`apps/web`)
-- Telas de cadastro, login e "continuar sem cadastro" (RF-01), com aceite de termos também para anônimos (RF-12).
-- Caixa de texto e upload com validação de formato e tamanho no navegador (RF-02, RF-03, RF-04).
-- Exibição das 4 seções: Tradução Cidadã Direta em destaque, Resumo, Ações e Prazos, Glossário fechado por padrão (RF-07). Respeitar quebras de linha (`white-space: pre-line`).
-- Aviso fixo de IA (RF-10) e métricas (legibilidade, caracteres).
-- Lista de conversas e histórico (RF-09); guardar a conversa aberta e enviá-la nos próximos uploads.
-- Botões de feedback (RF-14), exclusão de conta (RF-15), mensagem de cota atingida (RF-16).
-- Mensagens de erro da API (422, 415, 413, 429, 503).
-- Chat de perguntas dentro da conversa (`POST/GET /conversas/:id/perguntas`), com o aviso de IA em cada resposta e as recusas visíveis. A tela deve deixar claro que a tradução considera um documento só e o chat considera a conversa inteira (RN-14).
 
 ### Fase 9: ajustes finais, métricas e entrega
 - Rotina agendada para apagar cache vencido (90 dias), prevista com `@nestjs/schedule` e ainda não feita.

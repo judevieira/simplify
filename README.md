@@ -6,7 +6,7 @@ Sistema web que traduz documentos jurídicos para linguagem simples (TCC). O rot
 
 ```
 apps/api         → backend NestJS
-apps/web         → frontend Angular (Fase 7, ainda não iniciado)
+apps/web         → frontend Angular 22
 packages/shared  → tipos compartilhados entre front e back
 docs/            → requisitos, arquitetura, fases e notas do TCC
 experimentos/    → avaliação dos prompts
@@ -16,7 +16,7 @@ experimentos/    → avaliação dos prompts
 
 | Programa | Versão | Para quê |
 |---|---|---|
-| [Node.js](https://nodejs.org) | 22 LTS (mínimo 20) | rodar o projeto |
+| [Node.js](https://nodejs.org) | 26 LTS (mínimo 22.22.3, exigido pelo Angular 22) | rodar o projeto |
 | [Docker Desktop](https://www.docker.com/products/docker-desktop/) | atual | banco PostgreSQL |
 | [Git](https://git-scm.com) | atual | código |
 
@@ -32,6 +32,7 @@ git clone https://github.com/judevieira/simplify.git
 cd simplify
 npm install
 ```
+O npm 11 (que vem com o Node 26) só roda scripts de instalação de pacotes aprovados. A lista aprovada está no `package.json` da raiz (`allowScripts`: esbuild, Prisma e outros com binários nativos). Se o `npm install` avisar de um pacote novo, revise com `npm install-scripts ls` e aprove com `npm install-scripts approve <pacote>`.
 
 ### 2. Criar o `apps/api/.env`
 O `.env` **não vai para o Git**, porque guarda chaves secretas. Sem ele a API não sobe (para com erro dizendo qual variável falta).
@@ -84,12 +85,20 @@ A pasta `dist/` dele não vai para o Git; sem esse passo, a API não encontra os
 ```
 npm test -w api
 ```
-Devem passar todos os testes (260 ao fim da Fase 6). Os testes não usam o banco nem a IA.
+Devem passar todos os testes da API (296 ao fim da Fase 8). Os testes não usam o banco nem a IA.
 
 ```
-npm run start:dev -w api
+npm test -w web -- --watch=false
 ```
-A API sobe em `http://localhost:3000`.
+Testes do frontend (65 ao fim da Fase 7), sem navegador real (jsdom).
+
+### 7. Rodar
+Em dois terminais, na raiz:
+```
+npm run start:dev -w api
+npm start -w web
+```
+A API sobe em `http://localhost:3000` e o site em **`http://localhost:4200`**. O site chama a API pelo caminho `/api/...`; o servidor do Angular repassa essas chamadas para a porta 3000 (`apps/web/proxy.conf.json`), então não é preciso configurar CORS para desenvolver.
 
 ## Dia a dia
 
@@ -104,4 +113,5 @@ A API sobe em `http://localhost:3000`.
 - **`npm install` dá erro "Cannot read properties of null (reading 'location')"** ao instalar um pacote numa workspace: rode `npm install` puro na raiz primeiro, depois `npm install <pacote> -w api`.
 - **Testes de requisição com `curl` no Git Bash** estragam acentos. Use o PowerShell ou mande o corpo a partir de um arquivo.
 - **Cota gratuita do Gemini** é de cerca de 20 requisições por dia por modelo.
+- **Cota anônima** (2 traduções por dia por IP) vale também em `localhost`. Para testar mais vezes sem conta, crie uma conta ou espere o dia virar (fuso de São Paulo).
 - **Versões fixadas:** manter Prisma `^6`, `@nestjs/config` `^4` e `@nestjs/jwt` `11.0.2` (a v12 quebra o Jest).

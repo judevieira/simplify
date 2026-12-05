@@ -61,5 +61,34 @@ Pasta com 2 documentos do corpus (contrato de locação, doc-02; notificação d
 ### Riscos
 - **Cota do Gemini.** Cada pergunta é uma chamada à IA, e usuários logados não têm limite de perguntas. No plano gratuito (cerca de 20 chamadas por dia por modelo), a cota acabou durante o próprio teste.
 
+## Fase 7: frontend Angular
+
+### Decisões
+- **Interface de assistente conversacional.** O app abre direto na caixa de envio ("Qual documento vamos traduzir hoje?"), com menu lateral de conversas, como em assistentes de IA. A conversa é um fio único em que traduções e perguntas aparecem em ordem de horário, o que materializa a RN-14 (a conversa abriga documentos e chat).
+- **Texto na conversa vira pergunta.** Numa conversa com documento, o que se digita é tratado como pergunta; um botão "Colar novo documento" troca o modo, e o anexo (📎) sempre é documento. Conversa nova e uso sem conta: o texto é sempre documento. Abaixo da caixa, uma frase diz qual dos dois vale: "as perguntas consideram todos os documentos desta conversa" ou "o novo documento é traduzido sozinho, sem olhar os outros" (exigência da RN-14).
+- **Aceite de termos do anônimo no primeiro envio.** Aparece uma janela com o resumo dos termos e a caixa "Li e aceito"; o envio só segue depois do aceite (RF-12, cenário 2). O aceite fica no navegador, porque a RN-07 proíbe guardar sessões anônimas no servidor (limitação já registrada na Fase 6).
+- **Validação no navegador espelha a API.** Formato, 5 MB e regras de senha são checados antes do envio, mas a API continua sendo a fonte da verdade e devolve as mesmas mensagens.
+- **Contratos compartilhados.** Os tipos de conversa, documento e pergunta saíram da API para `packages/shared`; front e back compilam contra o mesmo contrato. Datas chegam como texto no JSON, o que o tipo `Json<T>` expressa.
+- **CSS próprio, sem biblioteca de componentes.** Letra base de 17 px, alto contraste, tema claro/escuro automático, rótulos em todos os campos e botões só de ícone com nome para leitores de tela.
+- **Termos de Uso em linguagem simples**, escritos a partir das regras de negócio, incluindo o que vai para a IA (nomes e endereços) e o que fica guardado (cache de 90 dias, IP protegido).
+
+### Resultados do teste real (05/12/2026)
+Roteiro automatizado num Chrome invisível controlado por script (protocolo de depuração), contra a API, o banco e o Gemini reais: 25 de 25 verificações certas. Cobriu sem conta (termos, tradução, glossário fechado), cadastro, primeira tradução criando a conversa, cache (mesmo texto: 0,3 s), pergunta, 👍, arquivo inválido barrado no navegador, PDF traduzido na mesma conversa, recarga da página reconstruindo o fio na ordem certa, renomear, nova conversa e exclusão de conta (senha errada recusada; banco sem resto do usuário).
+
+### Achado: modelo reserva usou marcadores como nomes
+No teste, o modelo principal estourou o tempo e o reserva (`gemini-3.5-flash-lite`) respondeu em 66 s. A tradução dele tratou os marcadores dos CPFs como se fossem os nomes das partes: depois da restauração, o texto ficou "a dona do imóvel é a locadora 614.802.357-91". Não houve vazamento (o dado é do próprio documento e foi restaurado no servidor), mas a frase engana o leitor. Reforça a limitação do modelo reserva (Fase 6) e o risco de a anonimização atrapalhar a tradução. Como a resposta tinha ido para o cache global, o mesmo texto devolveria essa tradução por até 90 dias.
+
+**Correções aplicadas (05/12/2026):**
+- **Prompt:** nos dois prompts (tradução e perguntas), entrou a regra: "esses marcadores são números (CPF, RG, CNPJ, CEP, telefone) ou e-mails, nunca nomes. Não use um marcador para se referir a uma pessoa: chame a pessoa pelo nome que aparece no texto ou pelo papel dela". Com isso, o prompt em produção passa a diferir do v3 avaliado em mais uma linha (a primeira foi o campo `subject`, Fase 6); `experimentos/prompts/prompt-v3.txt` continua sendo o registro da versão avaliada.
+- **Cache:** respostas do modelo reserva não são mais gravadas no cache. O motor de IA passou a informar qual modelo respondeu (`fromFallback`). A pessoa recebe a tradução normalmente; só o próximo envio do mesmo texto chama a IA de novo, em vez de herdar uma resposta de qualidade menor por 90 dias.
+- **Limpeza:** a entrada errada foi apagada do cache local.
+- **Verificação:** o mesmo contrato (doc-02, anonimizado) foi enviado aos dois modelos com o prompt novo. Os dois chamaram as partes pelo nome e deixaram o marcador só no CEP. É verificação, não avaliação: uma rodada por modelo, num documento só.
+
+### Limitações
+- **Reabrir uma conversa faz uma chamada por documento.** A API lista os documentos só com o resumo; o front busca cada um para mostrar a tradução. Com muitos documentos, a abertura fica mais lenta. Uma rota que devolva a conversa inteira resolveria.
+- **Nome do arquivo não volta.** A API não guarda o arquivo (Fase 6), então, ao reabrir, o balão mostra "Arquivo PDF" e o texto lido, não o nome original.
+- **Tempo de espera.** Com o modelo reserva, uma tradução levou 66 s. A tela avisa que "costuma levar menos de 1 minuto", mas não há barra de progresso real.
+- **Token no `localStorage`.** O token de login (JWT, validade de 1 dia) fica guardado no navegador para a sessão sobreviver a uma recarga da página. Se o site sofrer injeção de script (XSS), o script consegue ler o token. A alternativa mais segura é um cookie `HttpOnly`, que o JavaScript não lê, mas exige proteção contra CSRF e mudanças na API. Fica como trabalho futuro. O Angular escapa o conteúdo exibido por padrão, o que reduz o risco de XSS.
+
 ## Pendências anteriores
 Registradas em fases anteriores e ainda por escrever: ajuste pós-verificação da v3, limites do OCR, limite de 20 páginas escaneadas, achados de legibilidade, compressão em documentos longos e o RNF-09 (um contrato de 2,9 mil caracteres levou 16 s, acima da meta de 15 s).
