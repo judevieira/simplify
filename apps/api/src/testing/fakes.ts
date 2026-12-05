@@ -6,6 +6,7 @@ import {
 import { SimplificationOutcome } from '../application/simplification-outcome';
 import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
 import { ClarificationContext } from '../domain/ai/clarification-context';
+import { EngineSimplification } from '../domain/ai/engine-simplification';
 import {
   ClarificationQuery,
   NewClarificationQuery,
@@ -298,7 +299,7 @@ export class FakeClarifyingAI extends AIEngineStrategy {
   };
   readonly received: ClarificationContext[] = [];
 
-  simplify(): Promise<SimplificationResult> {
+  simplify(): Promise<EngineSimplification> {
     throw new Error('não usado');
   }
 

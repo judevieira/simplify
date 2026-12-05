@@ -4,6 +4,7 @@ import {
   SimplificationResult,
 } from '@simplify/shared';
 import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
+import { EngineSimplification } from '../domain/ai/engine-simplification';
 import { TranslationCacheRepository } from '../domain/cache/translation-cache.repository';
 import { CharacterCounter } from '../domain/metrics/character-counter';
 import { ReadabilityIndex } from '../domain/readability/readability-index';
@@ -14,15 +15,20 @@ import { SimplifyTextUseCase } from './simplify-text.use-case';
 class FakeAIEngine extends AIEngineStrategy {
   receivedText = '';
   calls = 0;
+  /** Simula a resposta vindo do modelo reserva. */
+  fromFallback = false;
 
   constructor(private readonly answer: SimplificationResult) {
     super();
   }
 
-  simplify(anonymizedText: string): Promise<SimplificationResult> {
+  simplify(anonymizedText: string): Promise<EngineSimplification> {
     this.receivedText = anonymizedText;
     this.calls++;
-    return Promise.resolve(this.answer);
+    return Promise.resolve({
+      result: this.answer,
+      fromFallback: this.fromFallback,
+    });
   }
 
   clarify(): Promise<ClarificationResult> {
@@ -118,6 +124,32 @@ describe('SimplifyTextUseCase', () => {
     await useCase.execute(text);
 
     expect(engine.calls).toBe(1);
+  });
+
+  it('não guarda no cache a resposta do modelo reserva', async () => {
+    const engine = new FakeAIEngine(ANSWER_WITH_MARKER);
+    engine.fromFallback = true;
+    const cache = new FakeCache();
+    const useCase = new SimplifyTextUseCase(engine, cache);
+
+    const { result } = await useCase.execute(text);
+
+    expect(result.citizenTranslation).toContain('538.294.176-03');
+    expect(cache.savedSourceText).toBe('');
+  });
+
+  it('depois de uma resposta do reserva, o mesmo texto chama a IA de novo', async () => {
+    const engine = new FakeAIEngine(ANSWER_WITH_MARKER);
+    engine.fromFallback = true;
+    const useCase = new SimplifyTextUseCase(engine, new FakeCache());
+
+    await useCase.execute(text);
+    engine.fromFallback = false;
+    const outcome = await useCase.executeWithHistory(text);
+    await useCase.execute(text);
+
+    expect(engine.calls).toBe(2);
+    expect(outcome.history.wasCacheHit).toBe(false);
   });
 
   it('reaproveita o cache para outra pessoa, com o CPF dela', async () => {

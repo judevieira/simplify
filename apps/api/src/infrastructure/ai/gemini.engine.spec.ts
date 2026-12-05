@@ -55,7 +55,10 @@ describe('GeminiEngine', () => {
   it('devolve a resposta do modelo principal quando ele funciona', async () => {
     fetchMock.mockResolvedValueOnce(geminiAnswer(RESULT));
 
-    await expect(engine.simplify('texto')).resolves.toEqual(RESULT);
+    await expect(engine.simplify('texto')).resolves.toEqual({
+      result: RESULT,
+      fromFallback: false,
+    });
     expect(fetchMock).toHaveBeenCalledTimes(1);
     expect(calledUrl(0)).toContain('modelo-principal');
   });
@@ -65,7 +68,10 @@ describe('GeminiEngine', () => {
       .mockResolvedValueOnce(httpError(503))
       .mockResolvedValueOnce(geminiAnswer(RESULT));
 
-    await expect(engine.simplify('texto')).resolves.toEqual(RESULT);
+    await expect(engine.simplify('texto')).resolves.toEqual({
+      result: RESULT,
+      fromFallback: true,
+    });
     expect(calledUrl(1)).toContain('modelo-reserva');
   });
 
@@ -74,7 +80,10 @@ describe('GeminiEngine', () => {
       .mockResolvedValueOnce(geminiAnswer({ qualquer: 'coisa' }))
       .mockResolvedValueOnce(geminiAnswer(RESULT));
 
-    await expect(engine.simplify('texto')).resolves.toEqual(RESULT);
+    await expect(engine.simplify('texto')).resolves.toEqual({
+      result: RESULT,
+      fromFallback: true,
+    });
   });
 
   it('lança AIEngineUnavailableError quando os dois modelos falham', async () => {
@@ -95,7 +104,7 @@ describe('GeminiEngine', () => {
       }),
     );
 
-    const result = await engine.simplify('texto');
+    const { result } = await engine.simplify('texto');
 
     expect(result.citizenTranslation).toBe(
       'Primeiro parágrafo.\n\nSegundo parágrafo.',
@@ -108,7 +117,7 @@ describe('GeminiEngine', () => {
       geminiAnswer({ ...RESULT, citizenTranslation: translation }),
     );
 
-    const result = await engine.simplify('texto');
+    const { result } = await engine.simplify('texto');
 
     expect(result.citizenTranslation).toBe(translation);
   });
@@ -118,7 +127,7 @@ describe('GeminiEngine', () => {
       geminiAnswer({ ...RESULT, subject: 'Contrato de aluguel' }),
     );
 
-    const result = await engine.simplify('texto');
+    const { result } = await engine.simplify('texto');
 
     expect(result.subject).toBe('Contrato de aluguel');
   });
@@ -128,7 +137,10 @@ describe('GeminiEngine', () => {
       .mockResolvedValueOnce(geminiAnswer({ ...RESULT, subject: 42 }))
       .mockResolvedValueOnce(geminiAnswer(RESULT));
 
-    await expect(engine.simplify('texto')).resolves.toEqual(RESULT);
+    await expect(engine.simplify('texto')).resolves.toEqual({
+      result: RESULT,
+      fromFallback: true,
+    });
   });
 
   it('lança AIEngineUnavailableError quando a conexão falha', async () => {

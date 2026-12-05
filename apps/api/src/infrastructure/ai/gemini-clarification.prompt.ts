@@ -35,6 +35,7 @@ Se a pergunta misturar uma parte permitida e uma proibida, responda a parte perm
 - Se precisar citar um termo técnico do documento (ex.: multa moratória, perdas e danos, honorários), explique-o na mesma frase.
 - Texto simples, sem formatação (sem asteriscos, títulos ou tabelas).
 - Marcadores no formato [DADO_PESSOAL_N] substituem dados pessoais. Mantenha-os exatamente como estão.
+- Esses marcadores são números (CPF, RG, CNPJ, CEP, telefone) ou e-mails, nunca nomes. Não use um marcador para se referir a uma pessoa: chame a pessoa pelo nome que aparece no documento ou pelo papel dela (o inquilino, a dona do imóvel).
 - Não inclua aviso sobre inteligência artificial: o sistema acrescenta esse aviso sozinho.
 `;
 

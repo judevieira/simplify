@@ -4,6 +4,7 @@ import { ClarificationResult, SimplificationResult } from '@simplify/shared';
 import { AIEngineUnavailableError } from '../../domain/ai/ai-engine-unavailable.error';
 import { AIEngineStrategy } from '../../domain/ai/ai-engine.strategy';
 import { ClarificationContext } from '../../domain/ai/clarification-context';
+import { EngineSimplification } from '../../domain/ai/engine-simplification';
 import { buildClarificationMessage } from './clarification-message';
 import {
   CLARIFICATION_INSTRUCTION,
@@ -46,22 +47,27 @@ export class GeminiEngine extends AIEngineStrategy {
     );
   }
 
-  simplify(anonymizedText: string): Promise<SimplificationResult> {
-    return this.withFallback((model) =>
+  async simplify(anonymizedText: string): Promise<EngineSimplification> {
+    const { value, fromFallback } = await this.withFallback((model) =>
       this.simplifyWith(model, anonymizedText),
     );
+    return { result: value, fromFallback };
   }
 
-  clarify(context: ClarificationContext): Promise<ClarificationResult> {
+  async clarify(context: ClarificationContext): Promise<ClarificationResult> {
     const userText = buildClarificationMessage(context);
-    return this.withFallback((model) => this.clarifyWith(model, userText));
+    const { value } = await this.withFallback((model) =>
+      this.clarifyWith(model, userText),
+    );
+    return value;
   }
 
+  /** Tenta o modelo principal e, se falhar, o reserva. Diz qual respondeu. */
   private async withFallback<T>(
     call: (model: string) => Promise<T>,
-  ): Promise<T> {
+  ): Promise<{ value: T; fromFallback: boolean }> {
     try {
-      return await call(this.primaryModel);
+      return { value: await call(this.primaryModel), fromFallback: false };
     } catch (primaryError) {
       this.logger.warn(
         `Modelo principal falhou (${this.errorMessage(primaryError)}). Tentando o reserva: ${this.fallbackModel}`,
@@ -69,7 +75,7 @@ export class GeminiEngine extends AIEngineStrategy {
     }
 
     try {
-      return await call(this.fallbackModel);
+      return { value: await call(this.fallbackModel), fromFallback: true };
     } catch (fallbackError) {
       throw new AIEngineUnavailableError(
         `Os modelos principal e reserva falharam. Último erro: ${this.errorMessage(fallbackError)}`,

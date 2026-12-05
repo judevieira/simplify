@@ -15,7 +15,7 @@ describe('GeminiEngine (integração com a API real do Gemini)', () => {
   });
 
   it('simplifica um trecho jurídico curto', async () => {
-    const result = await engine.simplify(
+    const { result } = await engine.simplify(
       'O LOCATÁRIO obriga-se a pagar o aluguel até o dia 5 de cada mês, sob pena de multa de 10% (dez por cento).',
     );
 

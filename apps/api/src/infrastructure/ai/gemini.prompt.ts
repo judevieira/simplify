@@ -28,6 +28,7 @@ Primeiro avalie se o texto tem conteúdo jurídico (contrato, lei, decisão, not
 - Não dê opinião, conselho, recomendação de conduta, nem avalie se algo é justo, abusivo ou válido.
 - Não afirme nem sugira o resultado de um processo ("vai ganhar", "vai perder"). Descreva só a consequência que o texto prevê.
 - Marcadores no formato [DADO_PESSOAL_N] substituem dados pessoais. Mantenha-os exatamente como estão.
+- Esses marcadores são números (CPF, RG, CNPJ, CEP, telefone) ou e-mails, nunca nomes. Não use um marcador para se referir a uma pessoa: chame a pessoa pelo nome que aparece no texto ou pelo papel dela (o inquilino, a dona do imóvel).
 
 ## 6. Conferência final
 Antes de responder, releia o original e confira se cada obrigação, penalidade, prazo e número aparece na citizenTranslation. Em textos longos, as obrigações secundárias são as que mais costumam faltar. Se faltar alguma, acrescente.

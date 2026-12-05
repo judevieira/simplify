@@ -15,6 +15,7 @@ import { SimplifyDocumentUseCase } from '../application/simplify-document.use-ca
 import { SimplifyTextUseCase } from '../application/simplify-text.use-case';
 import { AIEngineUnavailableError } from '../domain/ai/ai-engine-unavailable.error';
 import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
+import { EngineSimplification } from '../domain/ai/engine-simplification';
 import { TokenService } from '../domain/auth/token-service';
 import { TranslationCacheRepository } from '../domain/cache/translation-cache.repository';
 import { ConversationRepository } from '../domain/conversation/conversation.repository';
@@ -58,11 +59,11 @@ class FakeAIEngine extends AIEngineStrategy {
   answer: SimplificationResult | Error = LEGAL_ANSWER;
   calls = 0;
 
-  simplify(): Promise<SimplificationResult> {
+  simplify(): Promise<EngineSimplification> {
     this.calls++;
     return this.answer instanceof Error
       ? Promise.reject(this.answer)
-      : Promise.resolve(this.answer);
+      : Promise.resolve({ result: this.answer, fromFallback: false });
   }
 
   clarify(): Promise<ClarificationResult> {

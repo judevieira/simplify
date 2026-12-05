@@ -84,13 +84,19 @@ export class SimplifyTextUseCase {
     }
 
     const startedAt = performance.now();
-    const result = await this.aiEngine.simplify(anonymizedText);
+    const { result, fromFallback } =
+      await this.aiEngine.simplify(anonymizedText);
     const processingTimeMs = Math.round(performance.now() - startedAt);
     if (!result.isJuridico) {
       throw new NonLegalContentError();
     }
 
-    await this.cache.save(contentHash, anonymizedText, result);
+    // Resposta do modelo reserva não vai para o cache: um erro dele não deve
+    // se repetir para quem mandar o mesmo texto (RN-04 continua valendo para
+    // as respostas do modelo principal).
+    if (!fromFallback) {
+      await this.cache.save(contentHash, anonymizedText, result);
+    }
     return { result, wasCacheHit: false, processingTimeMs };
   }
 }
