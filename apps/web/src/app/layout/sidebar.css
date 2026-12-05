@@ -61,6 +61,29 @@
   font-weight: 600;
 }
 
+/* Conversa que está sendo criada (o primeiro documento ainda está sendo traduzido). */
+.pending-conversation {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  background: var(--hover);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.dots::after {
+  content: '';
+  animation: dots 1.2s steps(4) infinite;
+}
+
+@keyframes dots {
+  0% { content: ''; }
+  25% { content: '.'; }
+  50% { content: '..'; }
+  75% { content: '...'; }
+}
+
 .link {
   padding: 0;
   border: none;

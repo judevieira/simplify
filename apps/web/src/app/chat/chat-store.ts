@@ -146,6 +146,11 @@ export class ChatStore {
   private async run(key: number, outgoing: Outgoing): Promise<void> {
     const generation = this.generation;
     const conversationId = this.conversationId();
+    // Primeiro documento de uma conversa nova: o menu mostra a conversa na hora.
+    const createsConversation = outgoing.kind !== 'question' && conversationId === null;
+    if (createsConversation) {
+      this.conversations.beginCreating();
+    }
     try {
       let reply: AssistantReply;
       if (outgoing.kind === 'question') {
@@ -163,16 +168,25 @@ export class ChatStore {
           this.conversationId.set(response.conversationId);
         }
       }
-      // Documento novo ou pergunta mudam a ordem (e às vezes o nome) das conversas.
-      if (reply.kind === 'simplification' ? reply.documentId !== null : true) {
-        void this.conversations.refresh();
-      }
       if (generation === this.generation) {
         this.setReply(key, reply, true);
+      }
+      // Documento novo ou pergunta mudam a ordem (e às vezes o nome) das conversas.
+      if (reply.kind === 'simplification' ? reply.documentId !== null : true) {
+        const refreshing = this.conversations.refresh();
+        // Na conversa nova, espera a lista chegar para trocar o item provisório
+        // pelo verdadeiro sem o menu "piscar".
+        if (createsConversation) {
+          await refreshing;
+        }
       }
     } catch (error) {
       if (generation === this.generation) {
         this.setReply(key, { kind: 'error', error: apiErrorInfo(error) });
+      }
+    } finally {
+      if (createsConversation) {
+        this.conversations.finishCreating();
       }
     }
   }

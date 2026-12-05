@@ -1,7 +1,14 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { fakeLogin } from '../testing/fake-login';
-import { apiError, FakeHistoryApi, FakeSimplifyApi } from '../testing/fakes';
+import { SimplifyResponse } from './core/simplify-api';
+import {
+  apiError,
+  deferred,
+  FakeHistoryApi,
+  FakeSimplifyApi,
+  simplification,
+} from '../testing/fakes';
 import { App } from './app';
 import { routes } from './app.routes';
 import { AuthApi } from './core/auth-api';
@@ -11,11 +18,13 @@ import { SimplifyApi } from './core/simplify-api';
 
 describe('App', () => {
   let history: FakeHistoryApi;
+  let simplify: FakeSimplifyApi;
   let deleteAccount: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
     localStorage.clear();
     history = new FakeHistoryApi();
+    simplify = new FakeSimplifyApi();
     history.conversationList = [
       { id: 'c1', title: 'Contrato de locação', createdAt: '2026-12-01', updatedAt: '2026-12-01' },
       { id: 'c2', title: 'Notificação de despejo', createdAt: '2026-12-02', updatedAt: '2026-12-03' },
@@ -26,7 +35,7 @@ describe('App', () => {
       providers: [
         provideRouter(routes),
         { provide: HistoryApi, useValue: history },
-        { provide: SimplifyApi, useValue: new FakeSimplifyApi() },
+        { provide: SimplifyApi, useValue: simplify },
         { provide: AuthApi, useValue: { deleteAccount } },
       ],
     }).compileComponents();
@@ -70,6 +79,44 @@ describe('App', () => {
     expect(titles).toEqual(['Notificação de despejo', 'Contrato de locação']);
     expect(page.querySelector('.conversation-list a')?.getAttribute('href')).toBe('/c/c2');
     expect(page.querySelector('.avatar')?.textContent?.trim()).toBe('A');
+  });
+
+  it('ao enviar o primeiro documento, a conversa aparece no menu na hora', async () => {
+    TestBed.inject(Session).start(fakeLogin());
+    const pending = deferred<SimplifyResponse>();
+    simplify.next = () => pending.promise;
+    const fixture = TestBed.createComponent(App);
+    await TestBed.inject(Router).navigateByUrl('/');
+    const settle = async () => {
+      await new Promise((resolve) => setTimeout(resolve));
+      await fixture.whenStable();
+    };
+    await settle();
+    const page = fixture.nativeElement as HTMLElement;
+    const menuItems = () =>
+      [...page.querySelectorAll('.conversation-list li')].map((li) => li.textContent?.trim());
+
+    const textarea = page.querySelector('textarea')!;
+    textarea.value = 'Contrato de aluguel...';
+    textarea.dispatchEvent(new Event('input'));
+    await settle();
+    page.querySelector('app-composer form')!.dispatchEvent(new Event('submit'));
+    await settle();
+
+    // Ainda traduzindo: a conversa provisória já está no topo do menu.
+    expect(menuItems()[0]).toContain('Nova conversa');
+
+    history.conversationList = [
+      { id: 'c3', title: 'Contrato de aluguel', createdAt: '2026-12-05', updatedAt: '2026-12-05' },
+      ...history.conversationList,
+    ];
+    pending.resolve({ ...simplification(), documentId: 'd1', conversationId: 'c3' });
+    await settle();
+    await settle();
+
+    // Tradução pronta: a provisória dá lugar à conversa de verdade.
+    expect(menuItems()).not.toContain('Nova conversa');
+    expect(menuItems()[0]).toBe('Contrato de aluguel');
   });
 
   it('sair pelo perfil encerra a sessão e volta a mostrar o convite', async () => {

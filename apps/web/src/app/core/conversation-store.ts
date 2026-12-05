@@ -13,6 +13,12 @@ export class ConversationStore {
 
   readonly conversations = signal<Conversation[]>([]);
   readonly loadFailed = signal(false);
+  /**
+   * true enquanto o primeiro documento de uma conversa nova está sendo traduzido.
+   * A API só cria a conversa quando a tradução termina; até lá, o menu mostra
+   * uma "Nova conversa" provisória, para a pessoa ver na hora que a pasta existe.
+   */
+  readonly creating = signal(false);
 
   constructor() {
     effect(() => {
@@ -34,6 +40,17 @@ export class ConversationStore {
     } catch {
       this.loadFailed.set(true);
     }
+  }
+
+  /** Só faz sentido para quem tem conta: sem conta, nada é salvo. */
+  beginCreating(): void {
+    if (this.session.isLoggedIn()) {
+      this.creating.set(true);
+    }
+  }
+
+  finishCreating(): void {
+    this.creating.set(false);
   }
 
   find(conversationId: string | null): Conversation | undefined {

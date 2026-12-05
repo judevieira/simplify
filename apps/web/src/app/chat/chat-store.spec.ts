@@ -19,17 +19,26 @@ describe('ChatStore', () => {
   let simplify: FakeSimplifyApi;
   let history: FakeHistoryApi;
   let refreshes: number;
+  let creating: string[];
 
   beforeEach(() => {
     localStorage.clear();
     simplify = new FakeSimplifyApi();
     history = new FakeHistoryApi();
     refreshes = 0;
+    creating = [];
     TestBed.configureTestingModule({
       providers: [
         { provide: SimplifyApi, useValue: simplify },
         { provide: HistoryApi, useValue: history },
-        { provide: ConversationStore, useValue: { refresh: async () => void refreshes++ } },
+        {
+          provide: ConversationStore,
+          useValue: {
+            refresh: async () => void refreshes++,
+            beginCreating: () => creating.push('início'),
+            finishCreating: () => creating.push('fim'),
+          },
+        },
       ],
     });
     store = TestBed.inject(ChatStore);
@@ -72,6 +81,35 @@ describe('ChatStore', () => {
     expect(store.conversationId()).toBe('conv-1');
     expect(store.hasSavedDocument()).toBe(true);
     expect(refreshes).toBe(1);
+  });
+
+  it('primeiro documento: avisa o menu na hora e encerra quando a resposta chega', async () => {
+    const pending = deferred<SimplifyResponse>();
+    simplify.next = () => pending.promise;
+
+    const sending = store.sendText('texto');
+    expect(creating).toEqual(['início']);
+
+    pending.resolve(saved('conv-1'));
+    await sending;
+    expect(creating).toEqual(['início', 'fim']);
+  });
+
+  it('se a tradução falhar, a conversa provisória some', async () => {
+    simplify.next = async () => {
+      throw apiError(503, 'AI_UNAVAILABLE', 'fora do ar');
+    };
+    await store.sendText('texto');
+    expect(creating).toEqual(['início', 'fim']);
+  });
+
+  it('documento numa conversa que já existe não cria conversa provisória', async () => {
+    simplify.next = async () => saved('conv-1');
+    await store.sendText('primeiro');
+    creating = [];
+    await store.sendText('segundo');
+    await store.ask('pergunta');
+    expect(creating).toEqual([]);
   });
 
   it('com a conversa aberta, o próximo documento vai para ela', async () => {
