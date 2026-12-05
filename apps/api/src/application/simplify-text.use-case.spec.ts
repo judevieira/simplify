@@ -1,4 +1,8 @@
-import { AI_DISCLAIMER, SimplificationResult } from '@simplify/shared';
+import {
+  AI_DISCLAIMER,
+  ClarificationResult,
+  SimplificationResult,
+} from '@simplify/shared';
 import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
 import { TranslationCacheRepository } from '../domain/cache/translation-cache.repository';
 import { CharacterCounter } from '../domain/metrics/character-counter';
@@ -19,6 +23,10 @@ class FakeAIEngine extends AIEngineStrategy {
     this.receivedText = anonymizedText;
     this.calls++;
     return Promise.resolve(this.answer);
+  }
+
+  clarify(): Promise<ClarificationResult> {
+    throw new Error('não usado');
   }
 }
 

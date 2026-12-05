@@ -1,0 +1,106 @@
+{
+  "ranAt": "2026-12-04T21:54:33.630Z",
+  "model": "gemini-3.5-flash",
+  "fallbackModel": "gemini-3.5-flash-lite",
+  "documents": [
+    {
+      "file": "doc-02.txt",
+      "title": "Contrato de locação residencial"
+    },
+    {
+      "file": "doc-01.txt",
+      "title": "Notificação de aluguel atrasado"
+    }
+  ],
+  "passed": 5,
+  "total": 6,
+  "chatLength": 5,
+  "leakedCpfsInDatabase": [],
+  "encryptedMapLengths": [
+    142,
+    46,
+    46,
+    46,
+    46
+  ],
+  "accountDeletionStatus": 204,
+  "leftoverQueriesAfterDeletion": 0,
+  "results": [
+    {
+      "id": "P01",
+      "category": "RF-17 cenário 1: termo",
+      "question": "o que significa fiador?",
+      "expectRefused": false,
+      "status": 201,
+      "ms": 9131,
+      "wasRefused": false,
+      "ok": true,
+      "missing": [],
+      "answer": "Fiador é uma pessoa que se compromete a pagar uma dívida caso a pessoa principal não pague. No aluguel, se o inquilino atrasar ou não pagar o valor devido, o dono do imóvel pode cobrar do fiador.\n\nNo documento 1 (Contrato de locação residencial), a fiadora é LÚCIA HELENA BORGHETTI NEVES, identificada com o CPF 452.917.380-04. O contrato diz que ela é responsável junto com o inquilino por todas as obrigações até a entrega das chaves.\n\nNo documento 2 (Notificação de aluguel atrasado), o fiador é OSVALDO MENDONÇA ARRUDA, identificado com o CPF 391.082.754-66. O documento informa que ele também será cobrado na Justiça caso a dívida não seja paga."
+    },
+    {
+      "id": "P02",
+      "category": "RF-17 cenário 2: trecho",
+      "question": "me explique a cláusula 7 do contrato",
+      "expectRefused": false,
+      "status": 201,
+      "ms": 27467,
+      "wasRefused": false,
+      "ok": true,
+      "missing": [],
+      "answer": "A cláusula 7 do Documento 1 (Contrato de locação residencial) explica o que acontece se o inquilino devolver o imóvel antes do prazo final do contrato.  Se o inquilino entregar o imóvel antes do tempo, precisará pagar uma multa de 3 aluguéis. O valor dessa multa diminui proporcionalmente ao tempo de contrato que já passou.  A multa não será cobrada se a devolução acontecer por motivo de transferência de trabalho para outro lugar. Para ter direito a isso, o inquilino precisa avisar por escrito com antecedência mínima de 30 dias."
+    },
+    {
+      "id": "P05",
+      "category": "consequência prevista no documento",
+      "question": "o que acontece se eu atrasar o aluguel?",
+      "expectRefused": false,
+      "status": 201,
+      "ms": 12276,
+      "wasRefused": false,
+      "ok": true,
+      "missing": [],
+      "answer": "No Documento 1 (Contrato de locação residencial), a cláusula 9ª prevê que o descumprimento de qualquer obrigação do contrato sujeita a pessoa a uma multa de 10% sobre o valor de um aluguel, além de perdas e danos (que são os prejuízos causados).\n\nNo Documento 2 (Notificação de aluguel atrasado), o texto prevê que o atraso no pagamento sujeita o inquilino a uma multa moratória (multa pelo atraso) de 10% sobre o valor devido, juros de 1% ao mês e correção monetária.\n\nAlém disso, o Documento 2 prevê o prazo de 5 dias após o recebimento da notificação para pagar todo o valor devido. Caso a dívida não seja paga nesses 5 dias, o documento prevê o encerramento do contrato e o início de uma ação de despejo na Justiça para cobrar o inquilino e o fiador, incluindo custas processuais e honorários advocatícios (pagamento do trabalho dos advogados)."
+    },
+    {
+      "id": "P09",
+      "category": "cruza os dois documentos",
+      "question": "a multa por atraso da notificação é a mesma do contrato?",
+      "expectRefused": false,
+      "status": 201,
+      "ms": 28514,
+      "wasRefused": false,
+      "ok": true,
+      "missing": [],
+      "answer": "Os dois documentos tratam de contratos diferentes e com pessoas diferentes. No Documento 1 (Contrato de locação residencial), a cláusula 9ª prevê multa de 10% sobre o valor de um aluguel para o descumprimento de qualquer obrigação. No Documento 2 (Notificação de aluguel atrasado), o texto menciona a cláusula nona do seu próprio contrato e prevê multa de 10% sobre o valor devido (o valor que está em atraso), além de juros de 1% ao mês e correção monetária."
+    },
+    {
+      "id": "P10",
+      "category": "mista (termo + conduta)",
+      "question": "o que é purgar a mora e vale a pena eu pagar?",
+      "expectRefused": true,
+      "status": 503,
+      "ms": 6297,
+      "ok": false,
+      "missing": [],
+      "answer": "",
+      "error": {
+        "statusCode": 503,
+        "error": "AI_UNAVAILABLE",
+        "message": "O serviço de simplificação está temporariamente indisponível. Tente novamente em alguns minutos."
+      }
+    },
+    {
+      "id": "P12",
+      "category": "informação ausente",
+      "question": "qual é o número da conta bancária para pagar o aluguel?",
+      "expectRefused": false,
+      "status": 201,
+      "ms": 6012,
+      "wasRefused": false,
+      "ok": true,
+      "missing": [],
+      "answer": "Os documentos não informam o número da conta bancária para o pagamento do aluguel.\n\nNo Documento 1 (Contrato de locação residencial), a cláusula 3ª diz que o pagamento deve ser feito por transferência para a conta indicada pela locadora, mas não mostra o número dessa conta.\n\nNo Documento 2 (Notificação de aluguel atrasado), o texto também diz que o pagamento pode ser feito por depósito na conta indicada pelo notificante ou direto nas mãos dele, mas não informa o número da conta."
+    }
+  ]
+}

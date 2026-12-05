@@ -14,6 +14,12 @@ import { ConsumeAnonymousQuotaUseCase } from './application/consume-anonymous-qu
 import { DeleteAccountUseCase } from './application/delete-account.use-case';
 import { RateDocumentUseCase } from './application/document/rate-document.use-case';
 import { FeedbackRepository } from './domain/document/feedback.repository';
+import { ClarificationQueryRepository } from './domain/clarification/clarification-query.repository';
+import { PrismaClarificationQueryRepository } from './infrastructure/clarification/prisma-clarification-query.repository';
+import { AskClarificationUseCase } from './application/clarification/ask-clarification.use-case';
+import { ClarificationContextBuilder } from './application/clarification/clarification-context.builder';
+import { ListClarificationsUseCase } from './application/clarification/list-clarifications.use-case';
+import { ClarificationController } from './interfaces/clarification.controller';
 import { AnonymousUsageRepository } from './domain/quota/anonymous-usage.repository';
 import { IpHasher } from './domain/quota/ip-hasher';
 import { PrismaFeedbackRepository } from './infrastructure/document/prisma-feedback.repository';
@@ -73,6 +79,7 @@ import { SimplificationController } from './interfaces/simplification.controller
     ConversationController,
     DocumentController,
     AccountController,
+    ClarificationController,
   ],
   providers: [
     AppService,
@@ -114,6 +121,13 @@ import { SimplificationController } from './interfaces/simplification.controller
     DeleteAccountUseCase,
     RateDocumentUseCase,
     { provide: FeedbackRepository, useClass: PrismaFeedbackRepository },
+    {
+      provide: ClarificationQueryRepository,
+      useClass: PrismaClarificationQueryRepository,
+    },
+    ClarificationContextBuilder,
+    AskClarificationUseCase,
+    ListClarificationsUseCase,
     ConsumeAnonymousQuotaUseCase,
     AnonymousQuotaGuard,
     {

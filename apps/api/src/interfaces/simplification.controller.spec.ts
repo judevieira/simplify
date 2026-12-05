@@ -5,6 +5,7 @@ import {
   SavedSimplificationResponse,
   SimplificationResponse,
   SimplificationResult,
+  ClarificationResult,
 } from '@simplify/shared';
 import request from 'supertest';
 import { App } from 'supertest/types';
@@ -62,6 +63,10 @@ class FakeAIEngine extends AIEngineStrategy {
     return this.answer instanceof Error
       ? Promise.reject(this.answer)
       : Promise.resolve(this.answer);
+  }
+
+  clarify(): Promise<ClarificationResult> {
+    throw new Error('não usado');
   }
 }
 

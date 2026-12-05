@@ -8,6 +8,8 @@ import {
 } from '@nestjs/common';
 import { Response } from 'express';
 import { AIEngineUnavailableError } from '../domain/ai/ai-engine-unavailable.error';
+import { EmptyConversationError } from '../domain/clarification/empty-conversation.error';
+import { InvalidQuestionError } from '../domain/clarification/invalid-question.error';
 import { ConversationNotFoundError } from '../domain/conversation/conversation-not-found.error';
 import { InvalidConversationTitleError } from '../domain/conversation/invalid-conversation-title.error';
 import { DocumentNotFoundError } from '../domain/document/document-not-found.error';
@@ -104,6 +106,16 @@ const ERROR_RESPONSES: ErrorResponse[] = [
     errorClass: DailyLimitReachedError,
     status: HttpStatus.TOO_MANY_REQUESTS,
     code: 'DAILY_LIMIT_REACHED',
+  },
+  {
+    errorClass: InvalidQuestionError,
+    status: HttpStatus.BAD_REQUEST,
+    code: 'INVALID_QUESTION',
+  },
+  {
+    errorClass: EmptyConversationError,
+    status: HttpStatus.UNPROCESSABLE_ENTITY,
+    code: 'EMPTY_CONVERSATION',
   },
 ];
 

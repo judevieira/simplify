@@ -1,7 +1,9 @@
 import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SimplificationResult } from '@simplify/shared';
+import { ClarificationResult, SimplificationResult } from '@simplify/shared';
 import { AIEngineUnavailableError } from '../../domain/ai/ai-engine-unavailable.error';
+import { ClarificationContext } from '../../domain/ai/clarification-context';
+import { CLARIFICATION_INSTRUCTION } from './gemini-clarification.prompt';
 import { GeminiEngine } from './gemini.engine';
 
 const RESULT: SimplificationResult = {
@@ -135,5 +137,77 @@ describe('GeminiEngine', () => {
     await expect(engine.simplify('texto')).rejects.toBeInstanceOf(
       AIEngineUnavailableError,
     );
+  });
+
+  describe('clarify', () => {
+    const CONTEXT: ClarificationContext = {
+      documents: [
+        { title: 'Contrato de aluguel', text: 'O locatário pagará.' },
+      ],
+      history: [],
+      question: 'o que é locatário?',
+    };
+    const ANSWER: ClarificationResult = {
+      wasRefused: false,
+      answer: 'Locatário é quem aluga o imóvel.',
+    };
+
+    function sentBody(callIndex: number): {
+      systemInstruction: { parts: { text: string }[] };
+      contents: { parts: { text: string }[] }[];
+    } {
+      const init = fetchMock.mock.calls[callIndex][1];
+      return JSON.parse(init?.body as string) as ReturnType<typeof sentBody>;
+    }
+
+    it('envia o prompt de esclarecimento e o contexto montado com tags', async () => {
+      fetchMock.mockResolvedValueOnce(geminiAnswer(ANSWER));
+
+      await expect(engine.clarify(CONTEXT)).resolves.toEqual(ANSWER);
+
+      const body = sentBody(0);
+      expect(body.systemInstruction.parts[0].text).toBe(
+        CLARIFICATION_INSTRUCTION,
+      );
+      expect(body.contents[0].parts[0].text).toContain(
+        '<pergunta>o que é locatário?</pergunta>',
+      );
+    });
+
+    it('devolve a recusa marcada pela IA', async () => {
+      const refusal = { wasRefused: true, answer: 'Procure a Defensoria.' };
+      fetchMock.mockResolvedValueOnce(geminiAnswer(refusal));
+
+      await expect(engine.clarify(CONTEXT)).resolves.toEqual(refusal);
+    });
+
+    it('usa o modelo reserva quando a resposta vem vazia', async () => {
+      fetchMock
+        .mockResolvedValueOnce(geminiAnswer({ wasRefused: false, answer: ' ' }))
+        .mockResolvedValueOnce(geminiAnswer(ANSWER));
+
+      await expect(engine.clarify(CONTEXT)).resolves.toEqual(ANSWER);
+      expect(calledUrl(1)).toContain('modelo-reserva');
+    });
+
+    it('lança AIEngineUnavailableError quando os dois modelos devolvem formato errado', async () => {
+      fetchMock
+        .mockResolvedValueOnce(geminiAnswer({ answer: 'sem wasRefused' }))
+        .mockResolvedValueOnce(geminiAnswer({ wasRefused: 'não' }));
+
+      await expect(engine.clarify(CONTEXT)).rejects.toBeInstanceOf(
+        AIEngineUnavailableError,
+      );
+    });
+
+    it('converte "\\n" escrito como texto em quebra de linha na resposta', async () => {
+      fetchMock.mockResolvedValueOnce(
+        geminiAnswer({ wasRefused: false, answer: 'Um.\\n\\nDois.' }),
+      );
+
+      const result = await engine.clarify(CONTEXT);
+
+      expect(result.answer).toBe('Um.\n\nDois.');
+    });
   });
 });

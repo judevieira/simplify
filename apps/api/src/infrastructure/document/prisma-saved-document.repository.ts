@@ -42,6 +42,16 @@ export class PrismaSavedDocumentRepository extends SavedDocumentRepository {
     });
   }
 
+  async findAllByConversation(
+    conversationId: string,
+  ): Promise<SavedDocument[]> {
+    const rows = await this.prisma.document.findMany({
+      where: { conversationId },
+      orderBy: { createdAt: 'asc' },
+    });
+    return rows.map((row) => this.toDomain(row));
+  }
+
   async findByIdForUser(
     id: string,
     userId: string,

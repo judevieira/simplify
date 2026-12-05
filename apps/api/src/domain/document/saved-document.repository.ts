@@ -9,6 +9,9 @@ export abstract class SavedDocumentRepository {
   abstract listByConversation(
     conversationId: string,
   ): Promise<SavedDocumentSummary[]>;
+  abstract findAllByConversation(
+    conversationId: string,
+  ): Promise<SavedDocument[]>;
   abstract findByIdForUser(
     id: string,
     userId: string,

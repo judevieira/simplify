@@ -1,8 +1,14 @@
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { SimplificationResult } from '@simplify/shared';
+import { ClarificationResult, SimplificationResult } from '@simplify/shared';
 import { AIEngineUnavailableError } from '../../domain/ai/ai-engine-unavailable.error';
 import { AIEngineStrategy } from '../../domain/ai/ai-engine.strategy';
+import { ClarificationContext } from '../../domain/ai/clarification-context';
+import { buildClarificationMessage } from './clarification-message';
+import {
+  CLARIFICATION_INSTRUCTION,
+  CLARIFICATION_SCHEMA,
+} from './gemini-clarification.prompt';
 import { RESPONSE_SCHEMA, SYSTEM_INSTRUCTION } from './gemini.prompt';
 
 const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
@@ -14,6 +20,12 @@ interface GeminiResponse {
       parts?: { text?: string; thought?: boolean }[];
     };
   }[];
+}
+
+interface GeminiRequest {
+  systemInstruction: string;
+  responseSchema: object;
+  userText: string;
 }
 
 @Injectable()
@@ -34,9 +46,22 @@ export class GeminiEngine extends AIEngineStrategy {
     );
   }
 
-  async simplify(anonymizedText: string): Promise<SimplificationResult> {
+  simplify(anonymizedText: string): Promise<SimplificationResult> {
+    return this.withFallback((model) =>
+      this.simplifyWith(model, anonymizedText),
+    );
+  }
+
+  clarify(context: ClarificationContext): Promise<ClarificationResult> {
+    const userText = buildClarificationMessage(context);
+    return this.withFallback((model) => this.clarifyWith(model, userText));
+  }
+
+  private async withFallback<T>(
+    call: (model: string) => Promise<T>,
+  ): Promise<T> {
     try {
-      return await this.callModel(this.primaryModel, anonymizedText);
+      return await call(this.primaryModel);
     } catch (primaryError) {
       this.logger.warn(
         `Modelo principal falhou (${this.errorMessage(primaryError)}). Tentando o reserva: ${this.fallbackModel}`,
@@ -44,7 +69,7 @@ export class GeminiEngine extends AIEngineStrategy {
     }
 
     try {
-      return await this.callModel(this.fallbackModel, anonymizedText);
+      return await call(this.fallbackModel);
     } catch (fallbackError) {
       throw new AIEngineUnavailableError(
         `Os modelos principal e reserva falharam. Último erro: ${this.errorMessage(fallbackError)}`,
@@ -52,10 +77,44 @@ export class GeminiEngine extends AIEngineStrategy {
     }
   }
 
-  private async callModel(
+  private async simplifyWith(
     model: string,
     anonymizedText: string,
   ): Promise<SimplificationResult> {
+    const result = await this.requestJson(model, {
+      systemInstruction: SYSTEM_INSTRUCTION,
+      responseSchema: RESPONSE_SCHEMA,
+      userText: anonymizedText,
+    });
+    if (!this.isSimplificationResult(result)) {
+      throw new Error(`${model} devolveu um JSON fora do formato esperado`);
+    }
+    result.citizenTranslation = this.normalizeLineBreaks(
+      result.citizenTranslation,
+    );
+    return result;
+  }
+
+  private async clarifyWith(
+    model: string,
+    userText: string,
+  ): Promise<ClarificationResult> {
+    const result = await this.requestJson(model, {
+      systemInstruction: CLARIFICATION_INSTRUCTION,
+      responseSchema: CLARIFICATION_SCHEMA,
+      userText,
+    });
+    if (!this.isClarificationResult(result)) {
+      throw new Error(`${model} devolveu um JSON fora do formato esperado`);
+    }
+    result.answer = this.normalizeLineBreaks(result.answer);
+    return result;
+  }
+
+  private async requestJson(
+    model: string,
+    request: GeminiRequest,
+  ): Promise<unknown> {
     const response = await fetch(`${API_URL}/${model}:generateContent`, {
       method: 'POST',
       headers: {
@@ -63,11 +122,11 @@ export class GeminiEngine extends AIEngineStrategy {
         'x-goog-api-key': this.apiKey,
       },
       body: JSON.stringify({
-        systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-        contents: [{ role: 'user', parts: [{ text: anonymizedText }] }],
+        systemInstruction: { parts: [{ text: request.systemInstruction }] },
+        contents: [{ role: 'user', parts: [{ text: request.userText }] }],
         generationConfig: {
           responseMimeType: 'application/json',
-          responseSchema: RESPONSE_SCHEMA,
+          responseSchema: request.responseSchema,
         },
       }),
       signal: AbortSignal.timeout(this.timeoutMs),
@@ -84,14 +143,7 @@ export class GeminiEngine extends AIEngineStrategy {
       .map((part) => part.text)
       .join('');
 
-    const result: unknown = JSON.parse(answerText);
-    if (!this.isSimplificationResult(result)) {
-      throw new Error(`${model} devolveu um JSON fora do formato esperado`);
-    }
-    result.citizenTranslation = this.normalizeLineBreaks(
-      result.citizenTranslation,
-    );
-    return result;
+    return JSON.parse(answerText) as unknown;
   }
 
   private isSimplificationResult(
@@ -108,6 +160,18 @@ export class GeminiEngine extends AIEngineStrategy {
       Array.isArray(candidate.actionsAndDeadlines) &&
       Array.isArray(candidate.glossary) &&
       (candidate.subject === undefined || typeof candidate.subject === 'string')
+    );
+  }
+
+  private isClarificationResult(value: unknown): value is ClarificationResult {
+    if (typeof value !== 'object' || value === null) {
+      return false;
+    }
+    const candidate = value as Record<string, unknown>;
+    return (
+      typeof candidate.wasRefused === 'boolean' &&
+      typeof candidate.answer === 'string' &&
+      candidate.answer.trim() !== ''
     );
   }
 

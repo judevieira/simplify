@@ -1,5 +1,16 @@
-import { AI_DISCLAIMER, SimplificationResult } from '@simplify/shared';
+import {
+  AI_DISCLAIMER,
+  ClarificationResult,
+  SimplificationResult,
+} from '@simplify/shared';
 import { SimplificationOutcome } from '../application/simplification-outcome';
+import { AIEngineStrategy } from '../domain/ai/ai-engine.strategy';
+import { ClarificationContext } from '../domain/ai/clarification-context';
+import {
+  ClarificationQuery,
+  NewClarificationQuery,
+} from '../domain/clarification/clarification-query';
+import { ClarificationQueryRepository } from '../domain/clarification/clarification-query.repository';
 import { Conversation } from '../domain/conversation/conversation';
 import { ConversationRepository } from '../domain/conversation/conversation.repository';
 import { TokenService } from '../domain/auth/token-service';
@@ -65,6 +76,12 @@ export class InMemoryDocuments extends SavedDocumentRepository {
           inputType,
           createdAt,
         })),
+    );
+  }
+
+  findAllByConversation(conversationId: string): Promise<SavedDocument[]> {
+    return Promise.resolve(
+      this.items.filter((d) => d.conversationId === conversationId),
     );
   }
 
@@ -215,6 +232,81 @@ export class InMemoryAnonymousUsage extends AnonymousUsageRepository {
 export class FakeIpHasher extends IpHasher {
   hash(ip: string): string {
     return `hash(${ip})`;
+  }
+}
+
+export class InMemoryClarificationQueries extends ClarificationQueryRepository {
+  readonly items: ClarificationQuery[] = [];
+
+  create(query: NewClarificationQuery): Promise<ClarificationQuery> {
+    const saved = {
+      ...query,
+      id: `query-${this.items.length + 1}`,
+      createdAt: new Date(),
+    };
+    this.items.push(saved);
+    return Promise.resolve(saved);
+  }
+
+  listByConversation(conversationId: string): Promise<ClarificationQuery[]> {
+    return Promise.resolve(
+      this.items.filter((q) => q.conversationId === conversationId),
+    );
+  }
+
+  async listRecent(
+    conversationId: string,
+    limit: number,
+  ): Promise<ClarificationQuery[]> {
+    const all = await this.listByConversation(conversationId);
+    return all.slice(-limit);
+  }
+}
+
+export function documentWith(
+  conversationId: string,
+  title: string,
+  anonymizedSourceText: string,
+  map: Record<string, string>,
+  encryptor: DataEncryptor,
+): NewSavedDocument {
+  return {
+    conversationId,
+    title,
+    inputType: 'TEXT',
+    translationPayload: {
+      isJuridico: true,
+      citizenTranslation: '',
+      executiveSummary: '',
+      actionsAndDeadlines: [],
+      glossary: [],
+    },
+    anonymizationMap: encryptor.encrypt(JSON.stringify(map)),
+    anonymizedSourceText,
+    wasCacheHit: false,
+    processingTimeMs: null,
+    originalChars: 0,
+    simplifiedChars: 0,
+    readabilityScore: null,
+  };
+}
+
+export class FakeClarifyingAI extends AIEngineStrategy {
+  answer: ClarificationResult | Error = {
+    wasRefused: false,
+    answer: 'Resposta da IA.',
+  };
+  readonly received: ClarificationContext[] = [];
+
+  simplify(): Promise<SimplificationResult> {
+    throw new Error('não usado');
+  }
+
+  clarify(context: ClarificationContext): Promise<ClarificationResult> {
+    this.received.push(context);
+    return this.answer instanceof Error
+      ? Promise.reject(this.answer)
+      : Promise.resolve(this.answer);
   }
 }
 
