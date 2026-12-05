@@ -8,6 +8,7 @@ import {
   Json,
 } from '@simplify/shared';
 import { firstValueFrom } from 'rxjs';
+import { apiUrl } from './api-url';
 
 export type Conversation = Json<ConversationView>;
 export type SavedDocument = Json<DocumentView>;
@@ -19,40 +20,40 @@ export class HistoryApi {
   private readonly http = inject(HttpClient);
 
   conversations(): Promise<Conversation[]> {
-    return firstValueFrom(this.http.get<Conversation[]>('/api/conversas'));
+    return firstValueFrom(this.http.get<Conversation[]>(apiUrl('/conversas')));
   }
 
   rename(conversationId: string, title: string): Promise<Conversation> {
     return firstValueFrom(
-      this.http.patch<Conversation>(`/api/conversas/${conversationId}`, { title }),
+      this.http.patch<Conversation>(apiUrl(`/conversas/${conversationId}`), { title }),
     );
   }
 
   documents(conversationId: string): Promise<Json<DocumentSummary>[]> {
     return firstValueFrom(
-      this.http.get<Json<DocumentSummary>[]>(`/api/conversas/${conversationId}/documentos`),
+      this.http.get<Json<DocumentSummary>[]>(apiUrl(`/conversas/${conversationId}/documentos`)),
     );
   }
 
   document(documentId: string): Promise<SavedDocument> {
-    return firstValueFrom(this.http.get<SavedDocument>(`/api/documentos/${documentId}`));
+    return firstValueFrom(this.http.get<SavedDocument>(apiUrl(`/documentos/${documentId}`)));
   }
 
   rate(documentId: string, isPositive: boolean): Promise<void> {
     return firstValueFrom(
-      this.http.put<void>(`/api/documentos/${documentId}/feedback`, { isPositive }),
+      this.http.put<void>(apiUrl(`/documentos/${documentId}/feedback`), { isPositive }),
     );
   }
 
   questions(conversationId: string): Promise<Clarification[]> {
     return firstValueFrom(
-      this.http.get<Clarification[]>(`/api/conversas/${conversationId}/perguntas`),
+      this.http.get<Clarification[]>(apiUrl(`/conversas/${conversationId}/perguntas`)),
     );
   }
 
   ask(conversationId: string, question: string): Promise<Clarification> {
     return firstValueFrom(
-      this.http.post<Clarification>(`/api/conversas/${conversationId}/perguntas`, { question }),
+      this.http.post<Clarification>(apiUrl(`/conversas/${conversationId}/perguntas`), { question }),
     );
   }
 }

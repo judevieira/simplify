@@ -12,4 +12,7 @@ export abstract class TranslationCacheRepository {
     anonymizedSourceText: string,
     result: SimplificationResult,
   ): Promise<void>;
+
+  /** Apaga as entradas vencidas até `now` e devolve quantas foram apagadas. */
+  abstract deleteExpired(now: Date): Promise<number>;
 }

@@ -1,6 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { JwtModule } from '@nestjs/jwt';
+import { ScheduleModule } from '@nestjs/schedule';
+import { PurgeExpiredCacheUseCase } from './application/cache/purge-expired-cache.use-case';
+import { CacheCleanupJob } from './infrastructure/cache/cache-cleanup.job';
+import { DatabaseProbe } from './domain/health/database-probe';
+import { PrismaDatabaseProbe } from './infrastructure/health/prisma-database-probe';
+import { HealthController } from './interfaces/health.controller';
 import { AppController } from './interfaces/app.controller';
 import { AppService } from './application/app.service';
 import { CreateConversationUseCase } from './application/conversation/create-conversation.use-case';
@@ -64,6 +70,7 @@ import { SimplificationController } from './interfaces/simplification.controller
 @Module({
   imports: [
     ConfigModule.forRoot({ isGlobal: true }),
+    ScheduleModule.forRoot(),
     JwtModule.registerAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => ({
@@ -74,6 +81,7 @@ import { SimplificationController } from './interfaces/simplification.controller
   ],
   controllers: [
     AppController,
+    HealthController,
     SimplificationController,
     AuthController,
     ConversationController,
@@ -83,6 +91,9 @@ import { SimplificationController } from './interfaces/simplification.controller
   ],
   providers: [
     AppService,
+    { provide: DatabaseProbe, useClass: PrismaDatabaseProbe },
+    PurgeExpiredCacheUseCase,
+    CacheCleanupJob,
     SimplifyTextUseCase,
     SimplifyDocumentUseCase,
     PrismaService,

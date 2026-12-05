@@ -55,4 +55,11 @@ export class PrismaTranslationCacheRepository extends TranslationCacheRepository
       },
     });
   }
+
+  async deleteExpired(now: Date): Promise<number> {
+    const { count } = await this.prisma.translationCache.deleteMany({
+      where: { expiresAt: { lte: now } },
+    });
+    return count;
+  }
 }

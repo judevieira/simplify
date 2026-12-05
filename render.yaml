@@ -1,0 +1,39 @@
+# API do Simplify no Render (Blueprint). Guia completo em docs/deploy.md.
+services:
+  - type: web
+    name: simplify-api
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: >-
+      npm ci &&
+      npm run build -w @simplify/shared &&
+      cd apps/api && npx prisma generate && npm run build
+    startCommand: cd apps/api && npx prisma migrate deploy && node dist/main
+    healthCheckPath: /saude
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      # Preenchidas por você na criação (o Render pergunta):
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      # Geradas pelo Render (valor aleatório de 256 bits em base64).
+      # ATENÇÃO: guarde uma cópia da ENCRYPTION_KEY fora do Render; sem ela,
+      # os documentos salvos não abrem com os dados pessoais originais.
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        generateValue: true
+      - key: IP_HASH_SECRET
+        generateValue: true
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_FALLBACK_MODEL
+        value: gemini-3.5-flash-lite
+      # O Render fica na frente da API como proxy; 1 = ler o IP real do visitante.
+      - key: TRUST_PROXY
+        value: "1"

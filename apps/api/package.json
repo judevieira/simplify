@@ -28,6 +28,7 @@
     "@nestjs/core": "^11.0.1",
     "@nestjs/jwt": "^11.0.2",
     "@nestjs/platform-express": "^11.0.1",
+    "@nestjs/schedule": "^12.0.4",
     "@prisma/client": "^6.19.3",
     "@simplify/shared": "^0.0.1",
     "@tesseract.js-data/por": "^1.0.0",

@@ -18,6 +18,7 @@
     "lmdb@3.5.9": true,
     "msgpackr-extract@3.0.7": true,
     "unrs-resolver@1.12.2": true,
-    "tesseract.js": false
+    "tesseract.js": false,
+    "undici": false
   }
 }

@@ -79,6 +79,10 @@ class EmptyCache extends TranslationCacheRepository {
   save(): Promise<void> {
     return Promise.resolve();
   }
+
+  deleteExpired(): Promise<number> {
+    return Promise.resolve(0);
+  }
 }
 
 class FakeDocumentTextExtractor extends DocumentTextExtractor {

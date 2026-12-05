@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { catchError, throwError } from 'rxjs';
+import { apiUrl, isApiUrl } from './api-url';
 import { Session } from './session';
 
 /**
@@ -15,7 +16,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const router = inject(Router);
   const token = session.token();
 
-  const isApiCall = request.url.startsWith('/api/');
+  const isApiCall = isApiUrl(request.url);
   const outgoing =
     token !== null && isApiCall
       ? request.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
@@ -23,7 +24,7 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
 
   return next(outgoing).pipe(
     catchError((error: unknown) => {
-      const isLoginAttempt = request.url.startsWith('/api/auth/');
+      const isLoginAttempt = request.url.startsWith(apiUrl('/auth/'));
       if (
         error instanceof HttpErrorResponse &&
         error.status === 401 &&

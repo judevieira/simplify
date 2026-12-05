@@ -53,6 +53,10 @@ class FakeCache extends TranslationCacheRepository {
     this.savedSourceText = anonymizedSourceText;
     return Promise.resolve();
   }
+
+  deleteExpired(): Promise<number> {
+    return Promise.resolve(0);
+  }
 }
 
 const ANSWER_WITH_MARKER: SimplificationResult = {
