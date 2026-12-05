@@ -1,117 +1,115 @@
 # Simplify
 
-Sistema web que traduz documentos jurídicos para linguagem simples (TCC). O roteiro de fases está em [docs/fases.md](docs/fases.md) e os requisitos em [docs/](docs/).
+**Documentos jurídicos explicados em linguagem simples.**
 
-## Estrutura
+Recebeu um contrato, uma notificação ou uma intimação e não entendeu o que está escrito? Cole o texto ou envie o arquivo, e o Simplify explica, em português do dia a dia, o que o documento diz, o que você precisa fazer e até quando.
 
-```
-apps/api         → backend NestJS
-apps/web         → frontend Angular 22
-packages/shared  → tipos compartilhados entre front e back
-docs/            → requisitos, arquitetura, fases e notas do TCC
-experimentos/    → avaliação dos prompts
-```
+### 👉 [Experimente agora: simplify-lovat.vercel.app](https://simplify-lovat.vercel.app)
 
-## O que instalar
+Funciona no navegador, no computador ou no celular. Não precisa instalar nada nem criar conta.
 
-| Programa | Versão | Para quê |
-|---|---|---|
-| [Node.js](https://nodejs.org) | 26 LTS (mínimo 22.22.3, exigido pelo Angular 22) | rodar o projeto |
-| [Docker Desktop](https://www.docker.com/products/docker-desktop/) | atual | banco PostgreSQL |
-| [Git](https://git-scm.com) | atual | código |
+![Tela inicial do Simplify](docs/imagens/inicio.png)
 
-No Windows, o Docker Desktop pede o WSL 2 na instalação; aceite e reinicie se ele pedir.
+---
 
-## Configuração (primeira vez em uma máquina)
+## Por que o Simplify existe
 
-Rode os comandos na raiz do projeto, na ordem.
+A lei vale para todo mundo, mas a linguagem dos documentos jurídicos não foi feita para todo mundo. Termos como *purgar a mora*, *fiador solidário* ou *perdas e danos* aparecem em contratos de aluguel, cobranças e citações que chegam a pessoas comuns, muitas vezes com prazos curtos e consequências sérias.
 
-### 1. Baixar o código e as dependências
-```
-git clone https://github.com/judevieira/simplify.git
-cd simplify
-npm install
-```
-O npm 11 (que vem com o Node 26) só roda scripts de instalação de pacotes aprovados. A lista aprovada está no `package.json` da raiz (`allowScripts`: esbuild, Prisma e outros com binários nativos). Se o `npm install` avisar de um pacote novo, revise com `npm install-scripts ls` e aprove com `npm install-scripts approve <pacote>`.
+Quem tem menos anos de estudo é justamente quem mais encontra barreiras para entender esses papéis. O Simplify nasceu para diminuir essa distância: não para substituir um advogado, mas para que a pessoa saiba o que tem nas mãos antes de decidir o que fazer.
 
-### 2. Criar o `apps/api/.env`
-O `.env` **não vai para o Git**, porque guarda chaves secretas. Sem ele a API não sobe (para com erro dizendo qual variável falta).
+## O que você recebe
 
-Copie o modelo:
-```
-cp apps/api/.env.example apps/api/.env
-```
+Cada documento volta organizado em quatro partes:
 
-E preencha as variáveis vazias:
-
-| Variável | De onde vem |
+| | |
 |---|---|
-| `GEMINI_API_KEY` | [Google AI Studio](https://aistudio.google.com/apikey) (a mesma chave funciona em qualquer máquina) |
-| `JWT_SECRET` | gerar (comando abaixo) |
-| `ENCRYPTION_KEY` | gerar (comando abaixo); precisa ter 32 bytes em base64 |
-| `IP_HASH_SECRET` | gerar (comando abaixo) |
+| 📄 **Tradução Cidadã Direta** | O documento inteiro reescrito em frases curtas e palavras do dia a dia, sem perder nenhuma obrigação, valor ou prazo |
+| 📝 **Resumo** | A essência em um parágrafo: do que se trata e o que muda na sua vida |
+| ✅ **Ações e Prazos** | A lista do que você precisa fazer e até quando |
+| 📖 **Glossário** | Os termos técnicos que sobraram, cada um com uma explicação simples |
 
-Comando para gerar um valor aleatório (rode uma vez para cada variável):
-```
-node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
-```
+![Um documento traduzido no Simplify](docs/imagens/traducao.png)
 
-`DATABASE_URL`, `GEMINI_MODEL` e `GEMINI_FALLBACK_MODEL` já vêm preenchidas no modelo.
+## Converse com seus documentos
 
-> **Gerar ou copiar?** O banco de cada máquina começa vazio, então gerar chaves novas é seguro. Só é preciso copiar o `.env` antigo se você levar os dados do banco junto: com outra `ENCRYPTION_KEY`, os documentos salvos não abrem com os dados pessoais originais. Para copiar, use um meio privado (pendrive, gerenciador de senhas), nunca o Git.
+Com uma conta gratuita, cada assunto vira uma conversa. Você pode juntar documentos relacionados (o contrato e a notificação de cobrança, por exemplo) e fazer perguntas sobre eles:
 
-### 3. Subir o banco
-Abra o Docker Desktop e espere ele ficar pronto. Depois:
-```
-docker compose up -d
-```
-Na primeira vez o Docker baixa a imagem `postgres:16-alpine` sozinho (cerca de 100 MB). Os dados ficam num volume do Docker, então continuam lá quando o computador reinicia.
+> *"Qual é o valor da multa se eu atrasar o aluguel?"*
+> *"O que significa purgar a mora?"*
+> *"O prazo da notificação é o mesmo do contrato?"*
 
-### 4. Criar as tabelas e o cliente do Prisma
-```
-cd apps/api
-npx prisma migrate deploy
-npx prisma generate
-cd ../..
-```
+O Simplify responde com base no que **os seus documentos** dizem. Se a pergunta pedir uma opinião ("vale a pena pagar?", "vou ganhar a causa?"), ele explica que não pode aconselhar e indica onde buscar ajuda, como a Defensoria Pública.
 
-### 5. Compilar o pacote compartilhado
-```
-npm run build -w @simplify/shared
-```
-A pasta `dist/` dele não vai para o Git; sem esse passo, a API não encontra os tipos. Repita sempre que alterar `packages/shared`.
+![Perguntas sobre os documentos de uma conversa](docs/imagens/perguntas.png)
 
-### 6. Conferir
-```
-npm test -w api
-```
-Devem passar todos os testes da API (296 ao fim da Fase 8). Os testes não usam o banco nem a IA.
+## Seus dados protegidos
 
-```
-npm test -w web -- --watch=false
-```
-Testes do frontend (65 ao fim da Fase 7), sem navegador real (jsdom).
+- **Dados pessoais não saem do servidor.** CPF, RG, CNPJ, CEP, telefone e e-mail são trocados por marcadores *antes* de o texto ir para a inteligência artificial, e devolvidos ao lugar só depois, já no servidor do Simplify. Nos testes, o sistema identificou 95% desses dados, inclusive em formatos variados de diferentes estados.
+- **Sem conta, nada fica salvo no seu nome.**
+- **Com conta, só você vê o seu histórico**, e os dados pessoais ficam guardados com criptografia.
+- **Você pode excluir a conta a qualquer momento**, e tudo o que estiver ligado a ela é apagado na hora.
 
-### 7. Rodar
-Em dois terminais, na raiz:
-```
-npm run start:dev -w api
-npm start -w web
-```
-A API sobe em `http://localhost:3000` e o site em **`http://localhost:4200`**. O site chama a API pelo caminho `/api/...`; o servidor do Angular repassa essas chamadas para a porta 3000 (`apps/web/proxy.conf.json`), então não é preciso configurar CORS para desenvolver.
+Os [Termos de Uso](https://simplify-lovat.vercel.app/termos), em linguagem simples, contam exatamente o que é guardado e o que vai para a IA.
 
-## Dia a dia
+## O que o Simplify não faz
 
-1. Abrir o Docker Desktop e rodar `docker compose up -d`.
-2. `git pull`.
-3. Se o pull trouxe migrations novas (`apps/api/prisma/migrations/`): `npx prisma migrate deploy` e `npx prisma generate` dentro de `apps/api`.
-4. Se o pull mexeu em `package.json`: `npm install`.
-5. Se o pull mexeu em `packages/shared`: `npm run build -w @simplify/shared`.
+Transparência faz parte do produto:
 
-## Problemas conhecidos
+- **Não dá conselho jurídico.** Ele explica o que o documento diz, mas não diz o que você deve fazer nem se uma cláusula é justa.
+- **Pode errar.** As explicações são feitas por inteligência artificial, e todo resultado vem com esse aviso. Confira o documento original antes de tomar qualquer decisão.
+- **Não substitui um advogado nem a Defensoria Pública**, que atende de graça quem não pode pagar.
 
-- **`npm install` dá erro "Cannot read properties of null (reading 'location')"** ao instalar um pacote numa workspace: rode `npm install` puro na raiz primeiro, depois `npm install <pacote> -w api`.
-- **Testes de requisição com `curl` no Git Bash** estragam acentos. Use o PowerShell ou mande o corpo a partir de um arquivo.
-- **Cota gratuita do Gemini** é de cerca de 20 requisições por dia por modelo.
-- **Cota anônima** (2 traduções por dia por IP) vale também em `localhost`. Para testar mais vezes sem conta, crie uma conta ou espere o dia virar (fuso de São Paulo).
-- **Versões fixadas:** manter Prisma `^6`, `@nestjs/config` `^4` e `@nestjs/jwt` `11.0.2` (a v12 quebra o Jest).
+## Como usar
+
+| Sem conta | Com conta gratuita |
+|---|---|
+| Até 2 documentos por dia | Sem limite diário de documentos |
+| Tradução nas quatro partes | Tradução nas quatro partes |
+| Nada fica salvo | Histórico de conversas, de onde você parar |
+| | Perguntas sobre os documentos |
+| | Avaliação de cada explicação (👍 👎) |
+
+Aceita texto colado, **PDF**, **Word (DOCX)** e **fotos do documento (JPG ou PNG)**, até 5 MB. Fotos e PDFs escaneados são lidos por reconhecimento de texto (OCR).
+
+<p align="center"><img src="docs/imagens/celular.png" alt="O Simplify no celular" width="320"></p>
+
+## Resultados
+
+O Simplify foi avaliado durante o desenvolvimento, com medições registradas no repositório:
+
+- **Mais fácil de ler.** No índice de legibilidade Flesch adaptado ao português (quanto maior, mais fácil), as traduções ficaram em torno de **49**, contra **31 e 39** nos contratos e notificações originais usados nos testes.
+- **Fiel ao original.** O texto da IA (o *prompt*) foi escolhido numa avaliação às cegas entre versões, com 12 documentos, em busca de omissões, valores inventados e mudanças de sentido.
+- **Privacidade medida.** **95%** de acerto na detecção de dados pessoais, numa base de teste escrita antes de qualquer ajuste.
+- **Mais de 380 testes automáticos** cobrindo regras de negócio, privacidade, telas e erros.
+
+As limitações também estão documentadas, como o tempo de resposta: a primeira tradução de um documento depende do serviço de IA e pode passar de 15 segundos. Documentos repetidos voltam em menos de 1 segundo.
+
+---
+
+## Por dentro do Simplify
+
+Para quem quer saber como funciona por trás da tela:
+
+| Parte | Tecnologia |
+|---|---|
+| Site | Angular |
+| Servidor | NestJS (Node.js), em camadas (Clean Architecture) |
+| Banco de dados | PostgreSQL, com Prisma |
+| Inteligência artificial | Google Gemini, atrás de uma interface que permite trocar de fornecedor |
+| Leitura de arquivos | pdf-parse (PDF), mammoth (Word) e Tesseract.js (OCR) |
+| Hospedagem | Vercel (site), Render (servidor), Neon (banco) |
+
+O caminho de um documento: o texto é extraído e anonimizado no servidor → o Simplify procura no cache se esse texto já foi traduzido → se não, envia à IA → devolve os dados pessoais aos seus lugares → calcula as métricas de legibilidade → mostra o resultado.
+
+**Documentação técnica:**
+- [Guia de desenvolvimento](docs/desenvolvimento.md): como instalar e rodar o projeto
+- [Arquitetura](docs/arquitetura.md) e [regras de negócio](docs/regras-de-negocio.md)
+- [Requisitos](docs/requisitos-funcionais.md) e [rastreabilidade](docs/rastreabilidade.md): o que foi pedido e como foi atendido
+- [Publicação na internet](docs/deploy.md)
+
+## Sobre o projeto
+
+O Simplify é um Trabalho de Conclusão de Curso, desenvolvido individualmente, com o objetivo de ampliar o acesso à compreensão da lei por pessoas com menor nível de escolaridade.
+
+Desenvolvido por [@judevieira](https://github.com/judevieira).

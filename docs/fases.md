@@ -108,4 +108,4 @@ Contratos de conversa, documento e pergunta passaram para `packages/shared` (`hi
 
 ## Como retomar em outro computador
 
-Passo a passo de instalação e configuração no [README](../README.md).
+Passo a passo de instalação e configuração em [desenvolvimento.md](desenvolvimento.md).
