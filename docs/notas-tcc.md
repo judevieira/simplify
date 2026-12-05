@@ -117,7 +117,7 @@ No teste, o modelo principal estourou o tempo e o reserva (`gemini-3.5-flash-lit
 - **Cota do Gemini dividida** entre produção e desenvolvimento.
 
 ### Rastreabilidade
-A situação de cada RF e RNF, com a evidência, está em `docs/rastreabilidade.md`: 17 de 17 RF atendidos; nos RNF, RNF-07 em parte (índice calculado e gravado, mas o nível de ensino fundamental não foi comprovado), RNF-08 depende do deploy e RNF-09 não atendido.
+A situação de cada RF e RNF, com a evidência, está em `docs/rastreabilidade.md`: 17 de 17 RF atendidos; nos RNF, RNF-07 em parte (índice calculado e gravado, mas o nível de ensino fundamental não foi comprovado), RNF-09 não atendido; os demais atendidos, RNF-08 já em produção.
 
 ## Pendências anteriores
 Registradas em fases anteriores e ainda por escrever: ajuste pós-verificação da v3, limites do OCR, limite de 20 páginas escaneadas, achados de legibilidade e compressão em documentos longos. O RNF-09 foi medido na Fase 9 (ver acima).

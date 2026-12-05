@@ -2,7 +2,9 @@
 
 Situação de cada requisito ao fim da Fase 9 (05/12/2026), com a evidência que sustenta o status. Testes automáticos: 317 na API (`npm test -w api`) e 65 no front (`npm test -w web -- --watch=false`).
 
-Legenda: ✅ atendido · ⚠️ atendido em parte · ❌ não atendido · 🕓 depende do deploy
+Em produção: https://simplify-lovat.vercel.app (site) e https://simplify-api-d1pv.onrender.com (API).
+
+Legenda: ✅ atendido · ⚠️ atendido em parte · ❌ não atendido · 🕓 falta conferir em produção
 
 ## Requisitos funcionais
 
@@ -23,7 +25,7 @@ Legenda: ✅ atendido · ⚠️ atendido em parte · ❌ não atendido · 🕓 d
 | RF-13 | Anonimização antes da IA | Must | ✅ | `Anonymizer`; recall medido no RNF-12 |
 | RF-14 | Feedback | Could | ✅ | 👍👎 para quem tem conta (`PUT /documentos/:id/feedback`) |
 | RF-15 | Exclusão de conta | Must | ✅ | `DELETE /conta` com senha, cascata no banco; teste real (banco sem resto) |
-| RF-16 | Cota anônima | Should | ✅ 🕓 | 2 por dia por IP (HMAC). Em produção depende de `TRUST_PROXY` para ler o IP real |
+| RF-16 | Cota anônima | Should | ✅ 🕓 | 2 por dia por IP (HMAC). Em produção, `TRUST_PROXY=1` para ler o IP real; falta conferir de duas redes diferentes |
 | RF-17 | Perguntas de esclarecimento | Should | ✅ | Chat por conversa (escopo alterado na Fase 8); 13/13 no teste real |
 
 ## Requisitos não funcionais
@@ -37,7 +39,7 @@ Legenda: ✅ atendido · ⚠️ atendido em parte · ❌ não atendido · 🕓 d
 | RNF-05 | Falha da IA | Must | ✅ | Modelo reserva, 503 com mensagem clara, botão "Tentar de novo" |
 | RNF-06 | IA trocável | Should | ✅ | Casos de uso dependem só de `AIEngineStrategy` |
 | RNF-07 | Legibilidade | Should | ⚠️ | Índice Flesch calculado e gravado (critério do cenário ✅). Nível de ensino fundamental não comprovado: Flesch médio da tradução com o prompt v3 ≈ 49, contra 31 a 39 nos originais |
-| RNF-08 | HTTPS | Must | 🕓 | Gemini já é HTTPS; site, API e banco em HTTPS ao subir na Vercel, Render e Neon (`docs/deploy.md`) |
+| RNF-08 | HTTPS | Must | ✅ | Em produção: site na Vercel (HTTPS), API no Render (HTTP redireciona para HTTPS, 301), banco no Neon (`sslmode=require`), Gemini (HTTPS) |
 | RNF-09 | 15 s em 95% | Should | ❌ | Histórico: 27% em até 15 s, p95 de 72 s; medição nova: 14,4 e 14,9 s (`experimentos/desempenho/`) |
 | RNF-10 | Exclusão definitiva | Must | ✅ | Exclusão imediata e em cascata, numa operação; acesso termina na hora |
 | RNF-11 | Cota centralizada | Should | ✅ | Um único guard nas rotas de processamento; as perguntas exigem login |

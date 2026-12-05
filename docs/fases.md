@@ -4,8 +4,9 @@
 
 ## Situação atual
 
-- **Concluídas:** Fases 0 a 8, o experimento de avaliação dos prompts e a Fase 9 até o preparo do deploy. A Fase 8 foi feita antes da 7, por ser só backend.
-- **Falta:** colocar no ar (9.5), seguindo `docs/deploy.md`.
+- **Concluídas:** Fases 0 a 9 e o experimento de avaliação dos prompts. A Fase 8 foi feita antes da 7, por ser só backend.
+- **No ar:** site em https://simplify-lovat.vercel.app, API em https://simplify-api-d1pv.onrender.com (cada `git push` no `main` publica de novo).
+- **Falta:** conferir a cota anônima de outra rede e escrever o TCC.
 - **Situação de cada requisito:** `docs/rastreabilidade.md`.
 - **Backend:** 317 testes passando (`npm test -w api`).
 - **Frontend:** 65 testes passando (`npm test -w web -- --watch=false`).
@@ -93,14 +94,14 @@ Contratos de conversa, documento e pergunta passaram para `packages/shared` (`hi
 | 9.2 | Medição de recall da anonimização em três bases; regex ampliadas; na validação, 75,0% → 95,0% (RNF-12, `experimentos/pii/`) |
 | 9.3 | Medição do tempo de resposta: histórico de 56 medições e 3 novas; meta não atendida (RNF-09, `experimentos/desempenho/`) |
 | 9.4 | Preparo para produção: `GET /saude`, CORS e `trust proxy` por variável de ambiente, endereço da API por ambiente no Angular, `render.yaml`, `vercel.json`, guia `docs/deploy.md` |
+| 9.5 | Deploy: Neon (banco), Render (API), Vercel (site). Conferido sem gastar Gemini: `/saude`, HTTPS, CORS só para o site, e pelo navegador cadastro, login, sair e excluir conta |
 | 9.6 | Tabela de rastreabilidade de todos os RF/RNF (`docs/rastreabilidade.md`) e notas do TCC |
 
 ---
 
-## Fases pendentes
+## Pendências
 
-### Fase 9 (restante)
-- **9.5 Deploy:** Neon (banco), Render (API) e Vercel (site), seguindo `docs/deploy.md`. Depois, conferir a cota anônima com acesso de outra rede (celular no 4G).
+- Conferir a cota anônima em produção a partir de outra rede (celular no 4G): duas redes diferentes devem ter cotas separadas. Isso confirma que o `TRUST_PROXY=1` lê o IP real.
 - Escrever no TCC as pendências listadas em `docs/notas-tcc.md`.
 
 ---
