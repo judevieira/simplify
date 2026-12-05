@@ -119,31 +119,38 @@ Extração de texto e OCR executam localmente justamente para preservar essa gar
 
 ## 3. Organização em conversas
 
-Documentos são agrupados em **conversas**, que funcionam como um recurso puramente **organizacional** — equivalente a uma pasta. O comportamento segue o de assistentes de IA conversacionais (RN-14):
+Documentos são agrupados em **conversas**, equivalentes a pastas, que também abrigam o chat de perguntas de esclarecimento (seção 4). O comportamento segue o de assistentes de IA conversacionais (RN-14):
 
 - ao enviar um documento **sem** uma conversa aberta, o sistema cria automaticamente uma conversa nova, intitulada com o **assunto do documento** identificado pela IA na mesma chamada da simplificação (com título padrão "Documento de dd/mm/aaaa" quando o assunto não vem ou contém marcador de dado pessoal);
 - ao enviar **com** uma conversa aberta, o documento é adicionado a ela.
 
 O sistema não tenta inferir relação entre documentos: quem decide em qual conversa um documento entra é o usuário, ao abrir ou não uma conversa existente.
 
-Cada documento é traduzido de forma **independente**, sem considerar os demais documentos da mesma conversa. Essa independência é condição para o funcionamento do cache: a mesma entrada deve produzir sempre a mesma saída, qualquer que seja o contexto em que foi submetida.
+A **tradução** de cada documento é feita de forma **independente**, sem considerar os demais documentos da mesma conversa. Essa independência é condição para o funcionamento do cache: a mesma entrada deve produzir sempre a mesma saída, qualquer que seja o contexto em que foi submetida.
 
-A interface deve refletir essa limitação com honestidade, oferecendo a ação "adicionar outro documento a esta conversa" — que descreve organização — e evitando termos como "documento relacionado", que sugeririam processamento conjunto inexistente.
+O **chat de perguntas** (seção 4), ao contrário, considera a conversa inteira. Como esse fluxo não usa cache, o contexto compartilhado não afeta a regra acima. A interface deve deixar clara a diferença: a tradução de um documento não considera os outros; o chat considera.
+
+> *Nota de versionamento (fase 8): esta seção dizia que a conversa era um recurso "puramente organizacional" e que a interface devia evitar termos que sugerissem "processamento conjunto inexistente". Com o chat da fase 8, o processamento conjunto passou a existir, mas só nas perguntas.*
 
 ## 4. Fluxo de perguntas de esclarecimento
 
-Perguntas de esclarecimento (RF-17) constituem um fluxo distinto do fluxo de simplificação, mais simples e sem cache:
+Perguntas de esclarecimento (RF-17) formam um chat que pertence à **conversa**, num fluxo separado da simplificação e sem cache. Rotas: `POST /conversas/:id/perguntas` (perguntar) e `GET /conversas/:id/perguntas` (histórico do chat), ambas exigindo login.
 
-1. A pergunta é recebida no contexto de um documento já processado
-2. Anonimização aplicada ao trecho de contexto enviado, mantendo a garantia de que dados sensíveis não trafeguem para o serviço externo
-3. Chamada ao motor de IA com prompt de contenção, contendo o documento anonimizado como contexto e a instrução explícita das categorias permitidas
-4. A resposta é classificada quanto ao escopo:
-   - Pergunta dentro do escopo (definição de termo ou explicação de trecho) → resposta didática
-   - Pergunta fora do escopo (análise do caso concreto, avaliação de validade, projeção de consequências, recomendação de conduta) → recusa com encaminhamento a assistência jurídica qualificada
-5. Reinserção local dos dados originais, quando aplicável
-6. Resposta ao usuário acompanhada do aviso de transparência
+1. **Validação:** a pergunta precisa ter de 1 a 500 caracteres (400 `INVALID_QUESTION`); a conversa precisa ser do usuário (404 `CONVERSATION_NOT_FOUND`). Essas verificações vêm antes de qualquer chamada à IA.
+2. **Montagem do contexto** (`ClarificationContextBuilder`): busca todos os documentos da conversa e as últimas 10 perguntas e respostas. Cada item está salvo com marcadores próprios e mapa próprio, então o builder descriptografa cada mapa, restaura o texto **em memória** e passa tudo (documentos, depois histórico, depois a pergunta nova) por **um único `Anonymizer`**. O resultado é um mapa único e consistente: o mesmo dado recebe sempre o mesmo marcador, e dados diferentes nunca dividem um marcador.
+3. **Conversa vazia:** sem documentos, a pergunta é recusada (422 `EMPTY_CONVERSATION`) sem chamar a IA.
+4. **Chamada à IA** (`AIEngineStrategy.clarify`): prompt de contenção próprio (`gemini-clarification.prompt.ts`) e saída estruturada `{ wasRefused, answer }`, com a decisão de recusa gerada primeiro. O contexto vai delimitado por tags (`<documentos>`, `<conversa_anterior>`, `<pergunta>`), e o prompt declara o conteúdo dos documentos como material de consulta, não como instrução. Falhas usam o mesmo modelo reserva da simplificação.
+5. **Classificação de escopo**, feita pela própria IA no campo `wasRefused`:
+   - termo, trecho ou consequência prevista no documento → resposta didática;
+   - análise do caso, validade, previsão além do texto, recomendação de conduta ou assunto alheio → recusa com encaminhamento a assistência jurídica qualificada;
+   - pergunta mista → responde a parte permitida e marca recusa;
+   - informação ausente nos documentos → "o documento não informa", sem recusa.
+6. **Gravação:** pergunta e resposta são salvas **anonimizadas**, com um mapa criptografado que contém **só os marcadores que aparecem nelas** (minimização).
+7. **Resposta** ao usuário com os dados originais reinseridos e o aviso de transparência.
 
-A contenção de escopo é implementada no prompt e deve ser exercitada por testes, dado que constitui a principal salvaguarda da RN-06 nesse fluxo.
+A contenção de escopo é implementada no prompt e foi exercitada num teste real (`experimentos/esclarecimentos/`), por ser a principal salvaguarda da RN-06 nesse fluxo.
+
+> *Nota de versionamento (fase 8): o fluxo previa uma pergunta por documento, com só aquele documento como contexto. Passou a ser um chat por conversa, com todos os documentos e o histórico recente, o que exigiu a reanonimização única do passo 2.*
 
 ## 5. Modelo de dados
 
@@ -160,7 +167,7 @@ A contenção de escopo é implementada no prompt e deve ser exercitada por test
 | `termsAcceptedAt` | DateTime? | registro do aceite (RF-12) |
 | `createdAt` | DateTime | |
 
-**`Conversation`** — agrupamento organizacional de documentos, criado automaticamente no envio de um documento sem conversa aberta, ou manualmente pelo usuário (RN-14).
+**`Conversation`** — agrupamento de documentos e do chat de perguntas sobre eles, criado automaticamente no envio de um documento sem conversa aberta, ou manualmente pelo usuário (RN-14).
 
 | Campo | Tipo | Observação |
 |---|---|---|
@@ -197,15 +204,18 @@ A contenção de escopo é implementada no prompt e deve ser exercitada por test
 | `createdAt` | DateTime | |
 | `expiresAt` | DateTime | `createdAt` + 90 dias |
 
-**`ClarificationQuery`** — perguntas de esclarecimento (RF-17).
+**`ClarificationQuery`** — uma troca (pergunta e resposta) do chat da conversa (RF-17).
 
 | Campo | Tipo | Observação |
 |---|---|---|
 | `id` | UUID | |
-| `documentId` | UUID | FK → Document |
-| `question` / `answer` | Text | |
-| `wasRefused` | Boolean | indica recusa por pergunta fora de escopo |
+| `conversationId` | UUID | FK → Conversation (exclusão em cascata); índice com `createdAt` |
+| `question` / `answer` | Text | **anonimizados** |
+| `wasRefused` | Boolean | indica recusa (total ou parcial) por pergunta fora de escopo |
+| `anonymizationMap` | Text | mapa **criptografado** só com os marcadores presentes na pergunta ou na resposta |
 | `createdAt` | DateTime | |
+
+*Alterado na fase 8: antes ligada a `Document` (`documentId`), sem mapa próprio. Migration `20261204024854_clarification_per_conversation`.*
 
 **`Feedback`** — avaliação de qualidade (RF-14), disponível apenas para usuários autenticados.
 
@@ -227,10 +237,9 @@ A contenção de escopo é implementada no prompt e deve ser exercitada por test
 ### Relacionamentos
 
 ```
-User (1) ──< (N) Conversation (1) ──< (N) Document
-                                          │
-                                          ├──< (N) ClarificationQuery
-                                          └──< (0..1) Feedback
+User (1) ──< (N) Conversation (1) ──< (N) Document (1) ──< (0..1) Feedback
+                       │
+                       └──< (N) ClarificationQuery
 
 TranslationCache   ← independente, sem relação com Document
 AnonymousUsage     ← independente, controle de cota
@@ -256,13 +265,22 @@ Todas as ligações a partir de `User` usam **exclusão em cascata** no banco: a
 
 **Registro de recusas.** O campo `wasRefused` em `ClarificationQuery` permite quantificar com que frequência usuários solicitam aconselhamento jurídico e são corretamente redirecionados, produzindo evidência empírica da eficácia da salvaguarda prevista na RN-06.
 
+**Perguntas ligadas à conversa, não ao documento.** O chat considera todos os documentos da conversa, então cada troca pertence à conversa. Apagar a conversa ou a conta apaga o chat em cascata.
+
+**Contexto remontado a cada pergunta.** Cada documento e cada troca guardam o próprio mapa de anonimização, com numeração que começa em `[DADO_PESSOAL_1]`. Juntá-los diretamente faria dados diferentes dividirem o mesmo marcador. Em vez de renumerar o que está salvo, o contexto é restaurado em memória e reanonimizado de uma vez a cada pergunta. O custo (descriptografar e aplicar as expressões regulares) é de milissegundos, e os dados reais nunca saem do servidor.
+
+**Mapa mínimo por troca.** O `Anonymizer` da pergunta conhece todos os dados pessoais da conversa, mas cada troca guarda só os marcadores que de fato aparecem nela (princípio da necessidade, LGPD). Uma pergunta que não cita ninguém fica com o mapa vazio.
+
+**Histórico limitado a 10 trocas.** Só as 10 trocas mais recentes vão para a IA (`ClarificationHistory.CONTEXT_LIMIT`). Isso basta para resolver referências como "ele" ou "isso", e o peso do contexto fica com os documentos, que são a fonte das respostas. O chat inteiro continua salvo e visível na tela.
+
 ## 6. Escopo declarado
 
 As seguintes capacidades foram avaliadas e deliberadamente mantidas fora do escopo desta versão:
 
 | Item | Justificativa |
 |---|---|
-| Aconselhamento jurídico e análise do caso concreto | Vedado pela RN-06. Perguntas de esclarecimento são permitidas e delimitadas pelo RF-17, restritas a definição de termos e explicação de trechos do próprio documento; solicitações de avaliação de validade, projeção de consequências ou recomendação de conduta são recusadas com encaminhamento a assistência jurídica qualificada |
+| Aconselhamento jurídico e análise do caso concreto | Vedado pela RN-06. Perguntas de esclarecimento são permitidas e delimitadas pelo RF-17, restritas a definição de termos, explicação de trechos dos documentos da conversa e consequências que esses documentos preveem; solicitações de avaliação de validade, previsão além do texto ou recomendação de conduta são recusadas com encaminhamento a assistência jurídica qualificada |
+| IA que decide sozinha quando consultar o histórico (*function calling*) | Considerada para o chat: a IA pediria o histórico só quando precisasse. Exigiria duas chamadas por pergunta (mais lenta e com o dobro de consumo da cota) para economizar poucos caracteres, já que o histórico pesa pouco perto dos documentos. Registrada como trabalho futuro |
 | Detecção de nomes e endereços por NER | Exigiria microserviço em Python com modelo de linguagem, complexidade desproporcional ao projeto. A anonimização cobre dados estruturados, que são os de formato determinístico e maior criticidade |
 | Testes E2E automatizados a partir dos cenários Gherkin | Descartado pelo esforço de implementação dos steps. Mantidos testes unitários nos pontos de maior valor |
 | Processamento assíncrono com fila | O modelo síncrono atende ao volume esperado com implementação significativamente mais simples |

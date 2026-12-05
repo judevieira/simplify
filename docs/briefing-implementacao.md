@@ -67,24 +67,26 @@ Extração e OCR rodam localmente justamente para sustentar essa garantia.
 
 ## Conversas e perguntas
 
-Documentos são agrupados em **conversas**, que funcionam como pastas criadas manualmente pelo usuário. Cada documento é traduzido de forma **independente** — a conversa não fornece contexto ao modelo. Essa independência é condição para o cache funcionar.
+Documentos são agrupados em **conversas**, que funcionam como pastas. Uma conversa é criada automaticamente quando o usuário envia um documento sem conversa aberta. A **tradução** de cada documento é **independente**: a conversa não fornece contexto ao modelo nesse fluxo. Essa independência é condição para o cache funcionar.
 
-Após receber a tradução, o usuário pode fazer **perguntas de esclarecimento**, restritas a duas categorias:
+Cada conversa tem um **chat de perguntas de esclarecimento**, que considera **todos os documentos da conversa** e as **últimas 10 perguntas e respostas**. São permitidas três categorias:
 
 - Definição de termos jurídicos ("o que significa contrato de locação?")
-- Explicação de trechos do próprio documento ("me explique a cláusula 4")
+- Explicação ou localização de trechos dos documentos ("me explique a cláusula 4")
+- Consequências que os próprios documentos preveem ("o que acontece se eu atrasar?" → "o contrato prevê multa de 10%")
 
-Perguntas que peçam análise do caso concreto — abusividade, consequências, recomendação de conduta — devem ser **recusadas**, com encaminhamento a assistência jurídica qualificada, incluindo a Defensoria Pública. Essa contenção vive no prompt e é a principal salvaguarda da RN-06 nesse fluxo.
+Perguntas que peçam análise do caso concreto — abusividade, previsão do desfecho, recomendação de conduta — devem ser **recusadas**, com encaminhamento a assistência jurídica qualificada, incluindo a Defensoria Pública. Essa contenção vive no prompt e é a principal salvaguarda da RN-06 nesse fluxo.
 
-O fluxo de perguntas é separado do de simplificação e não usa cache.
+O fluxo de perguntas é separado do de simplificação e não usa cache, o que permite o contexto compartilhado. A cada pergunta, o contexto é restaurado em memória e reanonimizado com um mapa único, para que os marcadores de documentos diferentes não colidam.
+
+*Alterado na fase 8: antes, as perguntas eram por documento, com só aquele documento como contexto, e consequências previstas no documento eram recusadas.*
 
 ## Modelo de dados
 
 ```
-User (1) ──< (N) Conversation (1) ──< (N) Document
-                                          │
-                                          ├──< (N) ClarificationQuery
-                                          └──< (0..1) Feedback
+User (1) ──< (N) Conversation (1) ──< (N) Document (1) ──< (0..1) Feedback
+                       │
+                       └──< (N) ClarificationQuery
 
 TranslationCache   ← independente
 AnonymousUsage     ← independente
@@ -93,10 +95,10 @@ AnonymousUsage     ← independente
 | Entidade | Papel |
 |---|---|
 | `User` | conta autenticada; `passwordHash` (bcrypt), `termsAcceptedAt` |
-| `Conversation` | agrupamento organizacional, título editável |
+| `Conversation` | pasta de documentos e do chat de perguntas, título editável |
 | `Document` | registro de um processamento; guarda **cópia própria** da tradução, o mapa de anonimização **criptografado**, e as métricas (`processingTimeMs`, `originalChars`, `simplifiedChars`, `readabilityScore`, `wasCacheHit`) |
 | `TranslationCache` | `contentHash` único e indexado, texto anonimizado, payload, `expiresAt` (90 dias) |
-| `ClarificationQuery` | pergunta, resposta e `wasRefused` |
+| `ClarificationQuery` | troca do chat da conversa: pergunta e resposta anonimizadas, `wasRefused` e mapa criptografado só com os marcadores usados |
 | `Feedback` | positivo/negativo, apenas para autenticados |
 | `AnonymousUsage` | `ipHash` + `date` + `count` |
 
@@ -116,7 +118,7 @@ Quatro decisões que não devem ser revertidas sem motivo:
 - **RN-06** — vedado parecer, consultoria, opinião ou recomendação de conduta. O aviso de transparência complementa a restrição, não a substitui
 - **RN-07** — sessões anônimas não persistem nada vinculado à sessão: sem histórico, sem conversa, sem feedback. A gravação no cache global não conta, por ser desvinculada de identidade
 - **RN-10** — dados pessoais estruturados (CPF, CNPJ, RG, CEP, telefone, e-mail) nunca trafegam para o serviço externo, em nenhum fluxo. Nomes e endereços estão fora do escopo desta versão
-- **RN-14** — documentos são agrupados em conversas manualmente; cada um é traduzido de forma independente
+- **RN-14** — documentos são agrupados em conversas; cada um é traduzido de forma independente, mas o chat de perguntas considera a conversa inteira
 
 ## Ordem sugerida de implementação
 

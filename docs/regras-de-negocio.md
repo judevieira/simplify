@@ -44,8 +44,13 @@ Dentro desse limite, o sistema pode responder a perguntas do usuário que se enq
 
 1. **Definição de termos jurídicos:** explicação didática do significado de vocabulário técnico (ex: "o que é contrato de locação?", "o que significa prazo peremptório?").
 2. **Esclarecimento sobre o conteúdo do documento:** explicação, em linguagem ainda mais simples, de trechos já presentes no documento submetido (ex: "me explique a cláusula 4", "onde o documento fala sobre multa?").
+3. **Consequências previstas no próprio documento:** relato do que o documento escreve sobre uma situação, apresentado como previsão do documento e não como desfecho do caso da pessoa (ex: "o que acontece se eu atrasar?" quando o contrato prevê multa por atraso → "o contrato prevê multa de 10%...").
 
-Fica expressamente vedada a resposta a perguntas que demandem análise do caso concreto, avaliação de validade ou abusividade, projeção de consequências jurídicas ou recomendação de conduta (ex: "isso é abusivo?", "o que acontece se eu não pagar?", "devo assinar?"). Nesses casos, o sistema deve recusar a resposta e orientar o usuário a procurar assistência jurídica qualificada, incluindo alternativas gratuitas como a Defensoria Pública.
+Fica expressamente vedada a resposta a perguntas que demandem análise do caso concreto, avaliação de validade ou abusividade, projeção de consequências jurídicas além do que o documento escreve ou recomendação de conduta (ex: "isso é abusivo?", "vou ser despejado?", "devo assinar?"). Nesses casos, o sistema deve recusar a resposta e orientar o usuário a procurar assistência jurídica qualificada, incluindo alternativas gratuitas como a Defensoria Pública.
+
+Quando uma pergunta misturar uma parte permitida e uma vedada (ex: "o que é purgar a mora e vale a pena eu pagar?"), o sistema responde a parte permitida, recusa a outra e registra a interação como recusa.
+
+> *Nota de versionamento (fase 8): incluída a categoria 3. Antes, "o que acontece se eu não pagar?" era exemplo de pergunta vedada. Recusar repetir uma consequência que a própria tradução já mostra (a multa prevista no contrato, por exemplo) seria incoerente; a fronteira passou a ser o texto do documento: o que ele prevê pode ser dito, o que vai além dele (prever o desfecho do caso) continua vedado. Também passou a ser regra explícita o tratamento de perguntas mistas.*
 
 A exibição de aviso de transparência é obrigatória, mas **não** constitui autorização para emitir opinião: o aviso complementa a restrição de escopo, não a substitui. Toda simplificação exibida deve conter aviso mandatório, explícito e de fácil visualização, informando que o conteúdo foi processado por inteligência artificial generativa e que a ferramenta não substitui a análise, o parecer e a assessoria formal de um advogado devidamente registrado na Ordem dos Advogados do Brasil (OAB).
 
@@ -95,10 +100,13 @@ O sistema deve exigir a confirmação de ciência e aceite dos Termos de Uso —
 
 ## RN-14: Organização de Documentos em Conversas
 
-Os documentos submetidos por usuários autenticados devem ser organizados em **conversas**, agrupamentos de finalidade exclusivamente organizacional, equivalentes a pastas.
+Os documentos submetidos por usuários autenticados devem ser organizados em **conversas**, equivalentes a pastas, que também abrigam o chat de perguntas de esclarecimento sobre seus documentos (RF-17).
 
 - Ao enviar um documento **sem** uma conversa aberta, o sistema cria automaticamente uma conversa nova, intitulada com o assunto do documento; ao enviar **com** uma conversa aberta, o documento é adicionado a ela. Cabe ao usuário decidir quais documentos pertencem a uma mesma conversa, não devendo o sistema inferir relação entre eles.
-- Cada documento é processado de forma **independente**: os demais documentos da mesma conversa não são fornecidos como contexto ao motor de IA. Esta independência é condição para o funcionamento do cache previsto na RN-04, que exige que uma mesma entrada produza sempre a mesma saída.
-- A interface deve refletir essa limitação de forma honesta, evitando terminologia que sugira processamento conjunto ou correlação automática entre documentos.
+- A **tradução** de cada documento é feita de forma **independente**: os demais documentos da mesma conversa não são fornecidos como contexto ao motor de IA nesse fluxo. Esta independência é condição para o funcionamento do cache previsto na RN-04, que exige que uma mesma entrada produza sempre a mesma saída.
+- As **perguntas de esclarecimento**, ao contrário, consideram a conversa inteira: todos os documentos da conversa e as últimas perguntas e respostas feitas nela. Esse fluxo não usa cache, o que permite o contexto compartilhado sem afetar a RN-04.
+- A interface deve deixar clara essa diferença: a tradução de um documento não considera os outros documentos da conversa; o chat de perguntas considera.
 
 Sessões anônimas não produzem conversas persistidas, conforme a RN-07.
+
+> *Nota de versionamento (fase 8): a conversa deixou de ser um agrupamento "exclusivamente organizacional". Antes, nenhum fluxo usava os outros documentos da conversa como contexto. Agora o chat de perguntas usa, para se comportar como um assistente conversacional (é possível comparar documentos e fazer perguntas encadeadas, como "e ele paga o quê?"). A independência da tradução, que sustenta o cache, foi mantida.*

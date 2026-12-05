@@ -458,15 +458,19 @@ Funcionalidade: Limitação de Requisições Anônimas
 
 ---
 
-## RF-17: Perguntas de Esclarecimento sobre o Documento
+## RF-17: Perguntas de Esclarecimento sobre os Documentos da Conversa
 
-**Rastreabilidade:** RN-06 · **Prioridade:** Should
+**Rastreabilidade:** RN-06, RN-10, RN-14 · **Prioridade:** Should
 
-**Descrição:** Após receber uma simplificação, o usuário deve poder enviar perguntas de esclarecimento relacionadas ao documento processado. O sistema deve responder apenas a perguntas que solicitem **definição de termos jurídicos** ou **explicação de trechos presentes no documento**, sempre em linguagem simples e didática, adequada ao público de menor escolaridade.
+**Descrição:** O usuário autenticado deve poder fazer perguntas de esclarecimento sobre os documentos de uma conversa, num chat que fica salvo na própria conversa e pode ser retomado a qualquer momento. O sistema deve responder apenas a perguntas que solicitem **definição de termos jurídicos**, **explicação ou localização de trechos dos documentos** ou **consequências que os próprios documentos preveem**, sempre em linguagem simples e didática, adequada ao público de menor escolaridade. Termos técnicos citados do documento devem ser explicados na própria resposta.
 
-Perguntas que demandem análise do caso concreto — avaliação de validade ou abusividade, projeção de consequências jurídicas ou recomendação de conduta — devem ser recusadas, com orientação para que o usuário procure assistência jurídica qualificada, incluindo alternativas gratuitas.
+Perguntas que demandem análise do caso concreto — avaliação de validade ou abusividade, projeção de consequências além do que o documento escreve ou recomendação de conduta — devem ser recusadas, com orientação para que o usuário procure assistência jurídica qualificada, incluindo alternativas gratuitas. Perguntas sem relação com os documentos ou com termos jurídicos também são recusadas. Numa pergunta mista, a parte permitida é respondida e a vedada é recusada.
 
-As perguntas são respondidas com base exclusivamente no documento já processado naquela conversa, não sendo consideradas outras submissões.
+As respostas se baseiam **em todos os documentos da conversa**, indicando de qual documento vem cada informação quando houver mais de um. As **últimas 10 perguntas e respostas** da conversa também são enviadas, apenas para entender a que a pergunta se refere (ex.: "e ele paga o quê?"); a fonte da resposta são sempre os documentos. Quando a informação não está nos documentos, o sistema diz isso, sem inventar, e essa resposta não conta como recusa.
+
+Nenhum dado pessoal estruturado vai para o serviço de IA, nem os dos documentos nem os digitados na pergunta (RN-10). O chat não está disponível para sessões anônimas, que não têm conversa salva (RN-07).
+
+> *Nota de versionamento (fase 8): antes, as perguntas se baseavam "exclusivamente no documento já processado", uma pergunta por documento. Passaram a pertencer à conversa e a considerar todos os seus documentos e o histórico recente. Também entraram a categoria de consequências previstas no documento (RN-06), o tratamento de perguntas mistas e de informação ausente, e a exigência de autenticação.*
 
 ```gherkin
 # language: pt
@@ -499,4 +503,38 @@ Funcionalidade: Perguntas de Esclarecimento sobre o Documento
     Quando ele pergunta "devo assinar esse contrato?"
     Então o sistema deve recusar a resposta
     E orientar o usuário a buscar assistência jurídica qualificada antes de tomar qualquer decisão
+
+  Cenário: Usuário pergunta uma consequência que o documento prevê
+    Dado que a conversa contém um contrato que prevê multa de 10% por atraso
+    Quando ele pergunta "o que acontece se eu atrasar o aluguel?"
+    Então o sistema deve informar a multa, apresentando-a como o que o contrato prevê
+    E não deve afirmar o que vai acontecer no caso da pessoa
+
+  Cenário: Usuário pede uma previsão além do que o documento escreve
+    Dado que a conversa contém uma notificação que menciona ação de despejo
+    Quando ele pergunta "vou ser despejado?"
+    Então o sistema deve recusar a previsão e orientar a buscar assistência jurídica
+    E pode informar o que a notificação prevê
+
+  Cenário: Usuário faz uma pergunta que depende da anterior
+    Dado que o usuário perguntou "quem é a locadora do contrato?" e recebeu a resposta
+    Quando ele pergunta "e qual é o CPF dela?"
+    Então o sistema deve entender que "dela" se refere à locadora
+    E responder com o CPF que consta no documento
+
+  Cenário: Usuário compara documentos da mesma conversa
+    Dado que a conversa contém um contrato e uma notificação
+    Quando ele pergunta "a multa por atraso da notificação é a mesma do contrato?"
+    Então o sistema deve responder com base nos dois documentos, indicando de qual vem cada informação
+
+  Cenário: A informação pedida não está nos documentos
+    Dado que nenhum documento da conversa informa o número da conta bancária
+    Quando ele pergunta "qual é o número da conta para pagar?"
+    Então o sistema deve dizer que os documentos não trazem essa informação
+    E não deve inventá-la
+
+  Cenário: Conversa sem documentos
+    Dado que a conversa ainda não tem nenhum documento
+    Quando o usuário envia uma pergunta
+    Então o sistema deve pedir que ele envie um documento antes de perguntar
 ```
