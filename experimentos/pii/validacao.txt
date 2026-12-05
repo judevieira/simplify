@@ -1,0 +1,28 @@
+Base de VALIDAÇÃO para o RNF-12, escrita antes de qualquer ajuste nas regex e não usada para ajustá-las.
+Cada dado pessoal está marcado como {{TIPO|valor}}. Números fictícios.
+Inclui de propósito alguns formatos que o ajuste não pretende cobrir, para a medida não ficar otimista.
+
+1. INSTRUMENTO PARTICULAR DE CONFISSÃO DE DÍVIDA. DEVEDOR: Carlos Mendes, brasileiro, casado, CPF nº {{CPF|732.418.065-90}}, RG nº {{RG|6.543.210-8}} SSP/RS, residente à Rua Bento Gonçalves, 300, Caxias do Sul/RS, CEP {{CEP|95020-410}}.
+2. CREDORA: Loja Bom Preço Ltda., inscrita no CNPJ sob nº {{CNPJ|27.865.757/0001-02}}, telefone {{TELEFONE|(54) 3027-1188}}, e-mail {{EMAIL|cobranca@bompreco-exemplo.com.br}}.
+3. O devedor informa como contato o celular {{TELEFONE|(54) 99133-2040}} e o e-mail {{EMAIL|carlos.mendes1980@hotmail.com}}.
+4. Testemunha 1: Rita Souza, CPF {{CPF|60917234815}}.
+5. Testemunha 2: Hugo Prado, RG {{RG|18.552.307-4}}, CPF {{CPF|219.664.508-37}}.
+6. MANDADO DE CITAÇÃO. Réu: Marcos Vinícius Teles, inscrito no CPF/MF sob o n.º {{CPF|841.205.396-12}}, portador do RG {{RG|MG 15.987.321}}, com endereço na Av. Afonso Pena, 1500, Belo Horizonte/MG, CEP {{CEP|30130-005}}.
+7. Contato do cartório: {{TELEFONE|(31) 3330-2200}} | {{EMAIL|cartorio.civel@exemplo.tjmg.jus.br}}
+8. BOLETO. Beneficiário: Condomínio Residencial Primavera, CNPJ {{CNPJ|08.765.432/0001-55}}. Pagador: Juliana Castro, CPF {{CPF|395.770.128-60}}, CEP {{CEP|04547-130}}.
+9. Dúvidas: SAC {{TELEFONE|0800 727 4455}}.
+10. NOTIFICAÇÃO. Fica V. Sa., portadora da carteira de identidade nº {{RG|2085467319}} e inscrita no CPF sob o nº {{CPF|508.214.637-91}}, notificada a desocupar o imóvel.
+11. Para negociar, ligue {{TELEFONE|51 3211-4000}} ou mande mensagem para {{TELEFONE|51 98402-7733}}.
+12. Termo de acordo assinado por Paulo Henrique Dias (CPF {{CPF|117.304.982-44}}) e pela empresa Transportes Rápidos (CNPJ {{CNPJ|45997418000153}}).
+13. Endereço para correspondência: Caixa Postal 1020, CEP {{CEP|80010-970}}, Curitiba/PR.
+14. Fone/WhatsApp: {{TELEFONE|+55 41 99876-1234}}
+15. Advogado: Dr. Renato Alves, OAB/PR 45.678, e-mail {{EMAIL|renato.alves@advocacia-exemplo.adv.br}}, telefone {{TELEFONE|(41) 3322-5566}}.
+16. Identidade do requerente: {{RG|8.765.432}} SSP/SC.
+17. Cédula de identidade {{RG|09.876.543-2}} DETRAN/RJ.
+18. Inscrição estadual isenta. CNPJ {{CNPJ|12.987.654/0001-30}}.
+19. Endereço de entrega: Rua Sete de Setembro, 45, Centro, CEP {{CEP|60.060-170}}, Fortaleza/CE.
+20. Envie o comprovante para {{EMAIL|financeiro@condominio-exemplo.com}}.
+21. Telefone residencial: {{TELEFONE|4832224455}}
+22. CPF {{CPF|226 431 958 07}}, conforme cadastro.
+23. CEP{{CEP|88010400}}, Florianópolis.
+24. Contato da imobiliária: {{TELEFONE|(48) 3025.4400}}.

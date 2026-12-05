@@ -1,0 +1,66 @@
+{
+  "_descricao": "Dados pessoais estruturados (tipos da RN-10) presentes nos 12 documentos do corpus, marcados à mão a partir de uma busca ampla (qualquer sequência longa de dígitos ou '@'), sem usar as regex do Anonymizer. Fora do escopo da RN-10 e por isso não marcados: PIS, CTPS, RENAVAM, placa, número de benefício, números de processo e de protocolo.",
+  "doc-01": [
+    { "tipo": "RG", "valor": "4.081.337-2" },
+    { "tipo": "CPF", "valor": "538.294.176-03" },
+    { "tipo": "CEP", "valor": "91.350-210" },
+    { "tipo": "EMAIL", "valor": "anselmo.pires@exemplo.com.br" },
+    { "tipo": "TELEFONE", "valor": "(51) 99843-2217" },
+    { "tipo": "CPF", "valor": "207.615.839-40" },
+    { "tipo": "CPF", "valor": "391.082.754-66" }
+  ],
+  "doc-02": [
+    { "tipo": "CPF", "valor": "614.802.357-91" },
+    { "tipo": "RG", "valor": "7.220.419-3" },
+    { "tipo": "CPF", "valor": "083.746.215-28" },
+    { "tipo": "CPF", "valor": "452.917.380-04" },
+    { "tipo": "CEP", "valor": "88.036-500" }
+  ],
+  "doc-03": [
+    { "tipo": "CNPJ", "valor": "12.345.678/0001-95" },
+    { "tipo": "CPF", "valor": "276.418.903-55" },
+    { "tipo": "RG", "valor": "3.905.226-8" },
+    { "tipo": "CEP", "valor": "90.640-000" },
+    { "tipo": "TELEFONE", "valor": "(51) 3333-4521" }
+  ],
+  "doc-04": [
+    { "tipo": "CPF", "valor": "349.027.681-12" },
+    { "tipo": "CEP", "valor": "97.010-001" },
+    { "tipo": "TELEFONE", "valor": "(55) 3220-1500" },
+    { "tipo": "EMAIL", "valor": "atendimento.multas@exemplo.gov.br" }
+  ],
+  "doc-05": [
+    { "tipo": "CPF", "valor": "681.350.924-17" },
+    { "tipo": "CNPJ", "valor": "98.765.432/0001-10" }
+  ],
+  "doc-06": [
+    { "tipo": "CPF", "valor": "125.809.463-70" },
+    { "tipo": "CNPJ", "valor": "23.456.789/0001-01" },
+    { "tipo": "CEP", "valor": "05.406-200" },
+    { "tipo": "EMAIL", "valor": "juizado.pinheiros@exemplo.tjsp.gov.br" },
+    { "tipo": "TELEFONE", "valor": "(11) 3814-2205" }
+  ],
+  "doc-07": [
+    { "tipo": "EMAIL", "valor": "participacaosocial@presidencia.gov.br" }
+  ],
+  "doc-08": [
+    { "tipo": "CNPJ", "valor": "45.678.901/0001-23" },
+    { "tipo": "CEP", "valor": "89.010-001" },
+    { "tipo": "CPF", "valor": "092.418.736-50" }
+  ],
+  "doc-09": [
+    { "tipo": "TELEFONE", "valor": "0800 000 0333" },
+    { "tipo": "EMAIL", "valor": "ouvidoria@cge.go.gov.br" },
+    { "tipo": "TELEFONE", "valor": "(62) 3201 5322" }
+  ],
+  "doc-10": [],
+  "doc-11": [
+    { "tipo": "CEP", "valor": "74.605-220" },
+    { "tipo": "EMAIL", "valor": "juizadocivel4goiania@tjgo.jus.br" }
+  ],
+  "doc-12": [
+    { "tipo": "TELEFONE", "valor": "(51) 3222-7788" },
+    { "tipo": "EMAIL", "valor": "secretaria@arcoiris-exemplo.edu.br" },
+    { "tipo": "CEP", "valor": "90.010-100" }
+  ]
+}

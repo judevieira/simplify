@@ -1,0 +1,61 @@
+Base de variações de formato para o RNF-12. Cada dado pessoal está marcado como {{TIPO|valor}}.
+Escrita antes de rodar a medição, com formatos encontrados em contratos, petições, boletos e notificações reais.
+Os números são fictícios. A detecção não confere dígito verificador, então ele não importa aqui.
+
+CPF
+1. O contratante, inscrito no CPF sob o nº {{CPF|529.982.247-25}}, declara estar ciente.
+2. Locatário: Pedro Alves, CPF {{CPF|11144477735}}, residente nesta cidade.
+3. CPF/MF nº {{CPF|390533447-05}}, conforme documento anexo.
+4. Fiadora: Ana Ribeiro (CPF {{CPF|868.623.590-52}}).
+5. Portador do CPF {{CPF|276.418.903.55}}, emitido pela Receita Federal.
+6. CPF: {{CPF|453 178 287 91}}
+7. Devedor solidário, CPF n.º {{CPF|153.509.460-56}}; CNH em anexo.
+8. Assinado por João Lima - {{CPF|048.592.637-08}}.
+9. Inscrição no CPF {{CPF|71428793860}}.
+10. CPF do segurado: {{CPF|935.411.347-80}}
+
+CNPJ
+11. A empresa, inscrita no CNPJ sob o nº {{CNPJ|11.222.333/0001-81}}, com sede em Curitiba.
+12. CNPJ/MF {{CNPJ|04987654000132}}.
+13. Credor: Banco Exemplo S.A., CNPJ {{CNPJ|60.123.456/0001-77}}.
+14. Fornecedor inscrito no CNPJ nº {{CNPJ|33.456.789.0001-12}}, conforme nota fiscal.
+15. CNPJ: {{CNPJ|19.876.543/0001-21}}
+16. Pagamento à {{CNPJ|07.654.321/0001-90}} (Banco Exemplo).
+
+RG
+17. Portador da cédula de identidade RG nº {{RG|12.345.678-9}} SSP/SP.
+18. RG {{RG|1.234.567}} SSP/SC.
+19. Carteira de identidade {{RG|MG-12.345.678}}, expedida pela PC/MG.
+20. RG nº {{RG|1098765432}} SSP/RS.
+21. Identidade: {{RG|23.456.789-X}}
+22. RG {{RG|7654321}}, órgão expedidor IFP/RJ.
+23. Documento de identidade nº {{RG|2.345.678-0}} SSP/PR.
+24. RG: {{RG|45.678.912-3}}
+
+CEP
+25. Residente na Rua Augusta, 1500, São Paulo/SP, CEP {{CEP|01310-100}}.
+26. Endereço: Av. Beira-Mar, 200, Florianópolis/SC, CEP {{CEP|88015200}}.
+27. CEP: {{CEP|01.310-100}}
+28. Brasília/DF, CEP {{CEP|70040-010}}.
+29. Rio Branco/AC - CEP n. {{CEP|69900-000}}
+30. Cep {{CEP|90.010-100}}, Porto Alegre.
+
+TELEFONE
+31. Telefone para contato: {{TELEFONE|(11) 98765-4321}}.
+32. Celular: {{TELEFONE|11 98765-4320}}
+33. WhatsApp {{TELEFONE|(11)98765-4329}}.
+34. Tel.: {{TELEFONE|11987654328}}
+35. Contato: {{TELEFONE|+55 11 98765-4327}}
+36. Fone {{TELEFONE|(48) 3222-1234}}, das 8h às 18h.
+37. Telefone comercial {{TELEFONE|48 3222-1235}}.
+38. Ligue {{TELEFONE|(21) 2555 1234}} para agendar.
+39. Celular {{TELEFONE|(51) 9 9876-5432}}.
+40. Telefone: {{TELEFONE|+55 (61) 3333-4444}}
+
+EMAIL
+41. E-mail: {{EMAIL|maria.silva@gmail.com}}
+42. Contato: {{EMAIL|JOAO@EMPRESA.COM.BR}}
+43. Envie para {{EMAIL|joao_souza+contrato@empresa.com}} até sexta.
+44. Escritório: {{EMAIL|contato@escritorio-advocacia.adv.br}}.
+45. Responsável: Pedro Costa <{{EMAIL|pedro@exemplo.org}}>
+46. E-mails: {{EMAIL|ana@exemplo.com}}; {{EMAIL|bruno@exemplo.com}}

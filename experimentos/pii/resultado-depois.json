@@ -1,0 +1,1130 @@
+{
+  "geradoEm": "2026-12-05T18:08:00.815Z",
+  "resumo": {
+    "corpus": {
+      "CPF": {
+        "total": 11,
+        "detectado": 11,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CNPJ": {
+        "total": 4,
+        "detectado": 4,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "RG": {
+        "total": 3,
+        "detectado": 3,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CEP": {
+        "total": 8,
+        "detectado": 8,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TELEFONE": {
+        "total": 7,
+        "detectado": 7,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "EMAIL": {
+        "total": 7,
+        "detectado": 7,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TODOS": {
+        "total": 40,
+        "detectado": 40,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      }
+    },
+    "variacoes": {
+      "CPF": {
+        "total": 10,
+        "detectado": 10,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CNPJ": {
+        "total": 6,
+        "detectado": 6,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "RG": {
+        "total": 8,
+        "detectado": 8,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CEP": {
+        "total": 6,
+        "detectado": 6,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TELEFONE": {
+        "total": 10,
+        "detectado": 10,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "EMAIL": {
+        "total": 7,
+        "detectado": 7,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TODOS": {
+        "total": 48,
+        "detectado": 48,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      }
+    },
+    "validacao": {
+      "CPF": {
+        "total": 8,
+        "detectado": 8,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CNPJ": {
+        "total": 4,
+        "detectado": 4,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "RG": {
+        "total": 6,
+        "detectado": 6,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CEP": {
+        "total": 6,
+        "detectado": 6,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TELEFONE": {
+        "total": 10,
+        "detectado": 8,
+        "parcial": 0,
+        "perdido": 2,
+        "recall": "80.0%"
+      },
+      "EMAIL": {
+        "total": 5,
+        "detectado": 5,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TODOS": {
+        "total": 40,
+        "detectado": 38,
+        "parcial": 0,
+        "perdido": 2,
+        "recall": "95.0%"
+      }
+    },
+    "total": {
+      "CPF": {
+        "total": 29,
+        "detectado": 29,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CNPJ": {
+        "total": 14,
+        "detectado": 14,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "RG": {
+        "total": 17,
+        "detectado": 17,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "CEP": {
+        "total": 20,
+        "detectado": 20,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TELEFONE": {
+        "total": 27,
+        "detectado": 25,
+        "parcial": 0,
+        "perdido": 2,
+        "recall": "92.6%"
+      },
+      "EMAIL": {
+        "total": 19,
+        "detectado": 19,
+        "parcial": 0,
+        "perdido": 0,
+        "recall": "100.0%"
+      },
+      "TODOS": {
+        "total": 128,
+        "detectado": 126,
+        "parcial": 0,
+        "perdido": 2,
+        "recall": "98.4%"
+      }
+    }
+  },
+  "naoDetectados": [
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "4832224455",
+      "situacao": "perdido"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(48) 3025.4400",
+      "situacao": "perdido"
+    }
+  ],
+  "falsosPositivos": [
+    {
+      "base": "corpus",
+      "documento": "doc-04",
+      "trecho": "01234567890"
+    }
+  ],
+  "itens": [
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "RG",
+      "valor": "4.081.337-2",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "CPF",
+      "valor": "538.294.176-03",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "CEP",
+      "valor": "91.350-210",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "EMAIL",
+      "valor": "anselmo.pires@exemplo.com.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "TELEFONE",
+      "valor": "(51) 99843-2217",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "CPF",
+      "valor": "207.615.839-40",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-01",
+      "tipo": "CPF",
+      "valor": "391.082.754-66",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-02",
+      "tipo": "CPF",
+      "valor": "614.802.357-91",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-02",
+      "tipo": "RG",
+      "valor": "7.220.419-3",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-02",
+      "tipo": "CPF",
+      "valor": "083.746.215-28",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-02",
+      "tipo": "CPF",
+      "valor": "452.917.380-04",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-02",
+      "tipo": "CEP",
+      "valor": "88.036-500",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-03",
+      "tipo": "CNPJ",
+      "valor": "12.345.678/0001-95",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-03",
+      "tipo": "CPF",
+      "valor": "276.418.903-55",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-03",
+      "tipo": "RG",
+      "valor": "3.905.226-8",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-03",
+      "tipo": "CEP",
+      "valor": "90.640-000",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-03",
+      "tipo": "TELEFONE",
+      "valor": "(51) 3333-4521",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-04",
+      "tipo": "CPF",
+      "valor": "349.027.681-12",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-04",
+      "tipo": "CEP",
+      "valor": "97.010-001",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-04",
+      "tipo": "TELEFONE",
+      "valor": "(55) 3220-1500",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-04",
+      "tipo": "EMAIL",
+      "valor": "atendimento.multas@exemplo.gov.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-05",
+      "tipo": "CPF",
+      "valor": "681.350.924-17",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-05",
+      "tipo": "CNPJ",
+      "valor": "98.765.432/0001-10",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-06",
+      "tipo": "CPF",
+      "valor": "125.809.463-70",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-06",
+      "tipo": "CNPJ",
+      "valor": "23.456.789/0001-01",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-06",
+      "tipo": "CEP",
+      "valor": "05.406-200",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-06",
+      "tipo": "EMAIL",
+      "valor": "juizado.pinheiros@exemplo.tjsp.gov.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-06",
+      "tipo": "TELEFONE",
+      "valor": "(11) 3814-2205",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-07",
+      "tipo": "EMAIL",
+      "valor": "participacaosocial@presidencia.gov.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-08",
+      "tipo": "CNPJ",
+      "valor": "45.678.901/0001-23",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-08",
+      "tipo": "CEP",
+      "valor": "89.010-001",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-08",
+      "tipo": "CPF",
+      "valor": "092.418.736-50",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-09",
+      "tipo": "TELEFONE",
+      "valor": "0800 000 0333",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-09",
+      "tipo": "EMAIL",
+      "valor": "ouvidoria@cge.go.gov.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-09",
+      "tipo": "TELEFONE",
+      "valor": "(62) 3201 5322",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-11",
+      "tipo": "CEP",
+      "valor": "74.605-220",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-11",
+      "tipo": "EMAIL",
+      "valor": "juizadocivel4goiania@tjgo.jus.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-12",
+      "tipo": "TELEFONE",
+      "valor": "(51) 3222-7788",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-12",
+      "tipo": "EMAIL",
+      "valor": "secretaria@arcoiris-exemplo.edu.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "corpus",
+      "documento": "doc-12",
+      "tipo": "CEP",
+      "valor": "90.010-100",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TIPO",
+      "valor": "valor",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "529.982.247-25",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "11144477735",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "390533447-05",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "868.623.590-52",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "276.418.903.55",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "453 178 287 91",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "153.509.460-56",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "048.592.637-08",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "71428793860",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CPF",
+      "valor": "935.411.347-80",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "11.222.333/0001-81",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "04987654000132",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "60.123.456/0001-77",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "33.456.789.0001-12",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "19.876.543/0001-21",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CNPJ",
+      "valor": "07.654.321/0001-90",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "12.345.678-9",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "1.234.567",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "MG-12.345.678",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "1098765432",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "23.456.789-X",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "7654321",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "2.345.678-0",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "RG",
+      "valor": "45.678.912-3",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "01310-100",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "88015200",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "01.310-100",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "70040-010",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "69900-000",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "CEP",
+      "valor": "90.010-100",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "(11) 98765-4321",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "11 98765-4320",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "(11)98765-4329",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "11987654328",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "+55 11 98765-4327",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "(48) 3222-1234",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "48 3222-1235",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "(21) 2555 1234",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "(51) 9 9876-5432",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "TELEFONE",
+      "valor": "+55 (61) 3333-4444",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "maria.silva@gmail.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "JOAO@EMPRESA.COM.BR",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "joao_souza+contrato@empresa.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "contato@escritorio-advocacia.adv.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "pedro@exemplo.org",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "ana@exemplo.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "variacoes",
+      "documento": "variacoes.txt",
+      "tipo": "EMAIL",
+      "valor": "bruno@exemplo.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TIPO",
+      "valor": "valor",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "732.418.065-90",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "6.543.210-8",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "95020-410",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CNPJ",
+      "valor": "27.865.757/0001-02",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(54) 3027-1188",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "EMAIL",
+      "valor": "cobranca@bompreco-exemplo.com.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(54) 99133-2040",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "EMAIL",
+      "valor": "carlos.mendes1980@hotmail.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "60917234815",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "18.552.307-4",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "219.664.508-37",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "841.205.396-12",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "MG 15.987.321",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "30130-005",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(31) 3330-2200",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "EMAIL",
+      "valor": "cartorio.civel@exemplo.tjmg.jus.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CNPJ",
+      "valor": "08.765.432/0001-55",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "395.770.128-60",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "04547-130",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "0800 727 4455",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "2085467319",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "508.214.637-91",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "51 3211-4000",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "51 98402-7733",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "117.304.982-44",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CNPJ",
+      "valor": "45997418000153",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "80010-970",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "+55 41 99876-1234",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "EMAIL",
+      "valor": "renato.alves@advocacia-exemplo.adv.br",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(41) 3322-5566",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "8.765.432",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "RG",
+      "valor": "09.876.543-2",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CNPJ",
+      "valor": "12.987.654/0001-30",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "60.060-170",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "EMAIL",
+      "valor": "financeiro@condominio-exemplo.com",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "4832224455",
+      "situacao": "perdido"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CPF",
+      "valor": "226 431 958 07",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "CEP",
+      "valor": "88010400",
+      "situacao": "detectado"
+    },
+    {
+      "base": "validacao",
+      "documento": "validacao.txt",
+      "tipo": "TELEFONE",
+      "valor": "(48) 3025.4400",
+      "situacao": "perdido"
+    }
+  ]
+}
