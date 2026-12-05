@@ -30,7 +30,7 @@ As tabelas são criadas pela própria API ao subir (`prisma migrate deploy`).
    - `CORS_ORIGIN`: deixe vazio por enquanto (preenche no passo 4).
 3. **Apply**. O primeiro build leva alguns minutos. Quando terminar, abra `https://<endereço>/saude`: deve aparecer `{"status":"ok"}`.
 4. Em **Environment**, copie o valor gerado de `ENCRYPTION_KEY` e guarde num lugar seguro fora do Render (gerenciador de senhas). Sem ela, os documentos salvos não abrem com os dados originais.
-5. Se o endereço não for `https://simplify-api.onrender.com` (o nome pode estar ocupado), troque-o em `apps/web/src/environments/environment.production.ts`, faça commit e push.
+5. Se o endereço não for o que está em `environment.production.ts` (o nome `simplify-api` já era de outra pessoa; o nosso é `https://simplify-api-d1pv.onrender.com`), troque-o em `apps/web/src/environments/environment.production.ts`, faça commit e push.
 
 ## 3. Site (Vercel)
 

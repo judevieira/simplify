@@ -3,5 +3,5 @@
  * build de produção (angular.json → fileReplacements).
  */
 export const environment = {
-  apiUrl: 'https://simplify-api.onrender.com',
+  apiUrl: 'https://simplify-api-d1pv.onrender.com',
 };
