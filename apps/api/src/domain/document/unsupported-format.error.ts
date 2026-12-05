@@ -1,7 +1,7 @@
 export class UnsupportedFormatError extends Error {
   constructor() {
     super(
-      'Formato de arquivo não suportado. Permita apenas PDF, DOCX ou Imagens.',
+      'Formato de arquivo não suportado. Envie um arquivo PDF, DOCX, JPG ou PNG.',
     );
     this.name = 'UnsupportedFormatError';
   }

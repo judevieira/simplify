@@ -1,11 +1,7 @@
+import { ConversationView } from '@simplify/shared';
 import { Conversation } from '../../domain/conversation/conversation';
 
-export interface ConversationView {
-  id: string;
-  title: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
+export type { ConversationView };
 
 export function toView(conversation: Conversation): ConversationView {
   return {

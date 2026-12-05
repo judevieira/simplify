@@ -1,0 +1,146 @@
+<section class="chat">
+  @if (isEmpty()) {
+    <div class="welcome">
+      <h1>Qual documento vamos traduzir hoje?</h1>
+      <p class="subtitle">Cole o texto ou anexe o arquivo. O Simplify explica em linguagem simples o que ele diz.</p>
+      <app-composer mode="document" [busy]="store.busy()" (sendText)="onSendText($event)" (sendFile)="onSendFile($event)" />
+      @if (!session.isLoggedIn()) {
+        <p class="note">
+          Você está usando sem conta: nada fica salvo e o limite é de 2 documentos por dia.
+          <a routerLink="/cadastro">Criar conta</a>
+        </p>
+      }
+    </div>
+  } @else {
+    @if (title(); as currentTitle) {
+      <header class="conversation-header">
+        @if (renaming()) {
+          <form class="rename" (submit)="$event.preventDefault(); saveTitle(titleInput.value)">
+            <label for="rename-input" class="visually-hidden">Nome da conversa</label>
+            <input
+              #titleInput
+              id="rename-input"
+              maxlength="120"
+              [value]="currentTitle"
+              (keydown.escape)="renaming.set(false)"
+            />
+            <button type="submit" class="button primary">Salvar</button>
+            <button type="button" class="button secondary" (click)="renaming.set(false)">Cancelar</button>
+          </form>
+          @if (renameError()) {
+            <p class="rename-error" role="alert">{{ renameError() }}</p>
+          }
+        } @else {
+          <h1>{{ currentTitle }}</h1>
+          <button type="button" class="icon-button" aria-label="Renomear conversa" (click)="renaming.set(true)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 20h4L19 9l-4-4L4 16v4zM14 6l4 4" />
+            </svg>
+          </button>
+        }
+      </header>
+    }
+
+    <div class="thread" #thread>
+      @if (store.opening()) {
+        <p class="status">Abrindo a conversa...</p>
+      }
+      @if (store.openError(); as message) {
+        <div class="error-reply" role="alert">
+          <p>{{ message }}</p>
+          <a routerLink="/" class="button secondary">Começar uma conversa nova</a>
+        </div>
+      }
+
+      @for (entry of store.entries(); track entry.key) {
+        <div class="entry">
+          <div class="user-bubble">
+            @if (asDocument(entry.user); as document) {
+              <p class="document-label">
+                {{ document.inputType === 'TEXT' ? '📄' : '📎' }}
+                {{ document.fileName ?? inputTypeLabel(document.inputType) }}
+              </p>
+              @if (document.text) {
+                <details>
+                  <summary>{{ document.inputType === 'TEXT' ? 'Ver o texto enviado' : 'Ver o texto lido do arquivo' }}</summary>
+                  <p class="source-text">{{ document.text }}</p>
+                </details>
+              }
+            } @else {
+              <p class="question">{{ entry.user.text }}</p>
+            }
+          </div>
+
+          <div class="reply">
+            @if (asSimplification(entry.reply); as simplification) {
+              <app-simplification-card [reply]="simplification" (rate)="store.rate(entry.key, $event)" />
+            } @else if (asAnswer(entry.reply); as answer) {
+              <div class="answer" [class.refused]="answer.wasRefused">
+                @if (answer.wasRefused) {
+                  <p class="refused-label">Parte desta pergunta está fora do que o Simplify pode responder</p>
+                }
+                <p class="answer-text">{{ answer.answer }}</p>
+                <p class="answer-disclaimer">⚠️ {{ answer.aiDisclaimer }}.</p>
+              </div>
+            } @else if (entry.reply.kind === 'loading') {
+              <p class="status loading" role="status">
+                {{
+                  entry.user.kind === 'question'
+                    ? 'Procurando a resposta nos documentos'
+                    : 'Lendo e traduzindo o documento. Costuma levar menos de 1 minuto'
+                }}<span class="dots" aria-hidden="true"></span>
+              </p>
+            } @else if (asError(entry.reply); as error) {
+              <div class="error-reply" role="alert">
+                <p>{{ error.message }}</p>
+                @if (error.code === 'DAILY_LIMIT_REACHED') {
+                  <div class="error-actions">
+                    <a routerLink="/cadastro" class="button primary">Criar conta grátis</a>
+                    <a routerLink="/entrar" class="button secondary">Entrar</a>
+                  </div>
+                } @else if (error.retryable) {
+                  <div class="error-actions">
+                    <button type="button" class="button secondary" (click)="retry(entry.key)">Tentar de novo</button>
+                  </div>
+                }
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (!store.openError()) {
+      <div class="bottom">
+        <app-composer
+          [mode]="mode()"
+          [canSwitchMode]="canAsk()"
+          [busy]="store.busy() || store.opening()"
+          (sendText)="onSendText($event)"
+          (sendFile)="onSendFile($event)"
+          (toggleMode)="documentMode.set(!documentMode())"
+        />
+        @if (canAsk()) {
+          <p class="note">
+            {{
+              mode() === 'question'
+                ? 'As perguntas consideram todos os documentos desta conversa.'
+                : 'O novo documento entra nesta conversa e é traduzido sozinho, sem olhar os outros.'
+            }}
+          </p>
+        } @else if (!session.isLoggedIn()) {
+          <p class="note">Sem conta, nada fica salvo. <a routerLink="/cadastro">Crie uma conta</a> para fazer perguntas sobre o documento.</p>
+        }
+      </div>
+    }
+  }
+
+  <p class="disclaimer">
+    O Simplify usa inteligência artificial e pode errar. Ele explica o documento, mas não substitui um advogado
+    ou a Defensoria Pública.
+  </p>
+</section>
+
+@if (termsOpen()) {
+  <app-terms-dialog (accept)="acceptTerms()" (cancel)="cancelTerms()" />
+}

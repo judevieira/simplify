@@ -1,29 +1,13 @@
 import { Injectable } from '@nestjs/common';
-import {
-  AI_DISCLAIMER,
-  SimplificationMetrics,
-  SimplificationResult,
-} from '@simplify/shared';
+import { AI_DISCLAIMER, DocumentView } from '@simplify/shared';
 import { PersonalDataRestorer } from '../../domain/anonymization/personal-data-restorer';
 import { DocumentNotFoundError } from '../../domain/document/document-not-found.error';
 import { FeedbackRepository } from '../../domain/document/feedback.repository';
-import { InputType } from '../../domain/document/saved-document';
 import { SavedDocumentRepository } from '../../domain/document/saved-document.repository';
 import { ReadabilityIndex } from '../../domain/readability/readability-index';
 import { DataEncryptor } from '../../domain/security/data-encryptor';
 
-export interface DocumentView {
-  id: string;
-  conversationId: string;
-  title: string;
-  inputType: InputType;
-  createdAt: Date;
-  sourceText: string;
-  result: SimplificationResult;
-  metrics: SimplificationMetrics;
-  aiDisclaimer: string;
-  feedback: boolean | null;
-}
+export type { DocumentView };
 
 @Injectable()
 export class GetDocumentUseCase {

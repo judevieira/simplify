@@ -1,0 +1,73 @@
+<article class="card">
+  <section class="translation">
+    <h2>Tradução Cidadã Direta</h2>
+    <p class="text">{{ result().citizenTranslation }}</p>
+  </section>
+
+  <section>
+    <h3>Resumo</h3>
+    <p class="text">{{ result().executiveSummary }}</p>
+  </section>
+
+  <section>
+    <h3>Ações e Prazos</h3>
+    @if (result().actionsAndDeadlines.length > 0) {
+      <ul class="actions">
+        @for (action of result().actionsAndDeadlines; track $index) {
+          <li>
+            <span>{{ action.description }}</span>
+            @if (action.deadline) {
+              <span class="deadline">Prazo: {{ action.deadline }}</span>
+            }
+          </li>
+        }
+      </ul>
+    } @else {
+      <p class="muted">O documento não traz ações ou prazos para você.</p>
+    }
+  </section>
+
+  @if (result().glossary.length > 0) {
+    <details class="glossary">
+      <summary>Glossário ({{ result().glossary.length }} {{ result().glossary.length === 1 ? 'termo' : 'termos' }})</summary>
+      <dl>
+        @for (entry of result().glossary; track entry.term) {
+          <dt>{{ entry.term }}</dt>
+          <dd>{{ entry.definition }}</dd>
+        }
+      </dl>
+    </details>
+  }
+
+  <footer>
+    <p class="disclaimer">⚠️ {{ reply().aiDisclaimer }}.</p>
+
+    <p class="metrics">
+      @if (readability(); as score) {
+        <span title="Índice de 0 a 100. Quanto maior, mais fácil de ler.">Facilidade de leitura: {{ score }}</span>
+        ·
+      }
+      <span>Caracteres: {{ characters() }}</span>
+    </p>
+
+    @if (canRate()) {
+      <div class="feedback">
+        <span>Esta explicação ajudou?</span>
+        <button
+          type="button"
+          [class.selected]="reply().feedback === true"
+          [attr.aria-pressed]="reply().feedback === true"
+          aria-label="Ajudou"
+          (click)="rate.emit(true)"
+        >👍</button>
+        <button
+          type="button"
+          [class.selected]="reply().feedback === false"
+          [attr.aria-pressed]="reply().feedback === false"
+          aria-label="Não ajudou"
+          (click)="rate.emit(false)"
+        >👎</button>
+      </div>
+    }
+  </footer>
+</article>

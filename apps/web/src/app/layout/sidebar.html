@@ -1,0 +1,79 @@
+<nav class="sidebar" aria-label="Menu principal">
+  <div class="top">
+    <a class="brand" href="/" (click)="$event.preventDefault(); newConversation()">Simplify</a>
+    <button type="button" class="icon-button close" aria-label="Fechar menu" (click)="closeMenu.emit()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </div>
+
+  <button type="button" class="new-chat" (click)="newConversation()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M12 5v14M5 12h14" />
+    </svg>
+    Nova conversa
+  </button>
+
+  <div class="middle">
+    @if (session.isLoggedIn()) {
+      <h2 class="section-title">Conversas</h2>
+      @if (conversations.loadFailed()) {
+        <p class="muted">Não foi possível carregar as conversas. <button type="button" class="link" (click)="conversations.refresh()">Tentar de novo</button></p>
+      }
+      <ul class="conversation-list">
+        @for (conversation of conversations.conversations(); track conversation.id) {
+          <li>
+            <a
+              [routerLink]="['/c', conversation.id]"
+              routerLinkActive="active"
+              ariaCurrentWhenActive="page"
+              [title]="conversation.title"
+              (click)="closeMenu.emit()"
+            >{{ conversation.title }}</a>
+          </li>
+        } @empty {
+          @if (!conversations.loadFailed()) {
+            <li class="muted">Suas conversas vão aparecer aqui.</li>
+          }
+        }
+      </ul>
+    } @else {
+      @if (accountDeleted()) {
+        <p class="deleted-note" role="status">Sua conta e todos os seus dados foram excluídos.</p>
+      }
+      <div class="signup-card">
+        <p><strong>Crie uma conta</strong> para guardar suas conversas e fazer perguntas sobre os seus documentos.</p>
+        <a class="button primary" routerLink="/cadastro" (click)="closeMenu.emit()">Criar conta</a>
+        <a class="button secondary" routerLink="/entrar" (click)="closeMenu.emit()">Entrar</a>
+      </div>
+    }
+  </div>
+
+  @if (session.user(); as user) {
+    <div class="profile">
+      @if (profileMenuOpen()) {
+        <div class="profile-menu">
+          <button type="button" (click)="logout()">Sair</button>
+          <button type="button" class="danger" (click)="openDeleteDialog()">Excluir conta</button>
+        </div>
+      }
+      <button
+        type="button"
+        class="profile-button"
+        [attr.aria-expanded]="profileMenuOpen()"
+        (click)="toggleProfileMenu()"
+      >
+        <span class="avatar" aria-hidden="true">{{ user.name.charAt(0).toUpperCase() }}</span>
+        <span class="who">
+          <span class="name">{{ user.name }}</span>
+          <span class="email">{{ user.email }}</span>
+        </span>
+      </button>
+    </div>
+  }
+</nav>
+
+@if (deleteDialogOpen()) {
+  <app-delete-account-dialog (deleted)="onAccountDeleted()" (cancel)="deleteDialogOpen.set(false)" />
+}

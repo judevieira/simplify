@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { LoginResponse } from '@simplify/shared';
 import { TokenService } from '../domain/auth/token-service';
 import { Email } from '../domain/user/email';
 import { InvalidCredentialsError } from '../domain/user/invalid-credentials.error';
@@ -10,10 +11,7 @@ export interface LoginCommand {
   password: string;
 }
 
-export interface LoginResult {
-  accessToken: string;
-  user: { id: string; name: string; email: string };
-}
+export type LoginResult = LoginResponse;
 
 @Injectable()
 export class LoginUseCase {

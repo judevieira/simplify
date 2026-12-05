@@ -1,0 +1,87 @@
+:host {
+  display: block;
+}
+
+.composer {
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.05);
+}
+
+.composer:focus-within {
+  border-color: var(--accent);
+}
+
+textarea {
+  display: block;
+  width: 100%;
+  min-height: 2.5rem;
+  max-height: 40vh;
+  padding: 0.25rem 0.5rem;
+  border: none;
+  background: transparent;
+  resize: none;
+  outline: none;
+  field-sizing: content;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.hint {
+  flex: 1;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.mode-chip {
+  margin-right: auto;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.9rem;
+}
+
+.mode-chip:hover {
+  background: var(--hover);
+}
+
+.send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-text);
+}
+
+.send:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.send:disabled,
+.icon-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.send svg {
+  width: 20px;
+  height: 20px;
+}
+
+.file-error {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: var(--danger);
+}

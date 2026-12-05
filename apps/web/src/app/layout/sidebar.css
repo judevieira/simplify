@@ -1,0 +1,213 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0.75rem;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.75rem 0.5rem;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.new-chat {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.conversation-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.conversation-list a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  overflow: hidden;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conversation-list a:hover {
+  background: var(--hover);
+}
+
+.conversation-list a.active {
+  background: var(--hover);
+  font-weight: 600;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.deleted-note {
+  margin: 0 0 0.75rem;
+  padding: 0.75rem;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 0.9rem;
+}
+
+.new-chat:hover {
+  background: var(--hover);
+}
+
+.new-chat svg {
+  width: 20px;
+  height: 20px;
+}
+
+.middle {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 1rem;
+}
+
+.section-title {
+  margin: 0 0 0.5rem;
+  padding: 0 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.muted {
+  margin: 0;
+  padding: 0 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.signup-card {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.signup-card p {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.profile {
+  position: relative;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.profile-button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  text-align: left;
+}
+
+.profile-button:hover {
+  background: var(--hover);
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+.who {
+  display: grid;
+  min-width: 0;
+}
+
+.name,
+.email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.profile-menu {
+  position: absolute;
+  bottom: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  display: grid;
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
+}
+
+.profile-menu button {
+  padding: 0.6rem 0.75rem;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+}
+
+.profile-menu button:hover {
+  background: var(--hover);
+}
+
+.profile-menu .danger {
+  color: var(--danger);
+}
+
+/* O botão de fechar só faz sentido no celular, onde o menu fica por cima. */
+.close {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .close {
+    display: inline-flex;
+  }
+}

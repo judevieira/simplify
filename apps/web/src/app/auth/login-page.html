@@ -1,0 +1,50 @@
+<section class="auth-page">
+  <div class="auth-card">
+    <h1>Entrar</h1>
+    <p class="auth-subtitle">Entre para ver suas conversas e fazer perguntas sobre os seus documentos.</p>
+
+    @if (expirada()) {
+      <p class="form-alert info" role="status">Sua sessão terminou. Entre de novo para continuar.</p>
+    }
+    @if (error()) {
+      <p class="form-alert" role="alert">{{ error() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="login-email">E-mail</label>
+        <input
+          id="login-email"
+          type="email"
+          formControlName="email"
+          autocomplete="email"
+          [attr.aria-invalid]="showError('email')"
+        />
+        @if (showError('email')) {
+          <p class="field-error">Informe seu e-mail.</p>
+        }
+      </div>
+
+      <div class="field">
+        <label for="login-password">Senha</label>
+        <input
+          id="login-password"
+          type="password"
+          formControlName="password"
+          autocomplete="current-password"
+          [attr.aria-invalid]="showError('password')"
+        />
+        @if (showError('password')) {
+          <p class="field-error">Informe sua senha.</p>
+        }
+      </div>
+
+      <button type="submit" class="button primary" [disabled]="sending()">
+        {{ sending() ? 'Entrando...' : 'Entrar' }}
+      </button>
+    </form>
+
+    <p class="auth-switch">Ainda não tem conta? <a routerLink="/cadastro">Criar conta</a></p>
+    <p class="auth-switch"><a routerLink="/">Continuar sem cadastro</a></p>
+  </div>
+</section>

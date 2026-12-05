@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  height: 100dvh;
+}
+
+.shell {
+  display: flex;
+  height: 100%;
+}
+
+app-sidebar {
+  flex-shrink: 0;
+  width: 272px;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* No computador, a barra do topo e o fundo escuro não aparecem. */
+.topbar,
+.backdrop {
+  display: none;
+}
+
+.brand {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+}
+
+/* Celular: o menu sai da tela e entra por cima quando aberto. */
+@media (max-width: 767px) {
+  app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(85vw, 300px);
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      visibility 0.2s;
+  }
+
+  .menu-open app-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .menu-open .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgb(0 0 0 / 0.35);
+  }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
