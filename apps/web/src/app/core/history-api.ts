@@ -29,6 +29,11 @@ export class HistoryApi {
     );
   }
 
+  /** Apaga a conversa com os documentos e as perguntas dela. Definitivo. */
+  async deleteConversation(conversationId: string): Promise<void> {
+    await firstValueFrom(this.http.delete(apiUrl(`/conversas/${conversationId}`)));
+  }
+
   documents(conversationId: string): Promise<Json<DocumentSummary>[]> {
     return firstValueFrom(
       this.http.get<Json<DocumentSummary>[]>(apiUrl(`/conversas/${conversationId}/documentos`)),

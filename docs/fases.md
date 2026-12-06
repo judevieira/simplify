@@ -8,8 +8,8 @@
 - **No ar:** site em https://simplify-lovat.vercel.app, API em https://simplify-api-d1pv.onrender.com (cada `git push` no `main` publica de novo).
 - **Falta:** conferir a cota anônima de outra rede e escrever o TCC.
 - **Situação de cada requisito:** `docs/rastreabilidade.md`.
-- **Backend:** 317 testes passando (`npm test -w api`).
-- **Frontend:** 65 testes passando (`npm test -w web -- --watch=false`).
+- **Backend:** 322 testes passando (`npm test -w api`).
+- **Frontend:** 72 testes passando (`npm test -w web -- --watch=false`).
 
 ---
 
@@ -96,6 +96,15 @@ Contratos de conversa, documento e pergunta passaram para `packages/shared` (`hi
 | 9.4 | Preparo para produção: `GET /saude`, CORS e `trust proxy` por variável de ambiente, endereço da API por ambiente no Angular, `render.yaml`, `vercel.json`, guia `docs/deploy.md` |
 | 9.5 | Deploy: Neon (banco), Render (API), Vercel (site). Conferido sem gastar Gemini: `/saude`, HTTPS, CORS só para o site, e pelo navegador cadastro, login, sair e excluir conta |
 | 9.6 | Tabela de rastreabilidade de todos os RF/RNF (`docs/rastreabilidade.md`) e notas do TCC |
+
+### Ajustes depois do deploy
+| O que | Por quê |
+|---|---|
+| README de apresentação; guia técnico em `docs/desenvolvimento.md` | Página do GitHub mais clara para quem visita |
+| Ícone próprio na aba do navegador | Tirar o ícone padrão do Angular |
+| Conversa nova aparece no menu assim que o documento é enviado | A API só cria a conversa quando a tradução termina (15 a 60 s); até lá o menu mostra uma "Nova conversa" provisória |
+| Lixeira para apagar uma conversa (`DELETE /conversas/:id`), com confirmação | Tirar conversas antigas do menu. Apaga para sempre os documentos e perguntas daquela conversa; as outras continuam guardadas. Só o dono apaga (outra conta recebe 404) |
+| Botão vermelho com texto escuro no tema escuro | Contraste do "Apagar" e do "Excluir conta" |
 
 ---
 

@@ -1,6 +1,6 @@
 # Rastreabilidade: requisitos × implementação
 
-Situação de cada requisito ao fim da Fase 9 (05/12/2026), com a evidência que sustenta o status. Testes automáticos: 317 na API (`npm test -w api`) e 65 no front (`npm test -w web -- --watch=false`).
+Situação de cada requisito ao fim da Fase 9 (05/12/2026), com a evidência que sustenta o status. Testes automáticos: 322 na API (`npm test -w api`) e 72 no front (`npm test -w web -- --watch=false`).
 
 Em produção: https://simplify-lovat.vercel.app (site) e https://simplify-api-d1pv.onrender.com (API).
 
@@ -18,7 +18,7 @@ Legenda: ✅ atendido · ⚠️ atendido em parte · ❌ não atendido · 🕓 f
 | RF-06 | Extração de texto | Must | ✅ | pdf-parse, mammoth, Tesseract (OCR por página, até 20 páginas escaneadas) |
 | RF-07 | Resposta estruturada | Must | ✅ | 4 seções, Tradução Cidadã em destaque, glossário fechado (`simplification-card`) |
 | RF-08 | Cache por hash | Should | ✅ | Hash do texto anonimizado, 90 dias, limpeza diária; respostas do modelo reserva não entram (Fase 7). Mesmo texto: 0,3 s |
-| RF-09 | Histórico | Must | ✅ | Conversas no menu, fio reaberto em ordem (teste real da Fase 7) |
+| RF-09 | Histórico | Must | ✅ | Conversas no menu, fio reaberto em ordem (teste real da Fase 7); lixeira para apagar uma conversa, com confirmação |
 | RF-10 | Aviso de IA | Must | ✅ | Em toda tradução e resposta, e no rodapé da tela |
 | RF-11 | Conteúdo não jurídico | Must | ✅ | `isJuridico: false` → 422 `NOT_LEGAL`, sem cache (o doc-12, bilhete escolar, foi recusado na medição da Fase 9) |
 | RF-12 | Aceite de termos | Must | ✅ | No cadastro (gravado no servidor) e no 1º envio sem conta (gravado só no navegador, por causa da RN-07) |

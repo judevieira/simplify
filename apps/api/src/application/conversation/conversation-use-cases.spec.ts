@@ -3,6 +3,7 @@ import { ConversationNotFoundError } from '../../domain/conversation/conversatio
 import { ConversationRepository } from '../../domain/conversation/conversation.repository';
 import { InvalidConversationTitleError } from '../../domain/conversation/invalid-conversation-title.error';
 import { CreateConversationUseCase } from './create-conversation.use-case';
+import { DeleteConversationUseCase } from './delete-conversation.use-case';
 import { ListConversationsUseCase } from './list-conversations.use-case';
 import { RenameConversationUseCase } from './rename-conversation.use-case';
 
@@ -42,6 +43,17 @@ class InMemoryConversationRepository extends ConversationRepository {
     const conversation = this.conversations.find((c) => c.id === id)!;
     conversation.title = title;
     return Promise.resolve(conversation);
+  }
+
+  deleteForUser(id: string, userId: string): Promise<boolean> {
+    const index = this.conversations.findIndex(
+      (c) => c.id === id && c.userId === userId,
+    );
+    if (index === -1) {
+      return Promise.resolve(false);
+    }
+    this.conversations.splice(index, 1);
+    return Promise.resolve(true);
   }
 }
 
@@ -91,6 +103,24 @@ describe('casos de uso de conversas', () => {
       const views = await useCase.execute('maria');
 
       expect(views.map((v) => v.id)).toEqual([maria.id]);
+    });
+  });
+
+  describe('DeleteConversationUseCase', () => {
+    it('apaga a própria conversa e mantém as outras', async () => {
+      await new DeleteConversationUseCase(repository).execute(
+        'maria',
+        maria.id,
+      );
+
+      expect(repository.conversations.map((c) => c.id)).toEqual([joao.id]);
+    });
+
+    it('não apaga a conversa de outro usuário', async () => {
+      await expect(
+        new DeleteConversationUseCase(repository).execute('maria', joao.id),
+      ).rejects.toThrow(ConversationNotFoundError);
+      expect(repository.conversations).toContain(joao);
     });
   });
 

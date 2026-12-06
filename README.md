@@ -81,7 +81,7 @@ O Simplify foi avaliado durante o desenvolvimento, com medições registradas no
 - **Mais fácil de ler.** No índice de legibilidade Flesch adaptado ao português (quanto maior, mais fácil), as traduções ficaram em torno de **49**, contra **31 e 39** nos contratos e notificações originais usados nos testes.
 - **Fiel ao original.** O texto da IA (o *prompt*) foi escolhido numa avaliação às cegas entre versões, com 12 documentos, em busca de omissões, valores inventados e mudanças de sentido.
 - **Privacidade medida.** **95%** de acerto na detecção de dados pessoais, numa base de teste escrita antes de qualquer ajuste.
-- **Mais de 380 testes automáticos** cobrindo regras de negócio, privacidade, telas e erros.
+- **Mais de 390 testes automáticos** cobrindo regras de negócio, privacidade, telas e erros.
 
 As limitações também estão documentadas, como o tempo de resposta: a primeira tradução de um documento depende do serviço de IA e pode passar de 15 segundos. Documentos repetidos voltam em menos de 1 segundo.
 

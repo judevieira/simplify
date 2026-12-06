@@ -4,6 +4,7 @@ import request from 'supertest';
 import { App } from 'supertest/types';
 import { ConversationView } from '../application/conversation/conversation-view';
 import { CreateConversationUseCase } from '../application/conversation/create-conversation.use-case';
+import { DeleteConversationUseCase } from '../application/conversation/delete-conversation.use-case';
 import { ListConversationsUseCase } from '../application/conversation/list-conversations.use-case';
 import { RenameConversationUseCase } from '../application/conversation/rename-conversation.use-case';
 import { TokenService } from '../domain/auth/token-service';
@@ -57,6 +58,17 @@ class InMemoryConversationRepository extends ConversationRepository {
     conversation.title = title;
     return Promise.resolve(conversation);
   }
+
+  deleteForUser(id: string, userId: string): Promise<boolean> {
+    const index = this.conversations.findIndex(
+      (c) => c.id === id && c.userId === userId,
+    );
+    if (index === -1) {
+      return Promise.resolve(false);
+    }
+    this.conversations.splice(index, 1);
+    return Promise.resolve(true);
+  }
 }
 
 class FakeTokenService extends TokenService {
@@ -86,6 +98,7 @@ describe('/conversas', () => {
         CreateConversationUseCase,
         ListConversationsUseCase,
         RenameConversationUseCase,
+        DeleteConversationUseCase,
         JwtAuthGuard,
         { provide: ConversationRepository, useValue: repository },
         { provide: TokenService, useValue: new FakeTokenService() },
@@ -202,6 +215,34 @@ describe('/conversas', () => {
       expect(body.error).toBe('CONVERSATION_NOT_FOUND');
       expect(body.message).toBe('Conversa não encontrada.');
       expect(joaoConversation.title).toBe('Processo do João');
+    });
+  });
+
+  describe('DELETE /conversas/:id', () => {
+    it('responde 401 sem token', async () => {
+      await request(app.getHttpServer())
+        .delete(`/conversas/${joaoConversation.id}`)
+        .expect(401);
+      expect(repository.conversations).toHaveLength(1);
+    });
+
+    it('apaga a própria conversa e responde 204', async () => {
+      await request(app.getHttpServer())
+        .delete(`/conversas/${joaoConversation.id}`)
+        .set('Authorization', JOAO)
+        .expect(204);
+
+      expect(repository.conversations).toHaveLength(0);
+    });
+
+    it('responde 404 ao tentar apagar a conversa de outro usuário', async () => {
+      const response = await request(app.getHttpServer())
+        .delete(`/conversas/${joaoConversation.id}`)
+        .set('Authorization', MARIA)
+        .expect(404);
+
+      expect((response.body as ErrorBody).error).toBe('CONVERSATION_NOT_FOUND');
+      expect(repository.conversations).toHaveLength(1);
     });
   });
 });

@@ -12,6 +12,7 @@ import { AppService } from './application/app.service';
 import { CreateConversationUseCase } from './application/conversation/create-conversation.use-case';
 import { ListConversationsUseCase } from './application/conversation/list-conversations.use-case';
 import { RenameConversationUseCase } from './application/conversation/rename-conversation.use-case';
+import { DeleteConversationUseCase } from './application/conversation/delete-conversation.use-case';
 import { GetDocumentUseCase } from './application/document/get-document.use-case';
 import { ListDocumentsUseCase } from './application/document/list-documents.use-case';
 import { SaveDocumentUseCase } from './application/document/save-document.use-case';
@@ -115,6 +116,7 @@ import { SimplificationController } from './interfaces/simplification.controller
     CreateConversationUseCase,
     ListConversationsUseCase,
     RenameConversationUseCase,
+    DeleteConversationUseCase,
     {
       provide: ConversationRepository,
       useClass: PrismaConversationRepository,

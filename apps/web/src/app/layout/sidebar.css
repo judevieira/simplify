@@ -41,6 +41,57 @@
   list-style: none;
 }
 
+/* Cada conversa: o nome ocupa a linha e a lixeira fica no canto direito. */
+.conversation-item {
+  position: relative;
+}
+
+.conversation-item a {
+  padding-right: 2.5rem !important;
+}
+
+.delete-conversation {
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transform: translateY(-50%);
+  opacity: 0;
+}
+
+.delete-conversation svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Aparece ao passar o mouse, ao navegar pelo teclado e na conversa aberta. */
+.conversation-item:hover .delete-conversation,
+.conversation-item:focus-within .delete-conversation,
+.conversation-item:has(a.active) .delete-conversation {
+  opacity: 1;
+}
+
+.delete-conversation:hover {
+  background: var(--border);
+  color: var(--danger);
+}
+
+/* Celular e tablet não têm "passar o mouse": a lixeira fica sempre visível. */
+@media (hover: none) {
+  .delete-conversation {
+    opacity: 1;
+  }
+}
+
 .conversation-list a {
   display: block;
   padding: 0.5rem 0.75rem;

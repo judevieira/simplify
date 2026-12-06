@@ -2,6 +2,7 @@ import {
   BadRequestException,
   Body,
   Controller,
+  Delete,
   Get,
   HttpCode,
   Param,
@@ -12,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { ConversationView } from '../application/conversation/conversation-view';
 import { CreateConversationUseCase } from '../application/conversation/create-conversation.use-case';
+import { DeleteConversationUseCase } from '../application/conversation/delete-conversation.use-case';
 import { ListConversationsUseCase } from '../application/conversation/list-conversations.use-case';
 import { RenameConversationUseCase } from '../application/conversation/rename-conversation.use-case';
 import { CurrentUserId } from './auth/current-user-id.decorator';
@@ -30,6 +32,7 @@ export class ConversationController {
     private readonly createConversation: CreateConversationUseCase,
     private readonly listConversations: ListConversationsUseCase,
     private readonly renameConversation: RenameConversationUseCase,
+    private readonly deleteConversation: DeleteConversationUseCase,
   ) {}
 
   @Post()
@@ -53,6 +56,15 @@ export class ConversationController {
     @Body() body: TitleRequestBody,
   ): Promise<ConversationView> {
     return this.renameConversation.execute(userId, id, this.titleFrom(body));
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  delete(
+    @CurrentUserId() userId: string,
+    @Param('id') id: string,
+  ): Promise<void> {
+    return this.deleteConversation.execute(userId, id);
   }
 
   private titleFrom(body: TitleRequestBody): string {

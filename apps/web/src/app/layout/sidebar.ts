@@ -2,12 +2,14 @@ import { Component, inject, output, signal } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { ChatStore } from '../chat/chat-store';
 import { ConversationStore } from '../core/conversation-store';
+import { Conversation } from '../core/history-api';
 import { Session } from '../core/session';
 import { DeleteAccountDialog } from './delete-account-dialog';
+import { DeleteConversationDialog } from './delete-conversation-dialog';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [RouterLink, RouterLinkActive, DeleteAccountDialog],
+  imports: [RouterLink, RouterLinkActive, DeleteAccountDialog, DeleteConversationDialog],
   templateUrl: './sidebar.html',
   styleUrl: './sidebar.css',
 })
@@ -51,5 +53,16 @@ export class Sidebar {
     this.session.logout();
     this.accountDeleted.set(true);
     this.newConversation();
+  }
+
+  /** Conversa escolhida na lixeira, esperando a confirmação. */
+  protected readonly conversationToDelete = signal<Conversation | null>(null);
+
+  /** Se a conversa apagada estava aberta na tela, volta para uma conversa nova. */
+  protected onConversationDeleted(conversationId: string): void {
+    this.conversationToDelete.set(null);
+    if (this.chat.conversationId() === conversationId) {
+      this.newConversation();
+    }
   }
 }

@@ -93,6 +93,13 @@ export class FakeHistoryApi {
     return this.conversationList;
   }
 
+  deleted: string[] = [];
+
+  async deleteConversation(conversationId: string): Promise<void> {
+    this.deleted.push(conversationId);
+    this.conversationList = this.conversationList.filter((item) => item.id !== conversationId);
+  }
+
   async rename(conversationId: string, title: string): Promise<Conversation> {
     const found = this.conversationList.find((item) => item.id === conversationId)!;
     return { ...found, title };

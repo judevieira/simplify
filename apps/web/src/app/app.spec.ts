@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter, Router } from '@angular/router';
+import { provideRouter, Router, withComponentInputBinding } from '@angular/router';
 import { fakeLogin } from '../testing/fake-login';
 import { SimplifyResponse } from './core/simplify-api';
 import {
@@ -7,6 +7,7 @@ import {
   deferred,
   FakeHistoryApi,
   FakeSimplifyApi,
+  savedDocument,
   simplification,
 } from '../testing/fakes';
 import { App } from './app';
@@ -33,7 +34,8 @@ describe('App', () => {
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
-        provideRouter(routes),
+        // Igual ao app.config.ts: o id da URL /c/:id chega à tela como input.
+        provideRouter(routes, withComponentInputBinding()),
         { provide: HistoryApi, useValue: history },
         { provide: SimplifyApi, useValue: simplify },
         { provide: AuthApi, useValue: { deleteAccount } },
@@ -117,6 +119,64 @@ describe('App', () => {
     // Tradução pronta: a provisória dá lugar à conversa de verdade.
     expect(menuItems()).not.toContain('Nova conversa');
     expect(menuItems()[0]).toBe('Contrato de aluguel');
+  });
+
+  describe('lixeira das conversas', () => {
+    const titles = (page: HTMLElement) =>
+      [...page.querySelectorAll('.conversation-list a')].map((a) => a.textContent?.trim());
+    const trashOf = (page: HTMLElement, title: string) =>
+      page.querySelector<HTMLButtonElement>(`[aria-label="Apagar a conversa ${title}"]`)!;
+
+    it('cancelar não apaga nada', async () => {
+      TestBed.inject(Session).start(fakeLogin());
+      const { page, settle } = await render();
+
+      trashOf(page, 'Contrato de locação').click();
+      await settle();
+      expect(page.querySelector('app-delete-conversation-dialog')?.textContent).toContain(
+        '“Contrato de locação” será apagada para sempre',
+      );
+      button(page, 'Cancelar').click();
+      await settle();
+
+      expect(history.deleted).toEqual([]);
+      expect(titles(page)).toHaveLength(2);
+    });
+
+    it('confirmar apaga só aquela conversa', async () => {
+      TestBed.inject(Session).start(fakeLogin());
+      const { page, settle } = await render();
+
+      trashOf(page, 'Contrato de locação').click();
+      await settle();
+      button(page, 'Apagar').click();
+      await settle();
+
+      expect(history.deleted).toEqual(['c1']);
+      expect(titles(page)).toEqual(['Notificação de despejo']);
+      expect(page.querySelector('app-delete-conversation-dialog')).toBeNull();
+    });
+
+    it('apagar a conversa aberta volta para uma conversa nova', async () => {
+      TestBed.inject(Session).start(fakeLogin());
+      history.documentsById.set('d1', savedDocument('d1', 'c2', '2026-12-03T10:00:00Z'));
+      const router = TestBed.inject(Router);
+      const { page, settle } = await render();
+      await router.navigateByUrl('/c/c2');
+      // Abrir a conversa faz duas buscas seguidas (lista de documentos, depois cada um).
+      for (let i = 0; i < 5 && !page.querySelector('app-simplification-card'); i++) {
+        await settle();
+      }
+      expect(page.querySelector('app-simplification-card')).toBeTruthy();
+
+      trashOf(page, 'Notificação de despejo').click();
+      await settle();
+      button(page, 'Apagar').click();
+      await settle();
+
+      expect(router.url).toBe('/');
+      expect(page.querySelector('.welcome h1')?.textContent).toContain('Qual documento');
+    });
   });
 
   it('sair pelo perfil encerra a sessão e volta a mostrar o convite', async () => {

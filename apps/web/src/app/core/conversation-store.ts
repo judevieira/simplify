@@ -57,6 +57,13 @@ export class ConversationStore {
     return this.conversations().find((conversation) => conversation.id === conversationId);
   }
 
+  async remove(conversationId: string): Promise<void> {
+    await this.api.deleteConversation(conversationId);
+    this.conversations.update((list) =>
+      list.filter((conversation) => conversation.id !== conversationId),
+    );
+  }
+
   async rename(conversationId: string, title: string): Promise<void> {
     const renamed = await this.api.rename(conversationId, title);
     this.conversations.update((list) =>

@@ -30,7 +30,7 @@
           </li>
         }
         @for (conversation of conversations.conversations(); track conversation.id) {
-          <li>
+          <li class="conversation-item">
             <a
               [routerLink]="['/c', conversation.id]"
               routerLinkActive="active"
@@ -38,6 +38,17 @@
               [title]="conversation.title"
               (click)="closeMenu.emit()"
             >{{ conversation.title }}</a>
+            <button
+              type="button"
+              class="delete-conversation"
+              [attr.aria-label]="'Apagar a conversa ' + conversation.title"
+              title="Apagar conversa"
+              (click)="conversationToDelete.set(conversation)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h16M10 11v6M14 11v6M5 7l1 12a2 2 0 002 2h8a2 2 0 002-2l1-12M9 7V4h6v3" />
+              </svg>
+            </button>
           </li>
         } @empty {
           @if (!conversations.loadFailed() && !conversations.creating()) {
@@ -80,6 +91,14 @@
     </div>
   }
 </nav>
+
+@if (conversationToDelete(); as conversation) {
+  <app-delete-conversation-dialog
+    [conversation]="conversation"
+    (deleted)="onConversationDeleted($event)"
+    (cancel)="conversationToDelete.set(null)"
+  />
+}
 
 @if (deleteDialogOpen()) {
   <app-delete-account-dialog (deleted)="onAccountDeleted()" (cancel)="deleteDialogOpen.set(false)" />

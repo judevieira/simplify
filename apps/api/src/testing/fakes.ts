@@ -58,6 +58,10 @@ export class InMemoryConversations extends ConversationRepository {
   rename(): Promise<Conversation> {
     throw new Error('não usado');
   }
+
+  deleteForUser(): Promise<boolean> {
+    throw new Error('não usado');
+  }
 }
 
 export class InMemoryDocuments extends SavedDocumentRepository {

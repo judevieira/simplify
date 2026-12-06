@@ -11,6 +11,7 @@
   --accent-hover: #185a4a;
   --accent-text: #ffffff;
   --danger: #b3261e;
+  --danger-text: #ffffff;
   --radius: 16px;
   --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-serif: Georgia, 'Times New Roman', serif;
@@ -30,6 +31,8 @@
     --accent-hover: #66c4ac;
     --accent-text: #10201b;
     --danger: #f2817a;
+    /* No escuro, o vermelho é claro: texto escuro por cima para dar contraste. */
+    --danger-text: #2b0d0b;
   }
 }
 
@@ -288,7 +291,7 @@ a {
 
 .button.danger {
   background: var(--danger);
-  color: #fff;
+  color: var(--danger-text);
 }
 
 /* Esconde da tela, mas mantém para leitores de tela. */
